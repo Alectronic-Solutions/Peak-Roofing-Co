@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
+import DemoNotice from './DemoNotice'
 import { Navbar } from '@/components/navbar'
 import { MobileActionBar } from '@/components/mobile-action-bar'
 import ScrollProgressBar from '@/components/scroll-progress-bar'
@@ -37,6 +38,8 @@ export const metadata: Metadata = {
   keywords: ['Springfield IL roofer', 'roofing contractor', 'roof replacement', 'storm damage repair', 'hail damage', 'roof inspection'],
   formatDetection: { telephone: false },
   alternates: { canonical: '/' },
+  // Fictional business: keep it out of search (see DemoNotice).
+  robots: { index: false, follow: false },
   icons: {
     icon: `${BASE_PATH}/favicon.svg`,
   },
@@ -69,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgressBar />
         <Navbar />
         <main id="main-content">{children}</main>
+        <DemoNotice />
         <MobileActionBar />
       </body>
     </html>
