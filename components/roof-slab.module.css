@@ -28,6 +28,11 @@
 .unit { position: absolute; transform-style: preserve-3d; }
 
 .track { position: relative; }
+/* The rendered opening. The picture has soft empty edges, so it runs a little past its box. */
+.art { position: relative; height: 320px; }
+.art > div { position: absolute; left: 50%; top: 50%; width: max(118%, 400px); transform: translate(-50%, -50%); }
+@media (min-width: 640px) { .art { height: 460px; } .art > div { width: 640px; } }
+@media (min-width: 1024px) { .art { height: min(560px, 58svh); } .art > div { width: min(122%, 84svh * 1.02); } }
 @media (min-width: 1024px) {
   .track { height: 330svh; }
   .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }

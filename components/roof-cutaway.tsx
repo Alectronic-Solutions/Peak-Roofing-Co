@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { RoofLayers } from './roof-slab'
+import { useEffect, useRef, useState } from 'react'
+import { SceneFrames, type SceneHandle } from './scene-frames'
 import css from './roof-slab.module.css'
 
 const LAYERS = [
@@ -12,24 +12,27 @@ const LAYERS = [
   { name: 'Ridge vent', text: 'A gap along the peak that lets hot attic air out, so the shingles don’t cook from below in July.' },
 ]
 
+/*
+  The scene has 35 frames. 0 to 14 lift the roof apart. After that each layer slides out in turn, four frames each,
+  and layer i is fully out on frame 18 + 4i.
+*/
+const OPEN = 14
+const frameFor = (active: number, open: number) => (active < 0 ? OPEN * open : OPEN + 4 + active * 4)
+
 /** The opening: a finished square of roof that comes apart as you scroll, then shows each layer in turn. */
 export function RoofOpening({ children }: { children: React.ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
-  const box = useRef<HTMLDivElement>(null)
+  const scene = useRef<SceneHandle>(null)
   const [active, setActive] = useState(-1)
   const picked = useRef(false)
 
   useEffect(() => {
     const el = track.current
-    const art = box.current
-    if (!el || !art) return
-    const set = (p: number, open: number) => {
-      art.style.setProperty('--p', p.toFixed(3))
-      art.style.setProperty('--open', open.toFixed(3))
-    }
+    if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActive(3)
-      return set(0.6, 1)
+      scene.current?.to(frameFor(3, 1), true)
+      return
     }
     const wide = window.matchMedia('(min-width: 1024px)')
     let frame = 0
@@ -38,12 +41,15 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
       if (wide.matches) {
         const r = el.getBoundingClientRect()
         const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)))
-        set(p, Math.min(1, 0.12 + p / 0.28))
-        setActive(p < 0.2 ? -1 : Math.min(4, Math.floor((p - 0.2) / 0.16)))
+        const layer = p < 0.2 ? -1 : Math.min(4, Math.floor((p - 0.2) / 0.16))
+        setActive(layer)
+        scene.current?.to(frameFor(layer, Math.min(1, p / 0.18)))
       } else {
+        if (picked.current) return
         const p = Math.min(1, window.scrollY / 420)
-        set(p, 0.12 + p * 0.88)
-        if (!picked.current) setActive(p < 0.35 ? -1 : 1)
+        const layer = p < 0.85 ? -1 : 1
+        setActive(layer)
+        scene.current?.to(frameFor(layer, Math.min(1, p / 0.8)))
       }
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -60,6 +66,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
   function choose(i: number) {
     picked.current = true
     setActive(i)
+    scene.current?.to(frameFor(i, 1))
     const el = track.current
     if (!el || el.offsetHeight <= window.innerHeight * 1.5 || !window.matchMedia('(min-width: 1024px)').matches) return
     const top = el.getBoundingClientRect().top + window.scrollY
@@ -72,8 +79,8 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
         <div className="mx-auto grid w-full max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pt-[92px]">
           <div className="lg:col-span-5">{children}</div>
           <div className="lg:col-span-7">
-            <div ref={box} aria-hidden="true" className={`${css.box} h-[330px] [--fit:0.62] sm:h-[430px] sm:[--fit:0.9] lg:h-[min(560px,58svh)] lg:[--fit:0.8] xl:[--fit:0.92]`} style={{ '--open': 0.12, '--at': '43%' } as CSSProperties}>
-              <RoofLayers active={active} />
+            <div className={css.art}>
+              <SceneFrames dir="roof" count={35} width={1280} height={1024} handle={scene} />
             </div>
             <div role="group" aria-label="Layers of a roof, from the bottom up" className="relative mt-2 flex flex-wrap gap-1.5 sm:gap-2">
               {LAYERS.map((l, i) => (
