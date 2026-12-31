@@ -23,7 +23,7 @@ export default function StormDamageServicePage() {
       <section className="bg-white py-16 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-4xl leading-[1.02]">The first day after a storm</h2>
+            <h2 className="font-display text-4xl leading-[1.12]">The first day after a storm</h2>
             <p className="mt-4 text-lg leading-relaxed">You can do all of this from the ground. Please don’t climb up.</p>
           </div>
           <ol className="border-t-2 border-forest-950">

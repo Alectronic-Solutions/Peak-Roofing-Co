@@ -33,7 +33,7 @@ export function HomeFaq() {
     <section id="faq" className="bg-forest-950 py-16 sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[380px_1fr] lg:gap-16 lg:px-10">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white lg:text-[3.25rem]">
+          <h2 className="mt-4 font-display text-4xl font-bold leading-[1.12] tracking-tight text-white lg:text-[3.25rem]">
             Straight answers.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">

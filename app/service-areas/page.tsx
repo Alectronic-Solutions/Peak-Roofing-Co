@@ -31,7 +31,7 @@ export default function ServiceAreasPage() {
       <section className="bg-white py-14 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-4xl leading-[1.02] lg:text-5xl">Eight towns, one yard</h2>
+            <h2 className="font-display text-4xl leading-[1.12] lg:text-5xl">Eight towns, one yard</h2>
             <p className="mt-4 text-lg leading-relaxed">
               Every crew leaves from Industrial Boulevard in Springfield. These are the miles we drive and how long it usually takes us to reach you in a storm.
             </p>

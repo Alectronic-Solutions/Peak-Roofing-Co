@@ -38,7 +38,7 @@ export function ServiceAreasSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_480px] lg:gap-16 lg:px-10">
         <div>
           <Reveal>
-            <h2 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white lg:text-[3.25rem]">
+            <h2 className="mt-4 font-display text-4xl font-bold leading-[1.12] tracking-tight text-white lg:text-[3.25rem]">
               Local crews,
               <span className="block text-slate-300">minutes from your door.</span>
             </h2>

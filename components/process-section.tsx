@@ -10,13 +10,13 @@ export function ProcessSection() {
   return (
     <section id="process" className="bg-sky-pale text-forest-950 py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <h2 className="font-display text-4xl leading-[1.05] lg:text-[3.25rem]">Two weeks, start to finish</h2>
+        <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">Two weeks, start to finish</h2>
         <p className="mt-4 max-w-xl text-lg leading-relaxed">
           Most of that is waiting for materials and a dry day. This is what happens on your side of it.
         </p>
         <ol className="mt-10 grid lg:mt-14 lg:grid-cols-5">
           {STEPS.map(({ when, title, body }) => (
-            <li key={title} className="border-l-4 border-forest-950 pb-8 pl-5 last:pb-0 lg:border-l-0 lg:border-t-4 lg:pb-0 lg:pl-0 lg:pr-6 lg:pt-5">
+            <li key={title} className="border-t-4 border-forest-950 pb-8 pt-4 last:pb-0 lg:pb-0 lg:pr-6 lg:pt-5">
               <p className="font-semibold">{when}</p>
               <h3 className="mt-1 font-display text-xl leading-tight">{title}</h3>
               <p className="mt-2 leading-relaxed">{body}</p>

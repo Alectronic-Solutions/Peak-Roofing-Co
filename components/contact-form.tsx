@@ -66,7 +66,7 @@ export function ContactForm() {
 
         {/* Header */}
         <Reveal className="max-w-xl mb-10 lg:mb-16">
-          <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.08] tracking-tight">
+          <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.12] tracking-tight">
             Get it looked at
           </h2>
           <p className="mt-4 text-slate-300 text-lg leading-relaxed">

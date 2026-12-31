@@ -54,7 +54,7 @@ export default function ServicePageTemplate({ service, children }: ServicePageTe
               ))}
             </ul>
           </div>
-          <div className="lg:border-l-4 lg:border-gold-500 lg:pl-8">
+          <div className="border-t-4 border-gold-500 pt-6 lg:self-start">
             <h2 className="font-display text-3xl leading-tight">{service.price}</h2>
             <p className="mt-4 leading-relaxed">{service.pricingNote}</p>
           </div>
@@ -77,7 +77,7 @@ export default function ServicePageTemplate({ service, children }: ServicePageTe
 
       {children}
 
-      <section className="bg-gold-500 py-16 text-forest-950 lg:py-20">
+      <section className="bg-[#F7B733] py-16 text-forest-950 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <h2 className="font-display text-3xl leading-tight">What a good job sounds like</h2>
           <p className="mt-3">Sample quotes written for this demo, not real customers.</p>

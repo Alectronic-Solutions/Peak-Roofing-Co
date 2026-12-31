@@ -56,7 +56,7 @@ export function FinancingHub() {
     <section id="financing" className="bg-white py-16 text-forest-950 sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-10">
         <div>
-          <h2 className="font-display text-4xl leading-[1.05] lg:text-[3.25rem]" aria-live="polite">
+          <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]" aria-live="polite">
             A new roof for about ${Math.round(monthly)} a month
           </h2>
 

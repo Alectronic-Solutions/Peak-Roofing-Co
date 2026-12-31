@@ -17,7 +17,6 @@ const config: Config = {
           500: '#F59E0B',
           600: '#D97706',
         },
-        // The clear morning after a storm: the ground behind the roof drawing.
         'sky-pale': '#CFE3EA',
         forest: {
           700: '#14543B',

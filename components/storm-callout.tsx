@@ -12,7 +12,7 @@ export function StormCallout() {
     <section id="storm" className="bg-forest-950 text-white" aria-labelledby="storm-title">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-28">
         <div>
-          <h2 id="storm-title" className="font-display text-4xl leading-[1.05] lg:text-[3.25rem]">
+          <h2 id="storm-title" className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">
             Water coming in right now?
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed">

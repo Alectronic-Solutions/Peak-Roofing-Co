@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import { Archivo, Big_Shoulders_Display } from 'next/font/google'
 import './globals.css'
 import { DemoChat } from '@/components/DemoChat'
 import DemoNotice from './DemoNotice'
@@ -11,6 +11,13 @@ const archivo = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
   variable: '--font-archivo',
+  display: 'swap',
+})
+
+const shoulders = Big_Shoulders_Display({
+  subsets: ['latin'],
+  weight: ['800'],
+  variable: '--font-shoulders',
   display: 'swap',
 })
 
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={`${archivo.variable} ${shoulders.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#main-content"

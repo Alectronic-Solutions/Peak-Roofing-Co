@@ -21,7 +21,7 @@ export function ServicesSection() {
     <section id="services" className="bg-white py-16 text-forest-950 sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 className="font-display text-4xl leading-[1.02] lg:text-[3.25rem]">What we do, and what it costs</h2>
+          <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">What we do, and what it costs</h2>
           <p className="mt-4 text-lg leading-relaxed">
             Our own crews do all of it. The person who quotes your roof is the foreman on the day.
           </p>

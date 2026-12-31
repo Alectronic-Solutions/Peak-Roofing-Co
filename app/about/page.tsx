@@ -70,7 +70,7 @@ export default function AboutPage() {
       <section className="bg-white py-16 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="font-display text-4xl leading-[1.02] lg:text-5xl">One truck, three crew, {YEARS_IN_BUSINESS} years ago</h2>
+            <h2 className="font-display text-4xl leading-[1.12] lg:text-5xl">One truck, three crew, {YEARS_IN_BUSINESS} years ago</h2>
             <div className="mt-6 max-w-[56ch] space-y-4 text-lg leading-relaxed">
               <p>In 1987, James Harlow loaded a pickup with tools, hired two friends, and started knocking on doors in Springfield. Most of the early work was patching leaks and re-roofing garages for neighbors.</p>
               <p>The crew grew mostly by referral. By 2008 every job had one named foreman, the same person from the estimate to the last nail sweep.</p>
@@ -88,7 +88,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-gold-500 py-16 text-forest-950 lg:py-24">
+      <section className="bg-[#F7B733] py-16 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <h2 className="font-display text-4xl leading-tight lg:text-5xl">Who you’ll deal with</h2>
           <p className="mt-2">Sample team for this demo. Stock photos, not real staff.</p>

@@ -96,7 +96,7 @@ export function BeforeAfterGallery() {
         {/* Header */}
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-14">
           <div>
-            <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.08] tracking-tight">
+            <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.12] tracking-tight">
               What we find, what we leave
             </h2>
             <p className="mt-4 text-slate-300 max-w-md text-base leading-relaxed">

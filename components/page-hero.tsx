@@ -40,7 +40,7 @@ export default function PageHero({
   }
 
   return (
-    <section className="bg-sky-pale pt-[92px] text-forest-950 lg:pt-[120px]">
+    <section className="bg-[#F7B733] pt-[92px] text-forest-950 lg:pt-[120px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -59,7 +59,7 @@ export default function PageHero({
               ),
             )}
           </nav>
-          <h1 className="max-w-3xl font-display text-[clamp(2.4rem,9.5vw,3.4rem)] leading-[1] lg:text-[clamp(3rem,4.6vw,4.5rem)]">{title}</h1>
+          <h1 className="max-w-3xl font-display text-[clamp(2.4rem,9.5vw,3.4rem)] leading-[1.12] lg:text-[clamp(3rem,4.6vw,4.5rem)]">{title}</h1>
           {subtitle && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">{subtitle}</p>}
           {(ctaLabel || showPhone) && (
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

@@ -128,9 +128,10 @@
 
   /* Wide, heavy headings, like lettering on a truck door. */
   .font-display {
-    font-stretch: 112%;
+    font-family: var(--font-shoulders), 'Arial Narrow', sans-serif;
+    font-size-adjust: 0.68;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
 

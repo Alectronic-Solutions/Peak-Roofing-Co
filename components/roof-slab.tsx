@@ -134,8 +134,8 @@ function Scene({ kind }: { kind: RoofScene }) {
       {kind === 'renew' && <div className={css.wipe}><div><Shingles tones={OLD} /></div></div>}
       {kind === 'storm' && (
         <svg className={css.tarp} viewBox="0 0 255 197">
-          <path d="M0 4Q64-4 128 4T255 2V193Q190 201 128 193T0 195Z" fill="#F59E0B" />
-          <path d="M42 0V196M86 0V196M170 0V196M213 0V196" stroke="#D97706" strokeWidth="3" />
+          <path d="M0 4Q64-4 128 4T255 2V193Q190 201 128 193T0 195Z" fill="#2A7FC0" />
+          <path d="M42 0V196M86 0V196M170 0V196M213 0V196" stroke="#175a90" strokeWidth="3" />
           <path d="M10 14h1M244 14h1M10 183h1M244 183h1M128 14h1M128 183h1" stroke="#04140E" strokeWidth="11" strokeLinecap="round" />
         </svg>
       )}

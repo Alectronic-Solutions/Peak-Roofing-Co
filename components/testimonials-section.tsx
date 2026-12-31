@@ -15,9 +15,9 @@ function By({ name, town, serviceLabel }: { name: string; town: string; serviceL
 /** Sample quotes, labelled one by one. One reads large; two sit beside it. */
 export function TestimonialsSection() {
   return (
-    <section id="reviews" className="bg-gold-500 py-16 text-forest-950 sm:py-20 lg:py-28">
+    <section id="reviews" className="bg-[#F7B733] py-16 text-forest-950 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <h2 className="font-display text-4xl leading-[1.02] lg:text-[3.25rem]">What a good job sounds like</h2>
+        <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">What a good job sounds like</h2>
         <p className="mt-4 max-w-[60ch] text-lg">
           These quotes were written for this demo. Peak is a fictional company and these are not real customers.
         </p>

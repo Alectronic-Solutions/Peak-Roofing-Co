@@ -47,10 +47,10 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><ServiceList /></div>
       </section>
 
-      <section className="bg-gold-500 py-16 text-forest-950 lg:py-24">
+      <section className="bg-[#F7B733] py-16 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-4xl leading-[1.02] lg:text-5xl">Six questions to ask any roofer</h2>
+            <h2 className="font-display text-4xl leading-[1.12] lg:text-5xl">Six questions to ask any roofer</h2>
             <p className="mt-4 text-lg leading-relaxed">Ask everyone you get a quote from. Here are our answers.</p>
           </div>
           <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">

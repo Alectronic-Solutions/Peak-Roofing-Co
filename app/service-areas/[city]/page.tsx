@@ -98,7 +98,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </section>
 
       {localReviews.length > 0 && (
-        <section className="bg-gold-500 py-16 text-forest-950 lg:py-20">
+        <section className="bg-[#F7B733] py-16 text-forest-950 lg:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <h2 className="font-display text-4xl leading-tight">What a good job sounds like</h2>
             <p className="mt-2">Sample quotes written for this demo, not real customers.</p>
