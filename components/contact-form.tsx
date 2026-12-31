@@ -1,5 +1,6 @@
 'use client'
 
+import { focusResult } from '@/lib/focus-result'
 import { useState, FormEvent } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -77,7 +78,7 @@ export function ContactForm() {
         {formState === 'success' ? (
           <div className="max-w-lg mx-auto text-center py-16 animate-scale-in" role="status">
             <SiteIcon name="check" size={88} className="mx-auto mb-5" />
-            <h3 className="font-display text-3xl font-bold text-white mb-3">Your request would be with us now.</h3>
+            <h3 ref={focusResult} tabIndex={-1} className="scroll-mt-60 outline-none font-display text-3xl font-bold text-white mb-3">Your request would be with us now.</h3>
             <p className="text-slate-300 text-lg leading-relaxed mb-4">
               This is a demo, so nothing was sent. On a working site, someone from the office would call you within 2 business hours.
             </p>

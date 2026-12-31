@@ -1,5 +1,6 @@
 'use client'
 
+import { focusResult } from '@/lib/focus-result'
 import { useState } from 'react'
 import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
@@ -44,7 +45,7 @@ function NewsletterForm() {
   }
 
   if (status === 'done') {
-    return <p className="text-gold-400 text-sm font-semibold mt-4" role="status">This is a demo, so nothing was sent.</p>
+    return <p ref={focusResult} tabIndex={-1} className="scroll-mt-32 outline-none text-gold-400 text-sm font-semibold mt-4" role="status">This is a demo, so nothing was sent.</p>
   }
 
   return (
