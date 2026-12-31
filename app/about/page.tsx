@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Reveal } from '@/components/ui/reveal'
-import { SiteIcon } from '@/components/ui/icon'
 import PageHero from '@/components/page-hero'
 import LocalSeoSchema from '@/components/local-seo-schema'
 import { Footer } from '@/components/footer'
@@ -14,8 +12,8 @@ export const metadata: Metadata = {
 }
 
 const CREDENTIALS = [
-  '$2M General Liability Insurance',
-  "Workers' Compensation: Full Coverage",
+  '$2M general liability insurance',
+  "Workers' compensation on every crew member",
   'Our own crews, no subcontractors',
   'Drone pilots in house',
 ]
@@ -23,7 +21,7 @@ const CREDENTIALS = [
 const TEAM = [
   {
     name: 'James Harlow',
-    title: 'Founder & Owner',
+    title: 'Founder and owner',
     tenure: `${YEARS_IN_BUSINESS} years`,
     bio: 'Started Peak Roofing with one truck and two friends in 1987. Still reads every estimate before it goes out.',
     image: asset('/images/team-founder.webp'),
@@ -31,7 +29,7 @@ const TEAM = [
   },
   {
     name: 'Maria Santos',
-    title: 'Office Manager',
+    title: 'Office manager',
     tenure: '14 years',
     bio: 'Runs the office: scheduling, permits, and insurance paperwork. If your install date moves, she is the one who calls you.',
     image: asset('/images/team-office.webp'),
@@ -39,7 +37,7 @@ const TEAM = [
   },
   {
     name: 'Tyler Brooks',
-    title: 'Lead Foreman',
+    title: 'Lead foreman',
     tenure: '11 years',
     bio: 'The foreman on most of our residential jobs. Walks every finished roof before sign-off.',
     image: asset('/images/team-foreman.webp'),
@@ -66,111 +64,57 @@ export default function AboutPage() {
         title="Family owned since 1987"
         subtitle="A Springfield roofing company that still answers its own phone."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]}
-        bgImage={asset('/images/hero-about.webp')}
+        roof="layers"
       />
 
-      {/* Origin Story */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            {/* Copy */}
-            <div>
-              <h2 className="font-display font-bold text-white text-3xl sm:text-4xl mb-6 leading-tight">
-                One truck. Three crew. {YEARS_IN_BUSINESS} years later.
-              </h2>
-              <div className="space-y-4 text-slate-300 text-base leading-relaxed">
-                <p>
-                  In 1987, James Harlow loaded a pickup with tools, hired two friends, and started knocking on doors in
-                  Springfield. Most of the early work was patching leaks and re-roofing garages for neighbors.
-                </p>
-                <p>
-                  The crew grew mostly by referral. By 2008 every job had one named foreman, the same person from the estimate to the last nail sweep.
-                </p>
-                <p>
-                  Today there are 20 of us, with our own drone pilots working across Springfield and the surrounding towns. James still reads
-                  every estimate before it goes out.
-                </p>
-              </div>
+      <section className="bg-white py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 className="font-display text-4xl leading-[1.02] lg:text-5xl">One truck, three crew, {YEARS_IN_BUSINESS} years ago</h2>
+            <div className="mt-6 max-w-[56ch] space-y-4 text-lg leading-relaxed">
+              <p>In 1987, James Harlow loaded a pickup with tools, hired two friends, and started knocking on doors in Springfield. Most of the early work was patching leaks and re-roofing garages for neighbors.</p>
+              <p>The crew grew mostly by referral. By 2008 every job had one named foreman, the same person from the estimate to the last nail sweep.</p>
+              <p>Today there are 20 of us, with our own drone pilots working across Springfield and the surrounding towns. James still reads every estimate before it goes out.</p>
             </div>
-
-            {/* Timeline */}
-            <div className="space-y-4">
-              {TIMELINE.map((item, i) => (
-                <div key={i} className="flex gap-4">
-                  <div className="flex flex-col items-center">
-                    <div className="w-2.5 h-2.5 rounded-full bg-gold-500 mt-1 shrink-0" />
-                    {i < TIMELINE.length - 1 && <div className="w-px flex-1 bg-white/10 mt-1" />}
-                  </div>
-                  <div className="pb-4">
-                    <span className="text-gold-400 text-xs font-bold">{item.year}</span>
-                    <p className="text-slate-300 text-sm mt-0.5">{item.event}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Credentials */}
-      <section className="bg-forest-950 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl">
-            <div>
-              <h2 className="font-display font-bold text-white text-3xl sm:text-4xl mb-6">
-                Insured, and our own crew
-              </h2>
-              <ul className="space-y-3">
-                {CREDENTIALS.map((c) => (
-                  <li key={c} className="flex items-start gap-3">
-                    <SiteIcon name="check" size={20} />
-                    <span className="text-slate-300 text-sm">{c}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="font-display font-bold text-white text-3xl sm:text-4xl text-center mb-12">
-              Meet the team
-            </h2>
-          </Reveal>
-          <Reveal className="grid sm:grid-cols-3 gap-6">
-            {TEAM.map((member) => (
-              <div
-                key={member.name}
-                className="bg-white/[0.04] border border-white/[0.08] rounded-2xl overflow-hidden"
-              >
-                <div className="relative aspect-[4/3] bg-forest-800 overflow-hidden">
-                  <Image
-                    src={member.image}
-                    alt={`${member.name}, ${member.title}`}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, 100vw"
-                    className={`object-cover grayscale ${member.position}`}
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div>
-                      <h3 className="font-display font-bold text-white text-lg">{member.name}</h3>
-                      <p className="text-gold-400 text-xs font-semibold">{member.title}</p>
-                    </div>
-                    <span className="text-sm text-slate-300">
-                      {member.tenure}
-                    </span>
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed">{member.bio}</p>
-                </div>
-              </div>
+          </div>
+          <ol className="border-t-2 border-forest-950">
+            {TIMELINE.map((t) => (
+              <li key={t.year} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-4 border-b border-forest-950/25 py-4">
+                <span className="font-display text-xl">{t.year}</span>
+                <span className="leading-relaxed">{t.event}</span>
+              </li>
             ))}
-          </Reveal>
+          </ol>
+        </div>
+      </section>
+
+      <section className="bg-gold-500 py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 className="font-display text-4xl leading-tight lg:text-5xl">Who you’ll deal with</h2>
+          <p className="mt-2">Sample team for this demo. Stock photos, not real staff.</p>
+          <ul className="mt-10 space-y-10 lg:space-y-14">
+            {TEAM.map((member, i) => (
+              <li key={member.name} className={`grid items-center gap-5 sm:grid-cols-[18rem_1fr] sm:gap-10 lg:grid-cols-[24rem_1fr] lg:gap-14 ${i === 1 ? 'lg:ml-[16%]' : i === 2 ? 'lg:ml-[32%]' : ''}`}>
+                <div className="relative aspect-[5/4] overflow-hidden rounded-md">
+                  <Image src={member.image} alt="" fill sizes="(min-width: 1024px) 384px, (min-width: 640px) 288px, 100vw" className={`object-cover ${member.position}`} />
+                </div>
+                <div>
+                  <h3 className="font-display text-3xl leading-tight">{member.name}</h3>
+                  <p className="mt-1 font-bold">{member.title}, {member.tenure}</p>
+                  <p className="mt-3 max-w-[46ch] text-lg leading-relaxed">{member.bio}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-sky-pale py-16 text-forest-950 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-8 lg:grid-cols-[380px_1fr] lg:gap-16">
+          <h2 className="font-display text-4xl leading-tight">Insured, and our own crew</h2>
+          <ul className="border-t-2 border-forest-950">
+            {CREDENTIALS.map((c) => <li key={c} className="border-b border-forest-950/25 py-4 text-lg">{c}</li>)}
+          </ul>
         </div>
       </section>
 

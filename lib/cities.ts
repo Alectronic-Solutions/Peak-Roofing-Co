@@ -7,7 +7,6 @@ export interface City {
   milesFromHQ: number
   population: string
   avgResponseMinutes: number
-  recentStorms: string[]
   localFact: string
 }
 
@@ -15,12 +14,6 @@ export interface City {
  * Storm events referenced across the site. Keep city storm lists, project notes, and the
  * storm-damage page pulling from the same three events so the story stays consistent.
  */
-export const STORM_EVENTS = {
-  hail2024: 'April 2024: hail up to 2" across Sangamon County',
-  wind2023: 'August 2023: 70+ mph straight-line winds',
-  storm2022: 'July 2022: severe thunderstorms, 80 mph gusts',
-} as const
-
 export const CITIES: City[] = [
   {
     slug: 'springfield',
@@ -31,7 +24,6 @@ export const CITIES: City[] = [
     milesFromHQ: 0,
     population: '114,000',
     avgResponseMinutes: 35,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023, STORM_EVENTS.storm2022],
     localFact:
       'Most Springfield homes we re-roof were built between 1950 and 1990, so we budget for a decking check on every older roof before we quote.',
   },
@@ -44,7 +36,6 @@ export const CITIES: City[] = [
     milesFromHQ: 10,
     population: '14,000',
     avgResponseMinutes: 45,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
       'Many Chatham subdivisions went up in the 2000s with builder-grade shingles that are now reaching the end of their life at the same time.',
   },
@@ -57,7 +48,6 @@ export const CITIES: City[] = [
     milesFromHQ: 9,
     population: '4,500',
     avgResponseMinutes: 45,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
       'A lot of Sherman properties have detached garages and pole barns, so we inspect and quote every structure on the same visit.',
   },
@@ -70,7 +60,6 @@ export const CITIES: City[] = [
     milesFromHQ: 18,
     population: '4,700',
     avgResponseMinutes: 55,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
       'Auburn has a good number of older homes with original cedar shake under later layers, which changes how a tear-off has to be done.',
   },
@@ -83,7 +72,6 @@ export const CITIES: City[] = [
     milesFromHQ: 8,
     population: '4,000',
     avgResponseMinutes: 40,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
       'Rochester grew quickly in the 2010s, and a lot of those roofs are passing the 10-year mark. That is a good time for an inspection, before small flashing issues become leaks.',
   },
@@ -96,7 +84,6 @@ export const CITIES: City[] = [
     milesFromHQ: 7,
     population: '3,400',
     avgResponseMinutes: 40,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
       'Homes near the Sangamon River see more ice damming than most, so we run ice & water shield 6 feet up from the eaves on every Riverton job.',
   },
@@ -109,9 +96,8 @@ export const CITIES: City[] = [
     milesFromHQ: 27,
     population: '10,500',
     avgResponseMinutes: 60,
-    recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
-      'After the April 2024 hail we re-roofed 47 Taylorville homes in six weeks, most of them on the same few streets on the north side of town.',
+      'Taylorville sits at the edge of our range, so we book jobs there back to back and keep a crew in town until they are done.',
   },
   {
     slug: 'petersburg',
@@ -122,7 +108,6 @@ export const CITIES: City[] = [
     milesFromHQ: 20,
     population: '2,200',
     avgResponseMinutes: 55,
-    recentStorms: [STORM_EVENTS.wind2023, STORM_EVENTS.storm2022],
     localFact:
       'Petersburg has many 19th-century homes with steep pitches and multiple valleys. They take longer to roof well, and we schedule them as two-day jobs.',
   },

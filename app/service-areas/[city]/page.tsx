@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Reveal } from '@/components/ui/reveal'
-import { SiteIcon } from '@/components/ui/icon'
+import { ServiceList } from '@/components/service-list'
 import PageHero from '@/components/page-hero'
-import InlineCta from '@/components/inline-cta'
-import ServiceCardLink from '@/components/service-card-link'
 import FaqAccordion from '@/components/faq-accordion'
 import LocalSeoSchema from '@/components/local-seo-schema'
 import { Footer } from '@/components/footer'
 import { CITIES, getCity } from '@/lib/cities'
-import { SERVICES } from '@/lib/services'
-import { REVIEWS, initialsOf } from '@/lib/reviews'
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
+import { REVIEWS } from '@/lib/reviews'
+import { PHONE_DISPLAY } from '@/lib/company'
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ city: c.slug }))
@@ -35,6 +31,13 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
   const localReviews = REVIEWS.filter((r) => r.city === city.slug).slice(0, 2)
 
+  const facts = [
+    ['From our yard', city.milesFromHQ === 0 ? 'It’s here' : `${city.milesFromHQ} miles`],
+    ['Storm response', `About ${city.avgResponseMinutes} minutes`],
+    ['Most homes', 'One day, start to finish'],
+    ['County', city.county],
+  ]
+
   const cityFaqs = [
     {
       q: `Do you serve all of ${city.name}?`,
@@ -46,7 +49,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     },
     {
       q: `Do you handle insurance claims in ${city.name}?`,
-      a: `Yes. Most Illinois policies give you one to two years from the storm date to file, though your policy sets the exact deadline. We work with every major carrier writing policies in ${city.county}.`,
+      a: `Yes. Most Illinois policies give you one to two years from the storm date to file, though your policy sets the exact deadline. We meet the adjuster on your roof whoever insures you.`,
     },
     {
       q: `What roofing materials hold up best in ${city.name}?`,
@@ -67,169 +70,56 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           { label: 'Service Areas', href: '/service-areas/' },
           { label: city.name, href: `/service-areas/${city.slug}/` },
         ]}
-        bgImage={asset('/images/hero-areas.webp')}
+        roof="renew"
         ctaLabel="Get Free Estimate"
         ctaHref="/#contact"
         showPhone
       />
 
-      {/* Local credibility panel */}
-      <section className="bg-forest-950 py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid sm:grid-cols-3 gap-5">
-            <div className="flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <SiteIcon name="house" size={52} />
-              <div>
-                <p className="font-display font-bold text-white text-3xl leading-none">1 day</p>
-                <p className="mt-1.5 text-slate-300 text-sm">Most {city.name} homes, start to finish</p>
+      <section className="bg-white py-14 text-forest-950 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <p className="max-w-[34ch] font-display text-2xl leading-snug lg:text-[2rem]">{city.localFact}</p>
+          <dl className="border-t-2 border-forest-950">
+            {facts.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-6 border-b border-forest-950/25 py-4">
+                <dt>{k}</dt>
+                <dd className="text-right font-bold">{v}</dd>
               </div>
-            </div>
-            <div className="flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <SiteIcon name="clock" size={52} />
-              <div>
-                <p className="font-display font-bold text-white text-3xl leading-none">~{city.avgResponseMinutes} min</p>
-                <p className="mt-1.5 text-slate-300 text-sm">Average response time</p>
-              </div>
-            </div>
-            <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <p className="text-slate-300 text-xs mb-2">
-                {city.county} · {city.state} {city.zip}
-                {city.milesFromHQ > 0 && ` · ${city.milesFromHQ} mi from our yard`}
-              </p>
-              <p className="text-slate-300 text-sm leading-relaxed">{city.localFact}</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Recent storms */}
-      {city.recentStorms.length > 0 && (
-        <section className="bg-forest-900 py-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <div className="flex items-center gap-2 mb-5">
-                <SiteIcon name="alert" size={24} />
-                <p className="text-red-400 text-xs font-bold">
-                  Recent storms in {city.name}
-                </p>
-              </div>
-              <ul className="flex flex-wrap gap-3">
-                {city.recentStorms.map((storm) => (
-                  <li
-                    key={storm}
-                    className="text-xs text-slate-300 bg-red-950/40 border border-red-500/20 rounded-xl px-4 py-2"
-                  >
-                    {storm}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* Services */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="font-display font-bold text-white text-3xl sm:text-4xl mb-10">
-              Services in {city.name}
-            </h2>
-          </Reveal>
-          <Reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {SERVICES.map((service) => (
-              <ServiceCardLink
-                key={service.slug}
-                slug={service.slug}
-                title={service.title}
-                description={service.description}
-                price={service.price}
-                icon={service.icon}
-              />
             ))}
-          </Reveal>
+          </dl>
         </div>
       </section>
 
-      {/* Local reviews */}
+      <section className="bg-sky-pale py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 className="mb-8 font-display text-4xl leading-tight">What we do in {city.name}</h2>
+          <ServiceList descriptions={false} />
+        </div>
+      </section>
+
       {localReviews.length > 0 && (
-        <section className="bg-forest-950 py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Reveal>
-              <h2 className="font-display font-bold text-white text-3xl mb-10">What your neighbors say</h2>
-            </Reveal>
-            <Reveal className="grid sm:grid-cols-2 gap-5 max-w-4xl">
+        <section className="bg-gold-500 py-16 text-forest-950 lg:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <h2 className="font-display text-4xl leading-tight">What a good job sounds like</h2>
+            <p className="mt-2">Sample quotes written for this demo, not real customers.</p>
+            <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
               {localReviews.map((r) => (
-                <figure key={r.name} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                  <blockquote className="mt-4 mb-5 text-slate-300 text-sm leading-relaxed">{r.body}</blockquote>
-                  <figcaption className="flex items-center gap-3">
-                    <span
-                      className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-forest-700 font-display text-xs font-bold text-gold-300"
-                      aria-hidden="true"
-                    >
-                      {initialsOf(r.name)}
-                    </span>
-                    <span>
-                      <span className="block text-white font-semibold text-sm">{r.name}</span>
-                      <span className="block text-slate-300 text-xs">{r.serviceLabel} · {r.date}</span>
-                    </span>
-                  </figcaption>
+                <figure key={r.name} className="border-t-2 border-forest-950 pt-5">
+                  <blockquote className="text-lg leading-relaxed">“{r.body}”</blockquote>
+                  <figcaption className="mt-3 font-bold">{r.name}. Sample quote.</figcaption>
                 </figure>
               ))}
-            </Reveal>
+            </div>
           </div>
         </section>
       )}
 
-      {/* FAQ */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="font-display font-bold text-white text-3xl mb-10">{city.name} roofing questions</h2>
-          </Reveal>
-          <Reveal>
-            <FaqAccordion items={cityFaqs} outputSchema schemaPageName={`${city.name} Roofing FAQ`} />
-          </Reveal>
+      <section className="bg-white py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
+          <h2 className="font-display text-4xl leading-tight">{city.name} roofing questions</h2>
+          <FaqAccordion items={cityFaqs} outputSchema schemaPageName={`${city.name} Roofing FAQ`} />
         </div>
       </section>
-
-      {/* Contact / Directions */}
-      <section className="bg-forest-950 py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid sm:grid-cols-2 gap-6 max-w-3xl">
-            <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <SiteIcon name="pin" size={32} />
-                <h3 className="font-semibold text-white">Our yard</h3>
-              </div>
-              <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
-              <p className="text-slate-300 text-sm mb-3">Springfield, IL 62701</p>
-              <p className="text-slate-300 text-xs">Mon–Fri 7am–6pm · Sat 8am–2pm</p>
-              <p className="text-red-400 text-xs font-semibold mt-1">Storm line answered 24/7</p>
-            </div>
-            <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <SiteIcon name="phone" size={32} />
-                <h3 className="font-semibold text-white">Reach us</h3>
-              </div>
-              <a href={PHONE_HREF} className="block text-white font-bold text-lg hover:text-gold-400 transition-colors mb-1">
-                {PHONE_DISPLAY}
-              </a>
-              <p className="text-slate-300 text-xs mb-4">Same number for the 24/7 storm line</p>
-              <a href={`mailto:${EMAIL}`} className="text-slate-300 text-sm hover:text-gold-400 transition-colors">
-                {EMAIL}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <InlineCta
-        heading={`In ${city.name}? Get a free estimate.`}
-        subtext={`Tell us about your roof in ${city.name} and we will call you back within two business hours.`}
-        primaryLabel="Get Free Estimate"
-        primaryHref="/#contact"
-      />
 
       <Footer />
     </>

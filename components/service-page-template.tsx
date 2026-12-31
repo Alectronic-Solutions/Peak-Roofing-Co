@@ -1,10 +1,20 @@
 import Link from 'next/link'
 import PageHero from '@/components/page-hero'
+import type { RoofScene } from '@/components/roof-slab'
 import FaqAccordion from '@/components/faq-accordion'
 import LocalSeoSchema from '@/components/local-seo-schema'
 import { Footer } from '@/components/footer'
 import { SERVICES, type Service } from '@/lib/services'
 import { reviewsFor, initialsOf } from '@/lib/reviews'
+
+const ROOF: Record<string, RoofScene> = {
+  'roof-replacement': 'layers',
+  'storm-damage': 'storm',
+  'drone-inspections': 'drone',
+  'insurance-claims': 'claim',
+  'commercial-roofing': 'flat',
+  financing: 'renew',
+}
 
 interface ServicePageTemplateProps {
   service: Service
@@ -28,7 +38,7 @@ export default function ServicePageTemplate({ service, children }: ServicePageTe
           { label: 'Services', href: '/services/' },
           { label: service.shortTitle, href: `/services/${service.slug}/` },
         ]}
-        bgImage={service.heroImage}
+        roof={ROOF[service.slug]}
         ctaLabel="Get Free Estimate"
         ctaHref="/#contact"
         showPhone
@@ -82,7 +92,7 @@ export default function ServicePageTemplate({ service, children }: ServicePageTe
         </div>
       </section>
 
-      <section className="bg-forest-950 py-16 lg:py-24">
+      <section className="bg-forest-950 py-16 text-white lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[380px_1fr] lg:gap-16 lg:px-10">
           <h2 className="font-display text-3xl leading-tight text-white sm:text-4xl">Questions about {service.shortTitle.toLowerCase()}</h2>
           <FaqAccordion items={service.faqs} outputSchema schemaPageName={`${service.title} FAQ`} />

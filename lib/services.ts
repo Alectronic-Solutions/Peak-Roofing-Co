@@ -10,7 +10,6 @@ export interface Service {
   description: string
   price: string
   priceDetail: string
-  heroImage: string
   /** Smaller crop of the hero for cards. */
   cardImage: string
   icon: IconName
@@ -33,7 +32,6 @@ export const SERVICES: Service[] = [
       'When repairs stop making sense, a full replacement protects your home for the next 30 years. We handle everything from tear-off to final inspection.',
     price: 'From $4.50/sq ft',
     priceDetail: '$4.50–$8.00 per sq ft depending on pitch, materials, and decking condition.',
-    heroImage: asset('/images/hero-roof-replacement.webp'),
     cardImage: asset('/images/hero-roof-replacement-sm.webp'),
     icon: 'house',
     features: [
@@ -74,16 +72,15 @@ export const SERVICES: Service[] = [
       'Hail and wind damage is often invisible from the ground. Our drone finds every impact point and you get the photo report your insurer will ask for.',
     price: 'Deductible only',
     priceDetail: 'We work directly with your insurer. Your deductible is all you pay in most cases.',
-    heroImage: asset('/images/hero-storm.webp'),
     cardImage: asset('/images/hero-storm-sm.webp'),
     icon: 'storm',
     badge: 'Most Urgent',
     features: [
-      'drone inspection within 2 hours',
+      'Drone inspection within 2 hours',
       'Full hail impact photo report, shareable with your insurer',
       'A foreman meets your adjuster on the roof',
       'Photos and an itemized estimate, ready for your claim',
-      'Work with all major carriers: State Farm, Allstate, Farmers, USAA',
+      'We meet the adjuster on your roof, whoever insures you',
       'Emergency tarping available same-day to prevent interior damage',
       'Approved storm claims: you pay your deductible, nothing more',
       'Claim window guidance: Illinois homeowners have up to 2 years',
@@ -115,11 +112,10 @@ export const SERVICES: Service[] = [
       'Our pilots fly a complete roof inspection so you know exactly what\'s up there. No ladders, no risk, no guessing.',
     price: 'Free with estimate',
     priceDetail: 'Free with every estimate appointment. Standalone inspection: $149.',
-    heroImage: asset('/images/hero-drone.webp'),
     cardImage: asset('/images/hero-drone-sm.webp'),
     icon: 'drone',
     features: [
-      'pilots, fully insured',
+      'Licensed drone pilots, fully insured',
       '4K imagery of every square foot of roof surface',
       'Hail impact mapping with annotated callouts',
       'Flashing failure detection at all penetrations',
@@ -155,7 +151,6 @@ export const SERVICES: Service[] = [
       'Insurers write their estimates from what their adjuster saw. We photograph and measure everything first, so nothing on your roof goes unseen.',
     price: 'Included, no extra fee',
     priceDetail: 'No additional fee for claims assistance. It\'s included with every storm repair job.',
-    heroImage: asset('/images/hero-insurance.webp'),
     cardImage: asset('/images/hero-insurance-sm.webp'),
     icon: 'shield',
     features: [
@@ -163,7 +158,7 @@ export const SERVICES: Service[] = [
       'An itemized estimate you can send to your insurer',
       'Attend the insurer\'s on-site inspection with you',
       'A free re-inspection if something was missed',
-      'Work with all major carriers: State Farm, Allstate, USAA, Farmers, Liberty Mutual',
+      'Works with whichever company insures you',
       'Document hidden damage before it\'s visible to the insurer',
       'No additional fee, included with every storm repair project',
       'Every photo and measurement is yours to keep',
@@ -195,7 +190,6 @@ export const SERVICES: Service[] = [
       'Spread the cost of a roof over 5 to 15 years. We compare offers from 12 lenders, and checking your rate is a soft pull that does not affect your credit score.',
     price: 'From 6.9% APR',
     priceDetail: 'Rates from 6.9%–12.9% APR depending on credit score and term. Soft pull only to check rates.',
-    heroImage: asset('/images/hero-financing.webp'),
     cardImage: asset('/images/hero-financing-sm.webp'),
     icon: 'card',
     features: [
@@ -235,7 +229,6 @@ export const SERVICES: Service[] = [
       'From small retail buildings to multi-tenant complexes, we install and maintain all flat and low-slope commercial roofing systems with minimal business disruption.',
     price: 'Custom quote',
     priceDetail: 'Commercial projects are quoted per square foot based on system type, size, and access. Contact us for a site visit.',
-    heroImage: asset('/images/hero-commercial.webp'),
     cardImage: asset('/images/hero-commercial-sm.webp'),
     icon: 'building',
     features: [

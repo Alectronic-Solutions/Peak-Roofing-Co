@@ -135,12 +135,6 @@
   }
 
   /* The roof layers land one after another, decking first. */
-  .roof-layer {
-    animation: roof-layer 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    transition: opacity 0.3s;
-    cursor: pointer;
-  }
-
   /* Scroll-reveal: driven by components/ui/reveal.tsx */
   .reveal {
     opacity: 0;
@@ -154,13 +148,6 @@
   .reveal.is-visible {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes roof-layer {
-  from {
-    opacity: 0;
-    transform: translate(26px, -34px);
   }
 }
 

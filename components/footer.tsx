@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Facebook, Instagram, Youtube, ArrowUp, ArrowRight } from 'lucide-react'
 import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import Link from 'next/link'
+import { ArrowUp } from 'lucide-react'
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL, asset } from '@/lib/company'
 import { submitForm } from '@/lib/forms'
 import { CITIES } from '@/lib/cities'
@@ -44,7 +44,7 @@ function NewsletterForm() {
   }
 
   if (status === 'done') {
-    return <p className="text-gold-400 text-xs font-semibold mt-4" role="status">You&apos;re subscribed, thanks!</p>
+    return <p className="text-gold-400 text-sm font-semibold mt-4" role="status">You&apos;re subscribed, thanks!</p>
   }
 
   return (
@@ -63,7 +63,7 @@ function NewsletterForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-xl px-4 py-2 text-xs transition-colors disabled:opacity-60"
+        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-xl px-4 py-2 text-sm transition-colors disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Subscribe'}
       </button>
@@ -104,7 +104,6 @@ export function Footer() {
               className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-gold-500 px-7 text-[15px] font-bold text-forest-950 shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition hover:bg-gold-400"
             >
               Get my free estimate
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href={PHONE_HREF}
@@ -149,7 +148,7 @@ export function Footer() {
             {/* Credentials */}
             <ul className="space-y-2 mb-6" aria-label="Credentials and licenses">
               {CREDENTIALS.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-slate-300 text-xs">
+                <li key={item} className="flex items-center gap-2.5 text-slate-300 text-sm">
                   <span className="w-1 h-1 bg-gold-400/60 rounded-full flex-shrink-0" aria-hidden="true" />
                   {item}
                 </li>
@@ -158,32 +157,14 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="mb-6">
-              <p className="text-white text-xs font-bold mb-1">Roofing tips & storm alerts</p>
+              <p className="text-white text-sm font-bold mb-1">Roofing tips & storm alerts</p>
               <NewsletterForm />
-            </div>
-
-            {/* Social links */}
-            <div className="-ml-3 flex gap-1">
-              {[
-                { icon: Facebook, label: 'Facebook', href: '#' },
-                { icon: Instagram, label: 'Instagram', href: '#' },
-                { icon: Youtube, label: 'YouTube', href: '#' },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center text-slate-300 transition-colors duration-200 hover:text-gold-300"
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </a>
-              ))}
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-bold text-xs mb-5">Services</h3>
+            <h3 className="text-white font-bold text-sm mb-5">Services</h3>
             <ul className="space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.label}>
@@ -200,7 +181,7 @@ export function Footer() {
 
           {/* Service Areas */}
           <div>
-            <h3 className="text-white font-bold text-xs mb-5">Service Areas</h3>
+            <h3 className="text-white font-bold text-sm mb-5">Service Areas</h3>
             <ul className="space-y-3">
               {SERVICE_AREAS.map((area) => (
                 <li key={area.slug}>
@@ -217,7 +198,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-bold text-xs mb-5">Contact</h3>
+            <h3 className="text-white font-bold text-sm mb-5">Contact</h3>
             <ul className="space-y-4">
               <li>
                 <a
@@ -227,7 +208,7 @@ export function Footer() {
                   <SiteIcon name="phone" size={22} />
                   <span className="text-sm font-semibold">{PHONE_DISPLAY}</span>
                 </a>
-                <p className="text-slate-300 text-xs mt-1 pl-8">24/7 storm line</p>
+                <p className="text-slate-300 text-sm mt-1 pl-8">24/7 storm line</p>
               </li>
               <li>
                 <a
@@ -247,9 +228,9 @@ export function Footer() {
               </li>
               <li>
                 <div className="pl-8 space-y-0.5">
-                  <p className="text-slate-300 text-xs">Mon–Fri: 7am–6pm</p>
-                  <p className="text-slate-300 text-xs">Saturday: 8am–2pm</p>
-                  <p className="text-red-400 text-xs font-semibold mt-1.5">Storm line answered 24/7</p>
+                  <p className="text-slate-300 text-sm">Mon–Fri: 7am–6pm</p>
+                  <p className="text-slate-300 text-sm">Saturday: 8am–2pm</p>
+                  <p className="text-red-400 text-sm font-semibold mt-1.5">Storm line answered 24/7</p>
                 </div>
               </li>
             </ul>
@@ -260,22 +241,22 @@ export function Footer() {
         <div className="border-t border-white/[0.08] pt-6 flex flex-col gap-4">
           {/* Top row: copyright + legal links */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-            <p className="text-slate-300 text-xs leading-relaxed">
+            <p className="text-slate-300 text-sm leading-relaxed">
               © {currentYear} Peak Roofing Co. All rights reserved.
             </p>
             <nav aria-label="Legal links" className="flex-shrink-0">
               <ul className="flex gap-4 sm:gap-5 flex-wrap">
-                <li><Link href="/privacy-policy/" className="text-slate-300 text-xs hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/terms/" className="text-slate-300 text-xs hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link href="/sitemap/" className="text-slate-300 text-xs hover:text-white transition-colors">Sitemap</Link></li>
-                <li><Link href="/photo-credits/" className="text-slate-300 text-xs hover:text-white transition-colors">Photo credits</Link></li>
+                <li><Link href="/privacy-policy/" className="text-slate-300 text-sm hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms/" className="text-slate-300 text-sm hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link href="/sitemap/" className="text-slate-300 text-sm hover:text-white transition-colors">Sitemap</Link></li>
+                <li><Link href="/photo-credits/" className="text-slate-300 text-sm hover:text-white transition-colors">Photo credits</Link></li>
               </ul>
             </nav>
           </div>
 
           {/* Bottom row: designed by + back to top */}
           <div className="flex justify-between items-center">
-            <p className="text-slate-300 text-xs">
+            <p className="text-slate-300 text-sm">
               Designed by{' '}
               <a
                 href="https://alectronicsolutions.com"
@@ -288,7 +269,7 @@ export function Footer() {
             </p>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-400 text-xs font-medium transition-colors group"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors group"
               aria-label="Back to top"
             >
               <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />

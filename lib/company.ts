@@ -14,7 +14,7 @@ export const asset = (path: string) => `${BASE_PATH}${path}`
 
 export const PHONE_DISPLAY = '(217) 555-0100'
 export const PHONE_HREF = 'tel:+12175550100'
-export const EMAIL = 'info@peakroofingco.com'
+export const EMAIL = 'info@peakroofingco.example'
 
 export const SITE_URL =
   process.env.NODE_ENV === 'production'

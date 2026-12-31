@@ -3,9 +3,8 @@
 import { useState } from 'react'
 import PageHero from '@/components/page-hero'
 import FaqAccordion from '@/components/faq-accordion'
-import InlineCta from '@/components/inline-cta'
 import { Footer } from '@/components/footer'
-import { YEARS_IN_BUSINESS, PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
+import { YEARS_IN_BUSINESS, PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 type Category = 'general' | 'storm' | 'financing' | 'process' | 'warranty'
 
@@ -72,22 +71,23 @@ export default function FaqPageClient() {
         eyebrow="FAQ"
         title="Roofing questions, answered"
         subtitle="Storm claims, financing, warranties, and what to expect on install day."
-        bgImage={asset('/images/hero-faq.webp')}
+        roof="layers"
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ', href: '/faq/' }]}
       />
 
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-white py-14 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-16">
           {/* Category filter */}
-          <div className="flex gap-2 flex-wrap mb-10">
+          <div role="group" aria-label="Topics" className="flex flex-wrap gap-2 lg:flex-col lg:items-start">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.value}
+                aria-pressed={category === cat.value}
                 onClick={() => setCategory(cat.value)}
-                className={`text-sm font-semibold rounded-xl px-5 py-2.5 transition-all ${
+                className={`min-h-11 rounded-md px-4 text-[17px] font-semibold transition-colors ${
                   category === cat.value
-                    ? 'bg-gold-500 text-forest-950'
-                    : 'bg-white/[0.05] text-slate-300 hover:bg-white/[0.09] hover:text-white border border-white/[0.08]'
+                    ? 'bg-forest-900 text-white'
+                    : 'bg-sky-pale hover:bg-forest-900/20'
                 }`}
               >
                 {cat.label}
@@ -96,19 +96,13 @@ export default function FaqPageClient() {
           </div>
 
           <FaqAccordion
+            key={category}
             items={FAQS[category]}
             outputSchema
             schemaPageName={`Peak Roofing Co FAQ: ${CATEGORIES.find((c) => c.value === category)?.label}`}
           />
         </div>
       </section>
-
-      <InlineCta
-        heading="Still have questions?"
-        subtext="Call and talk to someone in our Springfield office."
-        primaryLabel={`Call ${PHONE_DISPLAY}`}
-        primaryHref={PHONE_HREF}
-      />
 
       <Footer />
     </>

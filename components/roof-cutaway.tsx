@@ -1,38 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-
-/*
-  A roof with its layers peeled back, bottom to top. Every shape is worked out from one tilted
-  plane: u runs along the ridge, v runs from the gutter up to the ridge.
-*/
-const at = (u: number, v: number, lift = 0) =>
-  `${(52 + u * 560 + v * 128).toFixed(1)} ${(452 - v * 318 - lift).toFixed(1)}`
-const plane = (u0: number, v0: number, u1: number, v1: number, lift = 0) =>
-  `M${at(u0, v0, lift)}L${at(u1, v0, lift)}L${at(u1, v1, lift)}L${at(u0, v1, lift)}Z`
-
-const COURSES = 11
-const TONES = ['#3A4B45', '#2F3F3A', '#465952', '#35463F', '#50635B']
-const FROM = 0.6 // where the shingles start
-
-type Tab = { d: string; fill: string }
-const tabs: Tab[] = []
-for (let row = 0; row < COURSES; row++) {
-  const v0 = row / COURSES
-  const v1 = (row + 1) / COURSES
-  const start = FROM + (row % 3) * 0.018
-  let u = start
-  let i = 0
-  while (u < 1) {
-    const w = 0.045 + ((row * 7 + i * 5) % 4) * 0.011
-    tabs.push({
-      d: plane(u, v0, Math.min(1, u + w - 0.003), v1 + 0.004, 9),
-      fill: TONES[(row * 3 + i * 2) % TONES.length],
-    })
-    u += w
-    i++
-  }
-}
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { RoofLayers } from './roof-slab'
+import css from './roof-slab.module.css'
 
 const LAYERS = [
   { name: 'Decking', text: 'The plywood everything is nailed to. We photograph it bare, and any soft sheet is swapped at a price you agreed before we started.' },
@@ -42,84 +12,90 @@ const LAYERS = [
   { name: 'Ridge vent', text: 'A gap along the peak that lets hot attic air out, so the shingles don’t cook from below in July.' },
 ]
 
-export function RoofCutaway() {
-  const [active, setActive] = useState(1)
-  const dim = (i: number) => ({ opacity: active === i ? 1 : 0.86 })
+/** The opening: a finished square of roof that comes apart as you scroll, then shows each layer in turn. */
+export function RoofOpening({ children }: { children: React.ReactNode }) {
+  const track = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(-1)
+  const picked = useRef(false)
+
+  useEffect(() => {
+    const el = track.current
+    const art = box.current
+    if (!el || !art) return
+    const set = (p: number, open: number) => {
+      art.style.setProperty('--p', p.toFixed(3))
+      art.style.setProperty('--open', open.toFixed(3))
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive(3)
+      return set(0.6, 1)
+    }
+    const wide = window.matchMedia('(min-width: 1024px)')
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (wide.matches) {
+        const r = el.getBoundingClientRect()
+        const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)))
+        set(p, Math.min(1, 0.12 + p / 0.28))
+        setActive(p < 0.2 ? -1 : Math.min(4, Math.floor((p - 0.2) / 0.16)))
+      } else {
+        const p = Math.min(1, window.scrollY / 420)
+        set(p, 0.12 + p * 0.88)
+        if (!picked.current) setActive(p < 0.35 ? -1 : 1)
+      }
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  function choose(i: number) {
+    picked.current = true
+    setActive(i)
+    const el = track.current
+    if (!el || el.offsetHeight <= window.innerHeight * 1.5 || !window.matchMedia('(min-width: 1024px)').matches) return
+    const top = el.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: top + (0.28 + i * 0.16) * (el.offsetHeight - window.innerHeight), behavior: 'smooth' })
+  }
 
   return (
-    <div>
-      <svg viewBox="40 84 720 466" className="block w-full" aria-hidden="true">
-        {/* House under the roof */}
-        <path d="M96 470H672V550H96Z" fill="#F4F1E8" />
-        {[486, 502, 518, 534].map((y) => (
-          <path key={y} d={`M96 ${y}H672`} stroke="#D5D0C0" strokeWidth="1.5" />
-        ))}
-        <path d="M96 470H672V480H96Z" fill="#07261B" opacity=".18" />
-
-        <g className="roof-layer" style={{ animationDelay: '0ms' }} onClick={() => setActive(0)}>
-          <path d={plane(0, 0, 1, 1)} fill="#D8A868" />
-          <path d={`M${at(0, 0)}L${at(1, 0)}l0 16L52 468Z`} fill="#A87637" />
-          {[0.25, 0.5, 0.75].map((v) => (
-            <path key={v} d={`M${at(0, v)}L${at(1, v)}`} stroke="#9A6A2E" strokeWidth="2" />
-          ))}
-          {[0.1, 0.34, 0.58].map((u, i) => (
-            <path key={u} d={`M${at(u, i % 2 ? 0.25 : 0)}L${at(u, i % 2 ? 0.5 : 0.25)}M${at(u, i % 2 ? 0.75 : 0.5)}L${at(u, i % 2 ? 1 : 0.75)}`} stroke="#9A6A2E" strokeWidth="2" />
-          ))}
-        </g>
-        <g className="roof-layer" style={{ animationDelay: '160ms', ...dim(1) }} onClick={() => setActive(1)}>
-          <path d={plane(0.14, 0, 1, 0.34, 3)} fill="#1F6F8B" />
-          <path d={`M${at(0.14, 0.17, 3)}L${at(1, 0.17, 3)}`} stroke="#8CC3D4" strokeWidth="2" strokeDasharray="14 10" />
-        </g>
-        <g className="roof-layer" style={{ animationDelay: '320ms', ...dim(2) }} onClick={() => setActive(2)}>
-          <path d={plane(0.36, 0.2, 1, 1, 6)} fill="#E9EDE6" />
-          {[0.36, 0.52, 0.68, 0.84].map((v) => (
-            <path key={v} d={`M${at(0.36, v, 6)}L${at(1, v, 6)}`} stroke="#A9B5AC" strokeWidth="1.5" />
-          ))}
-        </g>
-        <g className="roof-layer" style={{ animationDelay: '480ms', ...dim(3) }} onClick={() => setActive(3)}>
-          <path d={plane(FROM + 0.01, 0, 1, 1, 7)} fill="#1B2824" />
-          {tabs.map((t) => (
-            <path key={t.d} d={t.d} fill={t.fill} />
-          ))}
-        </g>
-        <g className="roof-layer" style={{ animationDelay: '640ms' }} onClick={() => setActive(4)}>
-          <path d={plane(0.7, 0.965, 1, 1.035, 14)} fill="#1B2824" />
-          <path d={`M${at(0.7, 0.965, 14)}L${at(1, 0.965, 14)}`} stroke="#F59E0B" strokeWidth="4" />
-        </g>
-        {/* Gutter */}
-        <path d="M46 462H618V478H46Z" fill="#FBFAF6" stroke="#B9B6A8" />
-
-        {/* Numbered markers, matched to the buttons below. */}
-        {[[0.07, 0.62], [0.25, 0.1], [0.48, 0.62], [0.8, 0.45], [0.85, 1]].map(([u, v], i) => {
-          const [x, y] = at(u, v, i > 2 ? 12 : 4).split(' ').map(Number)
-          const on = i === active
-          return (
-            <g key={i} onClick={() => setActive(i)} className="cursor-pointer">
-              <circle cx={x} cy={y} r={on ? 23 : 18} fill={on ? '#F59E0B' : '#FFFFFF'} stroke="#04140E" strokeWidth="2.5" />
-              <text x={x} y={y + 7} textAnchor="middle" fontSize="20" fontWeight="700" fill="#04140E">{i + 1}</text>
-            </g>
-          )
-        })}
-      </svg>
-
-      <div role="group" aria-label="Layers of a roof, from the bottom up" className="mt-2 flex flex-wrap gap-1.5 sm:gap-2">
-        {LAYERS.map((l, i) => (
-          <button
-            key={l.name}
-            type="button"
-            aria-pressed={i === active}
-            onClick={() => setActive(i)}
-            className={`min-h-11 rounded-md px-3 text-[15px] font-semibold transition-colors ${
-              i === active ? 'bg-forest-900 text-white' : 'bg-white text-forest-950 hover:bg-forest-900/10'
-            }`}
-          >
-            {i + 1}. {l.name}
-          </button>
-        ))}
+    <div ref={track} className={css.track}>
+      <div className={css.pin}>
+        <div className="mx-auto grid w-full max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pt-[92px]">
+          <div className="lg:col-span-5">{children}</div>
+          <div className="lg:col-span-7">
+            <div ref={box} aria-hidden="true" className={`${css.box} h-[330px] [--fit:0.62] sm:h-[430px] sm:[--fit:0.9] lg:h-[min(560px,58svh)] lg:[--fit:0.8] xl:[--fit:0.92]`} style={{ '--open': 0.12, '--at': '43%' } as CSSProperties}>
+              <RoofLayers active={active} />
+            </div>
+            <div role="group" aria-label="Layers of a roof, from the bottom up" className="relative mt-2 flex flex-wrap gap-1.5 sm:gap-2">
+              {LAYERS.map((l, i) => (
+                <button
+                  key={l.name}
+                  type="button"
+                  aria-pressed={i === active}
+                  onClick={() => choose(i)}
+                  className={`min-h-11 rounded-md px-3 text-[15px] font-semibold transition-colors ${
+                    i === active ? 'bg-forest-900 text-white' : 'bg-white text-forest-950 hover:bg-forest-900/10'
+                  }`}
+                >
+                  {i + 1}. {l.name}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 min-h-[7rem] max-w-[56ch] text-[17px] leading-relaxed text-forest-950 sm:min-h-[5rem]">
+              {active < 0 ? 'This is a finished roof. Scroll to take it apart, or pick a layer.' : LAYERS[active].text}
+            </p>
+          </div>
+        </div>
       </div>
-      <p className="mt-3 min-h-[5.5rem] max-w-[56ch] text-[17px] leading-relaxed text-forest-950 sm:min-h-[3.75rem]" aria-live="polite">
-        {LAYERS[active].text}
-      </p>
     </div>
   )
 }

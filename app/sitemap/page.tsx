@@ -66,12 +66,12 @@ export default function SitemapPage() {
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Sitemap', href: '/sitemap/' }]}
       />
 
-      <section className="bg-forest-900 py-20">
+      <section className="bg-white text-forest-950 py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {SECTIONS.map((section) => (
               <div key={section.title}>
-                <h2 className="font-display text-lg font-semibold text-white mb-4 pb-2 border-b border-white/10">
+                <h2 className="font-display text-lg font-semibold text-forest-950 mb-4 pb-2 border-b border-white/10">
                   {section.title}
                 </h2>
                 <ul className="space-y-2">
@@ -79,7 +79,7 @@ export default function SitemapPage() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-slate-300 hover:text-gold-400 transition-colors text-sm"
+                        className="text-forest-950 hover:text-forest-950 transition-colors text-base"
                       >
                         {link.label}
                       </Link>
@@ -90,11 +90,11 @@ export default function SitemapPage() {
             ))}
           </div>
 
-          <p className="mt-12 text-xs text-slate-300 text-center">
+          <p className="mt-12 text-base text-forest-950 text-center">
             Machine-readable sitemap:{' '}
             <a
               href={`${BASE_PATH}/sitemap.xml`}
-              className="underline hover:text-slate-300 transition-colors"
+              className="underline hover:text-forest-950 transition-colors"
             >
               sitemap.xml
             </a>

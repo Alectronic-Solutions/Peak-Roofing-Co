@@ -1,11 +1,10 @@
-import { RoofCutaway } from '@/components/roof-cutaway'
+import { RoofOpening } from '@/components/roof-cutaway'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 export function HeroSection() {
   return (
-    <section className="bg-sky-pale pb-12 pt-[92px] text-forest-950 lg:pb-16 lg:pt-[136px]" aria-labelledby="hero-heading">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10">
-        <div className="lg:col-span-5">
+    <section className="bg-sky-pale pb-12 pt-[92px] text-forest-950 lg:pb-0 lg:pt-0" aria-labelledby="hero-heading">
+      <RoofOpening>
           <h1 id="hero-heading" className="font-display text-[clamp(2.6rem,10.5vw,3.6rem)] leading-[0.98] lg:text-[clamp(3.25rem,5vw,4.75rem)]">
             See what you’re paying for, layer by layer.
           </h1>
@@ -24,11 +23,7 @@ export function HeroSection() {
             </a>
           </div>
           <p className="mt-6 text-[15px]">Peak is a fictional roofer in Springfield, Illinois. This is a demo site.</p>
-        </div>
-        <div className="lg:col-span-7">
-          <RoofCutaway />
-        </div>
-      </div>
+      </RoofOpening>
     </section>
   )
 }

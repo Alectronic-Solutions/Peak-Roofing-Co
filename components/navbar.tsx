@@ -106,9 +106,9 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
         />
         <span className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/60 to-transparent" />
         <span className="relative">
-          <span className="text-[10px] font-bold text-gold-400">Featured project</span>
+          <span className="text-sm font-bold text-gold-400">Featured project</span>
           <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-white">
-            Taylorville: 47 roofs after the April 2024 hail.
+            A farm, a garage and a barn on one claim.
           </span>
           <span className="mt-1 block text-xs text-slate-300">A sample project for this demo</span>
         </span>
@@ -472,7 +472,7 @@ export function Navbar() {
 
       {/* Mobile drawer. Rendered outside <header>: its backdrop-filter would otherwise trap position:fixed. */}
       <div
-        className={`lg:hidden fixed inset-0 z-[60] transition-[visibility] duration-300 ${mobileOpen ? 'visible' : 'invisible'}`}
+        className={`lg:hidden fixed inset-0 overflow-hidden z-[60] transition-[visibility] duration-300 ${mobileOpen ? 'visible' : 'invisible'}`}
       >
         <div
           aria-hidden="true"
