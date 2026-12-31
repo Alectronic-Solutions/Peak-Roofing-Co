@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Big_Shoulders_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { DemoChat } from '@/components/DemoChat'
 import DemoNotice from './DemoNotice'
@@ -7,18 +7,23 @@ import { Navbar } from '@/components/navbar'
 import { MobileActionBar } from '@/components/mobile-action-bar'
 import { SITE_URL, BASE_PATH } from '@/lib/company'
 
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
+const archivo = localFont({
+  src: [
+    { path: './fonts/archivo.woff2', weight: '100 900', style: 'normal' },
+  ],
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
   variable: '--font-archivo',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 })
 
-const shoulders = Big_Shoulders_Display({
-  subsets: ['latin'],
-  weight: ['800'],
+const shoulders = localFont({
+  src: [
+    { path: './fonts/big-shoulders-display.woff2', weight: '800', style: 'normal' },
+  ],
   variable: '--font-shoulders',
   display: 'swap',
+  adjustFontFallback: 'Arial',
 })
 
 const TITLE = 'Peak Roofing Co | Springfield, IL Roofing Contractor Since 1987'
