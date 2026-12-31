@@ -106,7 +106,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               {localReviews.map((r) => (
                 <figure key={r.name} className="border-t-2 border-forest-950 pt-5">
                   <blockquote className="text-lg leading-relaxed">“{r.body}”</blockquote>
-                  <figcaption className="mt-3 font-bold">{r.name}. Sample quote.</figcaption>
+                  <figcaption className="mt-3 font-bold">{r.name.replace(/\.$/, "")}. Sample quote.</figcaption>
                 </figure>
               ))}
             </div>
