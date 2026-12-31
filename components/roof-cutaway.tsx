@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { SceneFrames, type SceneHandle } from './scene-frames'
+import { SceneFrames, type SceneHandle } from './SceneFrames'
 import css from './roof-slab.module.css'
 
 const LAYERS = [
