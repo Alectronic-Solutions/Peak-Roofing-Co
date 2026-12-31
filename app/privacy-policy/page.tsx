@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
-        subtitle="Last updated: January 1, 2025"
+        subtitle="What we collect when you ask for an estimate, and what we do with it."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy', href: '/privacy-policy/' }]}
       />
 
@@ -46,20 +46,17 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">3. Form Submission & Web3Forms</h2>
+              <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">3. The chat</h2>
               <p className="text-forest-950 leading-relaxed">
-                Our website forms are powered by Web3Forms (web3forms.com). When you submit a form, your information
-                is transmitted to Web3Forms' secure servers and forwarded to us via email. Web3Forms does not store
-                your submission data. Please review Web3Forms' own privacy policy for details on their data handling.
+                Questions you type into the chat go to an AI service so it can answer from this website. Please leave out anything private,
+                such as a claim or policy number. For anything about your own roof, call us.
               </p>
             </div>
 
             <div>
-              <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">4. Cookies & Analytics</h2>
+              <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">4. Cookies</h2>
               <p className="text-forest-950 leading-relaxed">
-                This website may use standard web analytics tools (e.g., Google Analytics) to understand how visitors
-                use our site. These tools may set cookies on your device. No personally identifiable information is
-                shared with analytics providers. You may disable cookies through your browser settings.
+                This website sets no cookies and runs no ads or visitor tracking.
               </p>
             </div>
 

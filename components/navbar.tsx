@@ -10,27 +10,23 @@ import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
 
 const CLOSE_DELAY_MS = 140
 
-const MENU_INTRO: Record<string, { eyebrow: string; title: string; body: string; cta: string }> = {
+const MENU_INTRO: Record<string, { title: string; body: string; cta: string }> = {
   Services: {
-    eyebrow: 'What we do',
     title: 'Every roofing service, one crew.',
     body: 'From a single leak to a full commercial re-roof, with a named foreman on every job.',
     cta: 'All services',
   },
   'Our Work': {
-    eyebrow: 'Our work',
     title: 'See the work before you hire us.',
     body: 'Recent jobs across Sangamon County and the towns around it, from emergency tarps to full re-roofs.',
     cta: 'Browse the gallery',
   },
   'Service Areas': {
-    eyebrow: 'Where we work',
     title: 'Local crews within 35 miles of Springfield.',
     body: 'Average response is under an hour anywhere in our area, and faster inside Springfield.',
     cta: 'All service areas',
   },
   Company: {
-    eyebrow: 'Since 1987',
     title: 'Family owned. Still answering our own phone.',
     body: 'Founded by James Harlow in 1987 and still run out of the same Springfield yard.',
     cta: 'Our story',
@@ -166,7 +162,6 @@ function MegaPanel({ menu, isActive }: { menu: NavMenu; isActive: (href: string)
   return (
     <div className="grid grid-cols-[230px_1fr_260px] gap-8 rounded-2xl border border-white/10 bg-forest-800/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl">
       <div className="flex flex-col border-r border-white/[0.08] pr-8">
-        <p className="text-[10px] font-bold text-gold-400">{intro.eyebrow}</p>
         <p className="mt-2 font-display text-xl font-bold leading-snug text-white">{intro.title}</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">{intro.body}</p>
         <Link

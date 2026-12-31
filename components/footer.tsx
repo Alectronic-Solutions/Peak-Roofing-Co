@@ -44,7 +44,7 @@ function NewsletterForm() {
   }
 
   if (status === 'done') {
-    return <p className="text-gold-400 text-sm font-semibold mt-4" role="status">You&apos;re subscribed, thanks!</p>
+    return <p className="text-gold-400 text-sm font-semibold mt-4" role="status">This is a demo, so nothing was sent.</p>
   }
 
   return (
