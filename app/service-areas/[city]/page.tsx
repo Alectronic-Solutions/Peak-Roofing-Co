@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Reveal } from '@/components/ui/reveal'
-import { Icon3D } from '@/components/ui/icon-3d'
-import { StarRow } from '@/components/testimonials-section'
+import { SiteIcon } from '@/components/ui/icon'
 import PageHero from '@/components/page-hero'
 import InlineCta from '@/components/inline-cta'
 import ServiceCardLink from '@/components/service-card-link'
@@ -24,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   if (!city) return { title: 'Not Found' }
   return {
     title: `${city.name} Roofing Contractor | Peak Roofing Co | Since 1987`,
-    description: `Licensed roofing contractor in ${city.name}, ${city.state}. Storm damage repair, roof replacement, free drone inspection. ${city.roofsCompleted} roofs completed. Call ${PHONE_DISPLAY}.`,
+    description: `Roofing contractor in ${city.name}, ${city.state}. Storm damage repair, roof replacement, free drone inspection. Call ${PHONE_DISPLAY}.`,
     alternates: { canonical: `/service-areas/${city.slug}/` },
   }
 }
@@ -39,7 +38,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const cityFaqs = [
     {
       q: `Do you serve all of ${city.name}?`,
-      a: `Yes, every neighborhood and ZIP code in and around ${city.name}. We have completed ${city.roofsCompleted} roofs there so far.`,
+      a: `Yes, every neighborhood and ZIP code in and around ${city.name}.`,
     },
     {
       q: `How quickly can you get to ${city.name} in an emergency?`,
@@ -51,7 +50,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     },
     {
       q: `What roofing materials hold up best in ${city.name}?`,
-      a: `Central Illinois gets hail, high wind, and ice. We usually recommend GAF Timberline AS II, a Class 4 impact-rated shingle. Some insurers give a premium discount for Class 4 roofs, so it is worth asking yours.`,
+      a: `Central Illinois gets hail, high wind, and ice. We usually recommend a Class 4 impact-rated shingle. Some insurers give a premium discount for Class 4 roofs, so it is worth asking yours.`,
     },
   ]
 
@@ -62,13 +61,13 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <PageHero
         eyebrow={`Serving ${city.name} since 1987`}
         title={`${city.name} Roofing Contractor`}
-        subtitle={`${city.roofsCompleted} roofs completed in ${city.name}, ${city.county}. Free drone inspections and written estimates.`}
+        subtitle={`Serving ${city.name} and ${city.county}. Free drone inspections and written estimates.`}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Service Areas', href: '/service-areas/' },
           { label: city.name, href: `/service-areas/${city.slug}/` },
         ]}
-        bgImage={asset('/images/hero-areas.jpg')}
+        bgImage={asset('/images/hero-areas.webp')}
         ctaLabel="Get Free Estimate"
         ctaHref="/#contact"
         showPhone
@@ -79,21 +78,21 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="grid sm:grid-cols-3 gap-5">
             <div className="flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <Icon3D name="house" size={52} />
+              <SiteIcon name="house" size={52} />
               <div>
-                <p className="font-display font-bold text-gold-400 text-3xl leading-none">{city.roofsCompleted}</p>
-                <p className="mt-1.5 text-slate-400 text-sm">Roofs completed in {city.name}</p>
+                <p className="font-display font-bold text-white text-3xl leading-none">1 day</p>
+                <p className="mt-1.5 text-slate-300 text-sm">Most {city.name} homes, start to finish</p>
               </div>
             </div>
             <div className="flex items-center gap-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <Icon3D name="clock" size={52} />
+              <SiteIcon name="clock" size={52} />
               <div>
                 <p className="font-display font-bold text-white text-3xl leading-none">~{city.avgResponseMinutes} min</p>
-                <p className="mt-1.5 text-slate-400 text-sm">Average response time</p>
+                <p className="mt-1.5 text-slate-300 text-sm">Average response time</p>
               </div>
             </div>
             <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-              <p className="text-slate-400 text-xs mb-2">
+              <p className="text-slate-300 text-xs mb-2">
                 {city.county} · {city.state} {city.zip}
                 {city.milesFromHQ > 0 && ` · ${city.milesFromHQ} mi from our yard`}
               </p>
@@ -109,8 +108,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center gap-2 mb-5">
-                <Icon3D name="alert" size={24} />
-                <p className="text-red-400 text-xs font-bold uppercase tracking-widest">
+                <SiteIcon name="alert" size={24} />
+                <p className="text-red-400 text-xs font-bold">
                   Recent storms in {city.name}
                 </p>
               </div>
@@ -157,15 +156,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <section className="bg-forest-950 py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">
-                From {city.name} homeowners
-              </p>
               <h2 className="font-display font-bold text-white text-3xl mb-10">What your neighbors say</h2>
             </Reveal>
             <Reveal className="grid sm:grid-cols-2 gap-5 max-w-4xl">
               {localReviews.map((r) => (
                 <figure key={r.name} className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                  <StarRow rating={r.rating} />
                   <blockquote className="mt-4 mb-5 text-slate-300 text-sm leading-relaxed">{r.body}</blockquote>
                   <figcaption className="flex items-center gap-3">
                     <span
@@ -176,7 +171,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                     </span>
                     <span>
                       <span className="block text-white font-semibold text-sm">{r.name}</span>
-                      <span className="block text-slate-400 text-xs">{r.serviceLabel} · {r.date}</span>
+                      <span className="block text-slate-300 text-xs">{r.serviceLabel} · {r.date}</span>
                     </span>
                   </figcaption>
                 </figure>
@@ -204,23 +199,23 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <Reveal className="grid sm:grid-cols-2 gap-6 max-w-3xl">
             <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-4">
-                <Icon3D name="pin" size={32} />
+                <SiteIcon name="pin" size={32} />
                 <h3 className="font-semibold text-white">Our yard</h3>
               </div>
               <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
               <p className="text-slate-300 text-sm mb-3">Springfield, IL 62701</p>
-              <p className="text-slate-400 text-xs">Mon–Fri 7am–6pm · Sat 8am–2pm</p>
+              <p className="text-slate-300 text-xs">Mon–Fri 7am–6pm · Sat 8am–2pm</p>
               <p className="text-red-400 text-xs font-semibold mt-1">Storm line answered 24/7</p>
             </div>
             <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-4">
-                <Icon3D name="phone" size={32} />
+                <SiteIcon name="phone" size={32} />
                 <h3 className="font-semibold text-white">Reach us</h3>
               </div>
               <a href={PHONE_HREF} className="block text-white font-bold text-lg hover:text-gold-400 transition-colors mb-1">
                 {PHONE_DISPLAY}
               </a>
-              <p className="text-slate-400 text-xs mb-4">Same number for the 24/7 storm line</p>
+              <p className="text-slate-300 text-xs mb-4">Same number for the 24/7 storm line</p>
               <a href={`mailto:${EMAIL}`} className="text-slate-300 text-sm hover:text-gold-400 transition-colors">
                 {EMAIL}
               </a>
@@ -231,7 +226,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
       <InlineCta
         heading={`In ${city.name}? Get a free estimate.`}
-        subtext={`We have roofed ${city.roofsCompleted} homes and businesses in ${city.name}.`}
+        subtext={`Tell us about your roof in ${city.name} and we will call you back within two business hours.`}
         primaryLabel="Get Free Estimate"
         primaryHref="/#contact"
       />

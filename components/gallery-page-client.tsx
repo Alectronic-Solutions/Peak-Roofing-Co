@@ -4,12 +4,12 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Reveal } from '@/components/ui/reveal'
 import { CountUp } from '@/components/ui/count-up'
-import { Icon3D, type IconName } from '@/components/ui/icon-3d'
+import { SiteIcon, type IconName } from '@/components/ui/icon'
 import PageHero from '@/components/page-hero'
 import InlineCta from '@/components/inline-cta'
 import { Footer } from '@/components/footer'
 import { PROJECTS, type Project } from '@/lib/projects'
-import { YEARS_IN_BUSINESS, ROOFS_COMPLETED_DISPLAY, RATING, asset } from '@/lib/company'
+import { YEARS_IN_BUSINESS, asset } from '@/lib/company'
 
 type FilterType = 'all' | Project['type']
 
@@ -29,10 +29,9 @@ const TYPE_META: Record<Project['type'], { label: string; icon: IconName; tone: 
 }
 
 const STATS = [
-  { value: ROOFS_COMPLETED_DISPLAY, label: 'Roofs completed' },
   { value: `${YEARS_IN_BUSINESS} yrs`, label: 'In business' },
-  { value: '1,200+', label: 'Insurance claims filed' },
-  { value: RATING, label: 'Average rating (of 5)' },
+  { value: '1 day', label: 'Typical home re-roof' },
+  { value: '10 yrs', label: 'Workmanship warranty' },
 ]
 
 function ProjectCard({ project }: { project: Project }) {
@@ -49,15 +48,15 @@ function ProjectCard({ project }: { project: Project }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-transparent to-transparent" />
         <span
-          className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur-sm ${meta.tone}`}
+          className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase backdrop-blur-sm ${meta.tone}`}
         >
-          <Icon3D name={meta.icon} size={16} />
+          <SiteIcon name={meta.icon} size={16} />
           {meta.label}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-base font-bold text-white">{project.title}</h3>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-300">
           {project.location} · {project.year} · {project.sqft.toLocaleString()} sq ft · {project.duration}
         </p>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{project.description}</p>
@@ -79,7 +78,7 @@ export default function GalleryPageClient() {
         title="Recent projects"
         subtitle="A sample of jobs from the last few years across Springfield and the surrounding towns, from storm tarps to full commercial re-roofs."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Our Work', href: '/gallery/' }]}
-        bgImage={asset('/images/hero-gallery.jpg')}
+        bgImage={asset('/images/hero-gallery.webp')}
         ctaLabel="Get Free Estimate"
         ctaHref="/#contact"
       />
@@ -130,7 +129,7 @@ export default function GalleryPageClient() {
                 <p className="font-display font-bold text-gold-400 text-4xl mb-1">
                   <CountUp value={s.value} />
                 </p>
-                <p className="text-slate-400 text-sm">{s.label}</p>
+                <p className="text-slate-300 text-sm">{s.label}</p>
               </div>
             ))}
           </Reveal>

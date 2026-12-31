@@ -19,7 +19,7 @@ export default function PhotoCreditsPage() {
         title="Photo credits"
         subtitle="Photography on this site comes from the photographers and libraries below, used under the licenses listed."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Photo Credits', href: '/photo-credits/' }]}
-        bgImage={asset('/images/hero-faq.jpg')}
+        bgImage={asset('/images/hero-faq.webp')}
       />
 
       <section className="bg-forest-900 py-16">
@@ -28,7 +28,7 @@ export default function PhotoCreditsPage() {
             {PHOTO_CREDITS.map((c) => (
               <li key={c.file} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <span className="text-sm text-white">{c.subject}</span>
-                <span className="text-xs text-slate-400 sm:text-right">
+                <span className="text-xs text-slate-300 sm:text-right">
                   {c.author ? `${c.author} · ` : ''}
                   <a href={c.link} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-gold-300 hover:underline">
                     {c.site}
@@ -45,7 +45,7 @@ export default function PhotoCreditsPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs leading-relaxed text-slate-400">
+          <p className="mt-6 text-xs leading-relaxed text-slate-300">
             Photos licensed CC BY-SA are shown resized and cropped from the originals. Icons on this site are original
             artwork made for Peak Roofing Co.
           </p>

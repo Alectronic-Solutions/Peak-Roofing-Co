@@ -5,10 +5,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Loader2 } from 'lucide-react'
-import { Icon3D, type IconName } from '@/components/ui/icon-3d'
+import { SiteIcon, type IconName } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import { submitForm } from '@/lib/forms'
-import { PHONE_DISPLAY, PHONE_HREF, EMAIL, LICENSE } from '@/lib/company'
+import { PHONE_DISPLAY, PHONE_HREF, EMAIL } from '@/lib/company'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -40,13 +40,6 @@ const SERVICES = [
   'General Question',
 ]
 
-const TRUST_ITEMS: { icon: IconName; text: string; sub: string }[] = [
-  { icon: 'shield', text: 'Licensed & $2M insured', sub: LICENSE },
-  { icon: 'medal', text: 'GAF Master Elite®', sub: 'Top 2% of contractors nationally' },
-  { icon: 'clock', text: 'Call back within 2 hours', sub: 'Mon–Fri 7am–6pm, Sat 8am–2pm' },
-  { icon: 'seal', text: 'BBB accredited, A+ rating', sub: 'Since 2001' },
-]
-
 export function ContactForm() {
   const [formState, setFormState] = useState<FormState>('idle')
   const [fields, setFields] = useState<Fields>(INITIAL_FIELDS)
@@ -73,9 +66,8 @@ export function ContactForm() {
 
         {/* Header */}
         <Reveal className="max-w-xl mb-10 lg:mb-16">
-          <span className="text-gold-400 text-xs font-bold uppercase tracking-[0.18em]">Contact</span>
-          <h2 className="mt-4 font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.08] tracking-tight">
-            Get in Touch
+          <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.08] tracking-tight">
+            Get it looked at
           </h2>
           <p className="mt-4 text-slate-300 text-lg leading-relaxed">
             Tell us what’s going on with your roof. Someone from our Springfield office will call you back within 2 business hours.
@@ -84,12 +76,12 @@ export function ContactForm() {
 
         {formState === 'success' ? (
           <div className="max-w-lg mx-auto text-center py-16 animate-scale-in" role="status">
-            <Icon3D name="check" size={88} className="mx-auto mb-5" />
+            <SiteIcon name="check" size={88} className="mx-auto mb-5" />
             <h3 className="font-display text-3xl font-bold text-white mb-3">Got it. Thanks.</h3>
             <p className="text-slate-300 text-lg leading-relaxed mb-4">
               A team member will reach out within 2 business hours.
             </p>
-            <p className="text-slate-400 text-sm">
+            <p className="text-slate-300 text-sm">
               For urgent matters, call{' '}
               <a href={PHONE_HREF} className="text-gold-400 hover:text-gold-300 font-medium">
                 {PHONE_DISPLAY}
@@ -119,7 +111,7 @@ export function ContactForm() {
                     value={fields.name}
                     onChange={(e) => update('name', e.target.value)}
                     placeholder="Jane Smith"
-                    className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
+                    className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-300 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
@@ -136,7 +128,7 @@ export function ContactForm() {
                     value={fields.phone}
                     onChange={(e) => update('phone', e.target.value)}
                     placeholder="(555) 000-0000"
-                    className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
+                    className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-300 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
                   />
                 </div>
               </div>
@@ -155,7 +147,7 @@ export function ContactForm() {
                   value={fields.email}
                   onChange={(e) => update('email', e.target.value)}
                   placeholder="jane@example.com"
-                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
+                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-300 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
                 />
               </div>
 
@@ -171,7 +163,7 @@ export function ContactForm() {
                   value={fields.address}
                   onChange={(e) => update('address', e.target.value)}
                   placeholder="123 Main St, Springfield, IL 62701"
-                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
+                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-300 focus-visible:ring-0 focus-visible:border-gold-400/70 min-h-[48px] rounded-xl hover:border-white/20 transition-colors"
                 />
               </div>
 
@@ -211,7 +203,7 @@ export function ContactForm() {
                   value={fields.description}
                   onChange={(e) => update('description', e.target.value)}
                   placeholder="Roof age, any leaks or visible damage, whether there’s an insurance claim, how soon you need us…"
-                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-400 focus-visible:ring-0 focus-visible:border-gold-400/70 rounded-xl hover:border-white/20 transition-colors resize-none"
+                  className="bg-white/[0.04] border-white/[0.10] text-white placeholder:text-slate-300 focus-visible:ring-0 focus-visible:border-gold-400/70 rounded-xl hover:border-white/20 transition-colors resize-none"
                 />
               </div>
 
@@ -243,7 +235,7 @@ export function ContactForm() {
                 )}
               </button>
 
-              <p className="text-slate-400 text-xs text-center">
+              <p className="text-slate-200 text-sm text-center">
                 By sending this you agree that Peak Roofing Co may call or email you about this request. We don’t share your details.
               </p>
             </Reveal>
@@ -252,61 +244,47 @@ export function ContactForm() {
             <Reveal delay={120} className="space-y-6">
 
               {/* Contact info */}
-              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                <h3 className="font-display text-base font-bold text-white mb-5">Direct Contact</h3>
+              <div className="border-t border-white/25 pt-6">
+                <h3 className="font-display text-base font-bold text-white mb-5">Or call, write or stop by</h3>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <Icon3D name="phone" size={34} />
+                    <SiteIcon name="phone" size={34} />
                     <div>
                       <a href={PHONE_HREF} className="text-white font-semibold text-sm hover:text-gold-400 transition-colors">
                         {PHONE_DISPLAY}
                       </a>
-                      <p className="text-slate-400 text-xs mt-0.5">24/7 Storm Emergency Line</p>
+                      <p className="text-slate-200 text-sm mt-0.5">24/7 Storm Emergency Line</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Icon3D name="mail" size={34} />
+                    <SiteIcon name="mail" size={34} />
                     <div>
                       <a href={`mailto:${EMAIL}`} className="text-white font-semibold text-sm hover:text-gold-400 transition-colors break-all">
                         {EMAIL}
                       </a>
-                      <p className="text-slate-400 text-xs mt-0.5">Replies within 1 business day</p>
+                      <p className="text-slate-200 text-sm mt-0.5">Replies within 1 business day</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Icon3D name="pin" size={34} />
+                    <SiteIcon name="pin" size={34} />
                     <div>
                       <p className="text-white font-semibold text-sm">123 Industrial Blvd</p>
-                      <p className="text-slate-400 text-xs mt-0.5">Springfield, IL 62701</p>
+                      <p className="text-slate-200 text-sm mt-0.5">Springfield, IL 62701</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Icon3D name="clock" size={34} />
+                    <SiteIcon name="clock" size={34} />
                     <div>
                       <p className="text-white font-semibold text-sm">Office Hours</p>
-                      <p className="text-slate-400 text-xs mt-0.5">Mon–Fri: 7am–6pm</p>
-                      <p className="text-slate-400 text-xs">Saturday: 8am–2pm</p>
+                      <p className="text-slate-200 text-sm mt-0.5">Mon–Fri: 7am–6pm</p>
+                      <p className="text-slate-200 text-sm">Saturday: 8am–2pm</p>
                       <p className="text-red-400 text-xs font-semibold mt-1">Storm line answered 24/7</p>
                     </div>
                   </li>
                 </ul>
               </div>
 
-              {/* Trust badges */}
-              <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                <h3 className="font-display text-base font-bold text-white mb-5">Why Trust Us</h3>
-                <ul className="space-y-4">
-                  {TRUST_ITEMS.map((item) => (
-                    <li key={item.text} className="flex items-center gap-3">
-                      <Icon3D name={item.icon} size={34} />
-                      <div>
-                        <p className="text-slate-200 text-sm font-medium">{item.text}</p>
-                        <p className="text-slate-400 text-xs mt-0.5">{item.sub}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              
             </Reveal>
           </div>
         )}

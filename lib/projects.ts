@@ -14,7 +14,7 @@ export interface Project {
   duration: string
 }
 
-const img = (name: string) => asset(`/images/${name}.jpg`)
+const img = (name: string) => asset(`/images/${name}.webp`)
 
 export const PROJECTS: Project[] = [
   {
@@ -23,7 +23,7 @@ export const PROJECTS: Project[] = [
     location: 'Chatham',
     year: 2024,
     type: 'replacement',
-    material: 'GAF Timberline HDZ, Charcoal',
+    material: 'Architectural shingle, Charcoal',
     image: img('proj-full-replacement'),
     imageAlt: 'Two roofers in safety harnesses working on a new charcoal shingle roof',
     description: 'Tear-off of 22-year-old 3-tab shingles. New ice & water shield at the eaves and valleys, two sheets of decking replaced, and a new ridge vent.',
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     location: 'Taylorville',
     year: 2024,
     type: 'storm',
-    material: 'GAF Timberline AS II, Weathered Wood',
+    material: 'Class 4 impact shingle, Weathered Wood',
     image: img('proj-hail-repair'),
     imageAlt: 'Roofers in harnesses fastening new shingles after a hailstorm',
     description: 'April 2024 hail bruised shingles on every plane. Claim filed with our drone report and approved in 18 days. The homeowner paid their deductible.',
@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
     location: 'Springfield',
     year: 2023,
     type: 'replacement',
-    material: 'GAF Timberline HDZ, Hickory',
+    material: 'Architectural shingle, Hickory',
     image: img('proj-tear-off'),
     imageAlt: 'Roofer tearing old shingles off a house roof with a shovel',
     description: 'Original 1987 roof with a second layer nailed over it. Both layers came off, and 340 sq ft of soft OSB decking was replaced before the new roof went on.',
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     location: 'Chatham',
     year: 2023,
     type: 'storm',
-    material: 'GAF Timberline AS II, Barkwood',
+    material: 'Class 4 impact shingle, Barkwood',
     image: img('proj-wind-tarp'),
     imageAlt: 'Worker in a hard hat nailing down an emergency tarp on a shingle roof',
     description: 'August 2023 straight-line winds lifted the ridge cap and three field sections. Tarped the same evening, permanent repair finished two days later.',
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     location: 'Sherman',
     year: 2022,
     type: 'insurance',
-    material: 'GAF Timberline HDZ, Slate + metal outbuilding panels',
+    material: 'Architectural shingle, Slate + metal outbuilding panels',
     image: img('proj-farm-storm'),
     imageAlt: 'Storm-damaged farm buildings and grain bins behind a cornfield',
     description: 'July 2022 storms damaged the house, a detached garage, and a pole barn. All three went on a single claim, so the owners paid one deductible.',
@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
     location: 'Rochester',
     year: 2023,
     type: 'replacement',
-    material: 'GAF Timberline HDZ, Fox Hollow Gray',
+    material: 'Architectural shingle, Fox Hollow Gray',
     image: img('proj-new-construction'),
     imageAlt: 'Row of newer homes with architectural shingle roofs',
     description: 'Ten-year-old builder-grade shingles replaced ahead of resale. The drone inspection also found two flashing details the builder had skipped.',
@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
     location: 'Riverton',
     year: 2023,
     type: 'replacement',
-    material: 'GAF Timberline AS II, Driftwood',
+    material: 'Class 4 impact shingle, Driftwood',
     image: img('proj-ice-dam'),
     imageAlt: 'Icicles hanging from the shingled eave of a dark-sided house',
     description: 'Ice dams were pushing water into the walls every winter. Re-roofed with 6 feet of ice & water shield at the eaves and added intake ventilation.',
@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     location: 'Auburn',
     year: 2023,
     type: 'replacement',
-    material: 'GAF Timberline HDZ, Pewter Gray',
+    material: 'Architectural shingle, Pewter Gray',
     image: img('proj-cedar-shake'),
     imageAlt: 'Weathered, split cedar shake roofing',
     description: '1940s home with its original cedar shake under a later 3-tab layer. Careful two-layer tear-off that kept the original roof boards where they were sound.',
@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
     location: 'Springfield',
     year: 2024,
     type: 'insurance',
-    material: 'GAF Timberline HDZ, Mission Brown',
+    material: 'Architectural shingle, Mission Brown',
     image: img('proj-insurance-replacement'),
     imageAlt: 'Roofer standing on a partially torn-off roof of a brick house',
     description: 'Full replacement after the April 2024 hail. The homeowner paid a $1,250 deductible; the insurer covered the remaining $13,550 of the approved claim.',
@@ -166,7 +166,7 @@ export const PROJECTS: Project[] = [
     location: 'Petersburg',
     year: 2024,
     type: 'storm',
-    material: 'GAF Timberline AS II, Charcoal',
+    material: 'Class 4 impact shingle, Charcoal',
     image: img('proj-drone-find'),
     imageAlt: 'Aerial drone photo looking down on a house roof',
     description: 'The homeowner asked for an inspection after neighbors filed claims. Our drone found wind-creased shingles on the back slopes that could not be seen from the ground. Claim approved.',

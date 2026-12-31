@@ -56,14 +56,14 @@ export default function TermsPage() {
                 Peak Roofing Co provides a 10-year workmanship warranty on all installation labor. This warranty
                 covers defects in installation craftsmanship but does not cover: damage from severe weather events,
                 tree impact, foot traffic, improper modifications by others, or normal material wear. Material
-                warranties are provided separately by the manufacturer (GAF: 30-year limited).
+                warranties are provided separately by the manufacturer.
               </p>
             </div>
 
             <div>
               <h2 className="font-display font-bold text-white text-2xl mb-4">5. Insurance Claims Assistance</h2>
               <p className="text-slate-300 leading-relaxed">
-                When we assist with insurance claims, we act as your advocate, not your insurer. We make no
+                When we assist with insurance claims, we supply photos, measurements and estimates. We are not a public adjuster. We make no
                 guarantee that your claim will be approved or that any specific settlement amount will be reached.
                 Our claims assistance is included at no additional fee and does not constitute legal advice.
               </p>
@@ -100,8 +100,8 @@ export default function TermsPage() {
               <p className="text-slate-300 leading-relaxed">
                 Peak Roofing Co<br />
                 123 Industrial Blvd, Springfield, IL 62701<br />
-                <a href="mailto:info@peakroofingco.com" className="text-gold-400 hover:text-gold-300">info@peakroofingco.com</a><br />
-                <a href="tel:+15555550100" className="text-gold-400 hover:text-gold-300">(555) 555-0100</a>
+                <a href="mailto:info@peakroofingco.com" className="text-gold-400 underline hover:text-gold-300">info@peakroofingco.com</a><br />
+                <a href="tel:+12175550100" className="text-gold-400 underline hover:text-gold-300">(217) 555-0100</a>
               </p>
             </div>
           </div>

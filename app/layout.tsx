@@ -1,28 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import './globals.css'
+import { DemoChat } from '@/components/DemoChat'
 import DemoNotice from './DemoNotice'
 import { Navbar } from '@/components/navbar'
 import { MobileActionBar } from '@/components/mobile-action-bar'
-import ScrollProgressBar from '@/components/scroll-progress-bar'
-import { Icon3DDefs } from '@/components/ui/icon-3d'
 import { SITE_URL, BASE_PATH } from '@/lib/company'
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 })
 
 const TITLE = 'Peak Roofing Co | Springfield, IL Roofing Contractor Since 1987'
 const DESCRIPTION =
-  'GAF Master Elite roofer serving Springfield and Sangamon County since 1987. Roof replacement, storm damage repair, free drone inspections, and insurance claim help. 24/7 storm line.'
+  'Roofer serving Springfield and Sangamon County since 1987. Roof replacement, storm damage repair, free drone inspections, and photo reports for insurance claims. 24/7 storm line.'
 
 export const viewport: Viewport = {
   themeColor: '#04140E',
@@ -60,20 +54,48 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body className="font-sans antialiased">
-        <Icon3DDefs />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-gold-500 focus:text-forest-950 focus:font-bold focus:px-4 focus:py-2 focus:rounded-lg"
         >
           Skip to main content
         </a>
-        <ScrollProgressBar />
         <Navbar />
         <main id="main-content">{children}</main>
         <DemoNotice />
         <MobileActionBar />
+        <DemoChat
+          site="peak-roofing"
+          name="Peak Roofing"
+          note="AI assistant for a fictional roofer. It can make mistakes, and it cannot book a visit."
+          greeting="Hi. Tell me what your roof is doing, or ask about prices, warranties and timing."
+          starters={['Water is coming through my ceiling', 'What would a new roof cost?', 'Did that hail hurt my shingles?']}
+          base={BASE_PATH}
+          pages={{
+            '/services': 'the Services page',
+            '/services/roof-replacement': 'the Roof replacement page',
+            '/services/storm-damage': 'the Storm damage page',
+            '/services/insurance-claims': 'the Insurance claims page',
+            '/services/financing': 'the Financing page',
+            '/service-areas': 'the Service areas page',
+            '/gallery': 'the Gallery',
+            '/faq': 'the FAQ page',
+          }}
+          theme={{
+            '--chat-main': '#07261B',
+            '--chat-on-main': '#FFFFFF',
+            '--chat-paper': '#FFFFFF',
+            '--chat-card': '#E3EFF3',
+            '--chat-ink': '#04140E',
+            '--chat-line': 'rgb(4 20 14 / 0.2)',
+            '--chat-radius': '6px',
+            '--chat-font': 'var(--font-archivo), system-ui, sans-serif',
+            '--chat-head-font': 'var(--font-archivo), system-ui, sans-serif',
+            '--chat-lift': '4.75rem',
+          }}
+        />
       </body>
     </html>
   )

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import { CITIES } from '@/lib/cities'
 
@@ -38,10 +38,9 @@ export function ServiceAreasSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_480px] lg:gap-16 lg:px-10">
         <div>
           <Reveal>
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">Service Areas</span>
             <h2 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white lg:text-[3.25rem]">
               Local crews,
-              <span className="block text-slate-400">minutes from your door.</span>
+              <span className="block text-slate-300">minutes from your door.</span>
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
               We work within 35 miles of Springfield, across Sangamon County and into Christian, Menard, Logan, and Morgan
@@ -65,11 +64,11 @@ export function ServiceAreasSection() {
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
-                    <Icon3D name="pin" size={22} />
+                    <SiteIcon name="pin" size={22} />
                     <span className="text-sm font-semibold text-white">{city.name}</span>
                   </span>
-                  <span className="flex items-center gap-1 text-xs text-slate-400">
-                    <Icon3D name="clock" size={15} />
+                  <span className="flex items-center gap-1 text-xs text-slate-300">
+                    <SiteIcon name="clock" size={15} />
                     {city.avgResponseMinutes} min
                   </span>
                 </Link>

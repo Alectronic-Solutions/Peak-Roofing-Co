@@ -77,12 +77,12 @@ export default function PrivacyPolicyPage() {
               <p className="text-slate-300 leading-relaxed">
                 You may request access to, correction of, or deletion of personal information we hold about you at any
                 time. Contact us at{' '}
-                <a href="mailto:info@peakroofingco.com" className="text-gold-400 hover:text-gold-300">
+                <a href="mailto:info@peakroofingco.com" className="text-gold-400 underline hover:text-gold-300">
                   info@peakroofingco.com
                 </a>{' '}
                 or call{' '}
-                <a href="tel:+15555550100" className="text-gold-400 hover:text-gold-300">
-                  (555) 555-0100
+                <a href="tel:+12175550100" className="text-gold-400 underline hover:text-gold-300">
+                  (217) 555-0100
                 </a>
                 .
               </p>
@@ -102,8 +102,8 @@ export default function PrivacyPolicyPage() {
                 Peak Roofing Co<br />
                 123 Industrial Blvd<br />
                 Springfield, IL 62701<br />
-                <a href="mailto:info@peakroofingco.com" className="text-gold-400 hover:text-gold-300">info@peakroofingco.com</a><br />
-                <a href="tel:+15555550100" className="text-gold-400 hover:text-gold-300">(555) 555-0100</a>
+                <a href="mailto:info@peakroofingco.com" className="text-gold-400 underline hover:text-gold-300">info@peakroofingco.com</a><br />
+                <a href="tel:+12175550100" className="text-gold-400 underline hover:text-gold-300">(217) 555-0100</a>
               </p>
             </div>
           </div>

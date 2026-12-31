@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import ServicePageTemplate from '@/components/service-page-template'
 import { getService } from '@/lib/services'
@@ -8,7 +8,7 @@ import { STORM_EVENTS } from '@/lib/cities'
 export const metadata: Metadata = {
   title: 'Storm Damage Roof Repair Springfield IL | Free Drone Inspection | Peak Roofing Co',
   description:
-    'Hail or wind damage? Free drone inspection within 2 hours. We handle your insurance claim start to finish. On approved claims you pay only your deductible. Call (555) 555-0100.',
+    'Hail or wind damage? Free drone inspection within 2 hours. Photo report and estimate for your insurer. On approved claims you pay only your deductible. Call (217) 555-0100.',
   alternates: { canonical: '/services/storm-damage/' },
 }
 
@@ -29,8 +29,8 @@ export default function StormDamageServicePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex items-center gap-2 mb-6">
-              <Icon3D name="alert" size={26} />
-              <p className="text-red-400 text-xs font-bold uppercase tracking-widest">Recent storms we responded to</p>
+              <SiteIcon name="alert" size={26} />
+              <p className="text-red-400 text-xs font-bold">Recent storms we responded to</p>
             </div>
           </Reveal>
           <Reveal className="grid sm:grid-cols-3 gap-4">
@@ -40,7 +40,7 @@ export default function StormDamageServicePage() {
                 <h3 className="text-white font-semibold text-sm mb-2">{storm.event}</h3>
                 <div className="flex flex-col gap-1">
                   <p className="text-slate-300 text-xs">{storm.detail}</p>
-                  <p className="text-slate-400 text-xs">{storm.jobs} Peak inspections afterward</p>
+                  <p className="text-slate-300 text-xs">{storm.jobs} Peak inspections afterward</p>
                 </div>
               </div>
             ))}
@@ -52,7 +52,7 @@ export default function StormDamageServicePage() {
       <section className="bg-forest-900 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-slate-400 text-xs font-bold uppercase tracking-widest text-center mb-8">
+            <p className="text-slate-300 text-xs font-bold text-center mb-8">
               We work with all major insurance carriers
             </p>
             <div className="flex flex-wrap justify-center gap-4">

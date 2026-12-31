@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 import { Button } from '@/components/ui/button'
 
@@ -55,7 +55,7 @@ export default function InlineCta({
               href={PHONE_HREF}
               className="flex items-center gap-2 text-white font-semibold hover:text-gold-400 transition-colors text-sm"
             >
-              <Icon3D name="phone" size={24} />
+              <SiteIcon name="phone" size={24} />
               {PHONE_DISPLAY}
             </a>
           </div>

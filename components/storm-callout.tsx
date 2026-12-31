@@ -1,195 +1,55 @@
-'use client'
-
-import { useRef, useEffect } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { Icon3D, type IconName } from '@/components/ui/icon-3d'
-import { PHONE_HREF, asset } from '@/lib/company'
-import { Reveal } from '@/components/ui/reveal'
-import { CountUp } from '@/components/ui/count-up'
+import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
 
 const STEPS = [
-  {
-    num: '01',
-    title: 'Free Drone Inspection',
-    desc: 'We deploy an FAA-certified drone within 2 hours of your call. Full roof scan, no ladders, no obligation.',
-  },
-  {
-    num: '02',
-    title: 'Damage Report & Estimate',
-    desc: 'You get a marked-up photo report and an itemized estimate: the same documentation your insurer will ask for.',
-  },
-  {
-    num: '03',
-    title: 'We Handle Your Claim',
-    desc: 'Our licensed adjuster files the claim and meets your insurer’s adjuster on the roof.',
-  },
-  {
-    num: '04',
-    title: 'Deductible Only',
-    desc: 'Your insurer pays the approved claim. For covered work, your deductible is the only check you write.',
-  },
+  { title: 'We tarp it', desc: 'If water is getting in, a crew covers the hole first. Everything else can wait.' },
+  { title: 'We photograph it', desc: 'A drone finds the hail bruises and lifted shingles you cannot see from the yard.' },
+  { title: 'You file the claim', desc: 'We give you the photos and an itemized estimate, then meet the adjuster on the roof.' },
+  { title: 'We fix it', desc: 'If the claim is approved, you usually pay your deductible and your insurer pays the rest.' },
 ]
 
 export function StormCallout() {
-  const imgRef = useRef<HTMLImageElement>(null)
-  const sectionRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const img = imgRef.current
-    const section = sectionRef.current
-    if (!img || !section) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let rafId: number
-    const onScroll = () => {
-      rafId = requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect()
-        const viewH = window.innerHeight
-        // progress: 0 when bottom of section enters viewport, 1 when top leaves
-        const progress = 1 - (rect.bottom / (viewH + rect.height))
-        const offset = progress * 120 // px shift range
-        img.style.transform = `translateY(${offset}px)`
-      })
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(rafId)
-    }
-  }, [])
-
   return (
-    <section
-      id="storm"
-      ref={sectionRef}
-      className="relative py-0 overflow-hidden"
-      aria-label="Storm damage emergency response"
-    >
-      {/* Parallax background */}
-      <div className="absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          ref={imgRef}
-          src={asset('/images/storm-callout.jpg')}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-[120%] object-cover object-center will-change-transform -top-[10%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-950/85 to-forest-950/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-transparent to-forest-950/60" />
-      </div>
-
-      {/* Top red accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-red-500/70 to-transparent" aria-hidden="true" />
-
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-20 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-
-          {/* Left: Copy */}
-          <Reveal>
-            {/* Alert badge */}
-            <div className="inline-flex items-center gap-2.5 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-2 mb-8 max-w-full">
-              <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse flex-shrink-0" aria-hidden="true" />
-              <span className="text-red-400 font-bold text-xs uppercase tracking-[0.12em] sm:tracking-[0.18em] leading-snug">
-                Storm crews on call 24/7
-              </span>
-            </div>
-
-            <h2 className="font-display text-4xl lg:text-[3.25rem] font-bold text-white leading-[1.08] tracking-tight mb-6">
-              Did the Last Storm{' '}
-              <span className="text-red-400">Hit Your Roof?</span>
-            </h2>
-
-            <p className="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">
-              Hail bruises and wind-lifted shingles rarely show from the ground. A drone inspection finds them
-              while they are still a{' '}
-              <span className="text-white font-semibold">roof repair, not a ceiling repair</span>, and while your
-              claim window is still open.
-            </p>
-
-            {/* Key stats */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-10">
-              {([
-                { icon: 'clock', stat: '< 2 hrs', label: 'Response Time' },
-                { icon: 'shield', stat: '24/7', label: 'Storm Line' },
-                { icon: 'coin', stat: '$0', label: 'Upfront Cost' },
-              ] as { icon: IconName; stat: string; label: string }[]).map(({ icon, stat, label }) => (
-                <div key={label} className="bg-white/[0.04] border border-white/[0.08] rounded-xl px-2 py-4 sm:p-4 text-center">
-                  <Icon3D name={icon} size={38} className="mx-auto mb-1.5" />
-                  <p className="font-display text-xl font-bold text-white">
-                    <CountUp value={stat} />
-                  </p>
-                  <p className="text-slate-300 text-xs mt-0.5">{label}</p>
+    <section id="storm" className="bg-forest-950 text-white" aria-labelledby="storm-title">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-28">
+        <div>
+          <h2 id="storm-title" className="font-display text-4xl leading-[1.05] lg:text-[3.25rem]">
+            Water coming in right now?
+          </h2>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed">
+            Put a bucket under it, stay off the roof, and call. The storm line is answered day and night.
+          </p>
+          <a
+            href={PHONE_HREF}
+            className="mt-7 inline-flex min-h-[3.5rem] items-center rounded-md bg-gold-500 px-6 font-display text-xl text-forest-950 hover:bg-gold-400"
+          >
+            Call {PHONE_DISPLAY}
+          </a>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset('/images/storm-callout.webp')}
+            alt="Storm clouds over a neighborhood of shingle roofs"
+            loading="lazy"
+            decoding="async"
+            className="mt-10 aspect-[16/9] w-full rounded-md object-cover"
+          />
+        </div>
+        <div className="lg:pt-2">
+          <ol className="divide-y divide-white/25 border-y border-white/25">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] py-6">
+                <span className="font-display text-xl text-gold-400" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-xl">{s.title}</h3>
+                  <p className="mt-1.5 leading-relaxed">{s.desc}</p>
                 </div>
-              ))}
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500
-                           text-white font-bold px-7 py-4 rounded-xl shadow-[0_4px_24px_rgba(220,38,38,0.35)]
-                           hover:shadow-[0_4px_32px_rgba(220,38,38,0.5)] transition-all duration-300 text-sm"
-              >
-                Schedule Free Drone Inspection
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center justify-center gap-2 border border-white/20 text-white
-                           hover:bg-white/[0.06] hover:border-white/30 font-semibold px-7 py-4 rounded-xl
-                           transition-all duration-200 text-sm"
-              >
-                <Icon3D name="phone" size={22} />
-                Call Storm Hotline
-              </a>
-            </div>
-          </Reveal>
-
-          {/* Right: Process steps */}
-          <Reveal delay={150}>
-            <p className="text-slate-200 text-xs font-bold uppercase tracking-[0.18em] mb-6">
-              How the Process Works
-            </p>
-            <div className="space-y-0">
-              {STEPS.map((step, i) => (
-                <div key={step.num} className="relative flex gap-5 pb-8 last:pb-0">
-                  {/* Connecting line */}
-                  {i < STEPS.length - 1 && (
-                    <div
-                      className="absolute left-5 top-10 bottom-0 w-px bg-gradient-to-b from-red-500/40 to-transparent"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {/* Step number circle */}
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-red-950/60 border border-red-500/40 flex items-center justify-center z-10">
-                    <span className="font-display text-xs font-bold text-red-400">{step.num}</span>
-                  </div>
-                  <div className="pt-1.5">
-                    <h3 className="font-display text-base font-bold text-white mb-1.5">{step.title}</h3>
-                    <p className="text-slate-200 text-sm leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Disclaimer */}
-            <div className="mt-8 p-4 bg-white/[0.04] border border-white/[0.08] rounded-xl">
-              <p className="text-slate-200 text-xs leading-relaxed">
-                <span className="text-white font-semibold">Free drone inspection, no obligation.</span>{' '}
-                Most Illinois policies give you one to two years from the storm date to file. Your policy sets the exact
-                deadline.
-              </p>
-            </div>
-          </Reveal>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 leading-relaxed">
+            Most Illinois policies give you one to two years from the storm to file. Your policy sets the exact deadline.
+          </p>
         </div>
       </div>
-
-      {/* Bottom accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent" aria-hidden="true" />
     </section>
   )
 }

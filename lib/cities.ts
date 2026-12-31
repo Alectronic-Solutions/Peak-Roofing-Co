@@ -6,7 +6,6 @@ export interface City {
   zip: string
   milesFromHQ: number
   population: string
-  roofsCompleted: string
   avgResponseMinutes: number
   recentStorms: string[]
   localFact: string
@@ -31,7 +30,6 @@ export const CITIES: City[] = [
     zip: '62701',
     milesFromHQ: 0,
     population: '114,000',
-    roofsCompleted: '2,400+',
     avgResponseMinutes: 35,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023, STORM_EVENTS.storm2022],
     localFact:
@@ -45,7 +43,6 @@ export const CITIES: City[] = [
     zip: '62629',
     milesFromHQ: 10,
     population: '14,000',
-    roofsCompleted: '185+',
     avgResponseMinutes: 45,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
@@ -59,7 +56,6 @@ export const CITIES: City[] = [
     zip: '62684',
     milesFromHQ: 9,
     population: '4,500',
-    roofsCompleted: '98+',
     avgResponseMinutes: 45,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
@@ -73,7 +69,6 @@ export const CITIES: City[] = [
     zip: '62615',
     milesFromHQ: 18,
     population: '4,700',
-    roofsCompleted: '75+',
     avgResponseMinutes: 55,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
@@ -87,7 +82,6 @@ export const CITIES: City[] = [
     zip: '62563',
     milesFromHQ: 8,
     population: '4,000',
-    roofsCompleted: '120+',
     avgResponseMinutes: 40,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
@@ -101,7 +95,6 @@ export const CITIES: City[] = [
     zip: '62561',
     milesFromHQ: 7,
     population: '3,400',
-    roofsCompleted: '88+',
     avgResponseMinutes: 40,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.wind2023],
     localFact:
@@ -115,7 +108,6 @@ export const CITIES: City[] = [
     zip: '62568',
     milesFromHQ: 27,
     population: '10,500',
-    roofsCompleted: '160+',
     avgResponseMinutes: 60,
     recentStorms: [STORM_EVENTS.hail2024, STORM_EVENTS.storm2022],
     localFact:
@@ -129,7 +121,6 @@ export const CITIES: City[] = [
     zip: '62675',
     milesFromHQ: 20,
     population: '2,200',
-    roofsCompleted: '90+',
     avgResponseMinutes: 55,
     recentStorms: [STORM_EVENTS.wind2023, STORM_EVENTS.storm2022],
     localFact:

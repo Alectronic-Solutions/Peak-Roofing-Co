@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { Button } from '@/components/ui/button'
 import { SITE_URL, PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
 
@@ -11,7 +11,7 @@ interface BreadcrumbItem {
 }
 
 interface PageHeroProps {
-  eyebrow: string
+  eyebrow?: string
   title: string
   subtitle?: string
   breadcrumbs: BreadcrumbItem[]
@@ -23,13 +23,12 @@ interface PageHeroProps {
 }
 
 export default function PageHero({
-  eyebrow,
   title,
   subtitle,
   breadcrumbs,
   ctaLabel,
   ctaHref,
-  bgImage = asset('/images/hero-services.jpg'),
+  bgImage = asset('/images/hero-services.webp'),
   variant = 'default',
   showPhone = false,
 }: PageHeroProps) {
@@ -64,12 +63,10 @@ export default function PageHero({
       <div className={`absolute inset-0 ${isEmergency ? 'bg-red-950/85' : 'bg-forest-950/85'}`} />
       <div className="absolute inset-0 bg-gradient-to-r from-forest-950/60 via-forest-950/30 to-transparent" />
 
-      {/* Subtle grain */}
-      <div className="grain absolute inset-0 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-16">
         {/* Breadcrumbs */}
-        <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-400 mb-6" aria-label="Breadcrumb">
+        <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-300 mb-6" aria-label="Breadcrumb">
           {breadcrumbs.map((crumb, i) => (
             <span key={crumb.href} className="flex items-center gap-1.5">
               {i < breadcrumbs.length - 1 ? (
@@ -77,7 +74,7 @@ export default function PageHero({
                   <Link href={crumb.href} className="hover:text-gold-400 transition-colors">
                     {crumb.label}
                   </Link>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-300" aria-hidden="true" />
                 </>
               ) : (
                 <span className="text-gold-400 font-medium">{crumb.label}</span>
@@ -86,24 +83,6 @@ export default function PageHero({
           ))}
         </nav>
 
-        {/* Eyebrow */}
-        <div className="flex items-center gap-2 mb-4">
-          {isEmergency && (
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-            </span>
-          )}
-          <span
-            className={`text-xs font-bold tracking-widest uppercase ${
-              isEmergency ? 'text-red-400' : 'text-gold-400'
-            }`}
-          >
-            {eyebrow}
-          </span>
-        </div>
-
-        {/* Title */}
         <h1 className="font-display font-bold text-white text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight max-w-3xl mb-4">
           {title}
         </h1>
@@ -136,7 +115,7 @@ export default function PageHero({
                 href={PHONE_HREF}
                 className="flex items-center gap-2 text-white font-semibold hover:text-gold-400 transition-colors"
               >
-                <Icon3D name="phone" size={24} />
+                <SiteIcon name="phone" size={24} />
                 {PHONE_DISPLAY}
               </a>
             )}

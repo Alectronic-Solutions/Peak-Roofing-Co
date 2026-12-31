@@ -8,7 +8,6 @@ export interface Review {
   rating: 4 | 5
   service: string
   serviceLabel: string
-  source: 'Google' | 'BBB'
   body: string
 }
 
@@ -21,8 +20,7 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'storm-damage',
     serviceLabel: 'Hail damage + insurance claim',
-    source: 'Google',
-    body: 'Hail took out half the shingles on the north side in April. Peak had a drone up the next morning and sent me the photos before my insurance adjuster had even called back. Their adjuster met ours on the roof, the claim came through in about three weeks, and I paid my $1,000 deductible. Crew was done in one day.',
+    body: 'Hail took out half the shingles on the north side in April. Peak had a drone up the next morning and sent me the photos before my insurance adjuster had even called back. Their adjuster met Tyler on the roof, the claim came through in about three weeks, and I paid my $1,000 deductible. Crew was done in one day.',
   },
   {
     name: 'Robert K.',
@@ -32,7 +30,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'roof-replacement',
     serviceLabel: 'Full roof replacement',
-    source: 'Google',
     body: 'Got three quotes. Peak wasn’t the cheapest, but it was the only one itemized line by line, and the price didn’t change. Tyler ran the crew. They started at 7 and were cleaning up by 5, including a magnet sweep of the yard.',
   },
   {
@@ -43,7 +40,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'financing',
     serviceLabel: 'Replacement + financing',
-    source: 'Google',
     body: 'We had been patching the old roof every spring for years. Financing came to about $210 a month on the 10-year plan, which is easier to plan around than another emergency repair. The paperwork took one evening at the kitchen table.',
   },
   {
@@ -54,7 +50,6 @@ export const REVIEWS: Review[] = [
     rating: 4,
     service: 'roof-replacement',
     serviceLabel: 'Tear-off & install',
-    source: 'Google',
     body: 'Good roof and a careful crew. One star off because the install got pushed a week for rain, though Maria called to tell me before I had to ask. The foreman walked the finished roof with me and showed me the two sheets of decking they replaced.',
   },
   {
@@ -65,7 +60,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'storm-damage',
     serviceLabel: 'Emergency tarp + repair',
-    source: 'BBB',
     body: 'A limb came through the roof around 9pm during a storm. I called the after-hours line and two of their guys were tarping it before 11. They came back the following week for the permanent repair.',
   },
   {
@@ -76,8 +70,7 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'insurance-claims',
     serviceLabel: 'Multi-structure insurance claim',
-    source: 'Google',
-    body: 'House, detached garage, and pole barn all went on one claim after the hail. Peak’s adjuster documented all three before the insurance company came out, so nothing got left off. One deductible, one crew.',
+    body: 'House, detached garage, and pole barn all went on one claim after the hail. Peak documented all three before the insurance company came out, so nothing got left off. One deductible, one crew.',
   },
   {
     name: 'Patricia K.',
@@ -87,7 +80,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'drone-inspections',
     serviceLabel: 'Pre-sale drone inspection',
-    source: 'Google',
     body: 'I’m selling my mother’s house and wanted to know where the roof stood before listing. The drone report was 14 pages of marked-up photos, and they told me plainly it had a few good years left. No sales pitch.',
   },
   {
@@ -98,7 +90,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'commercial-roofing',
     serviceLabel: 'Commercial flat roof',
-    source: 'Google',
     body: 'We manage a four-unit retail building. They replaced the flat roof over two weekends so none of our tenants had to close, and the final invoice matched the proposal.',
   },
   {
@@ -109,7 +100,6 @@ export const REVIEWS: Review[] = [
     rating: 5,
     service: 'roof-replacement',
     serviceLabel: 'Cedar shake tear-off',
-    source: 'Google',
     body: 'Our 1940s house had the original cedar shake under a layer of 3-tab. They took both layers off carefully, saved the original roof boards where they could, and replaced the rest before shingling.',
   },
 ]

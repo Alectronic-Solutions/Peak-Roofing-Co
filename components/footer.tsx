@@ -2,10 +2,10 @@
 
 import { useState } from 'react'
 import { Facebook, Instagram, Youtube, ArrowUp, ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import Link from 'next/link'
-import { PHONE_DISPLAY, PHONE_HREF, EMAIL, LICENSE, RATING, REVIEW_COUNT, asset } from '@/lib/company'
+import { PHONE_DISPLAY, PHONE_HREF, EMAIL, asset } from '@/lib/company'
 import { submitForm } from '@/lib/forms'
 import { CITIES } from '@/lib/cities'
 
@@ -21,11 +21,10 @@ const SERVICES = [
 const SERVICE_AREAS = CITIES.map((c) => ({ label: c.name, slug: c.slug }))
 
 const CREDENTIALS = [
-  `State Contractor ${LICENSE}`,
-  'GAF Master Elite® Certified Contractor',
+  'Family owned since 1987',
   '$2M General Liability Insurance',
   "Workers' compensation, full coverage",
-  'BBB accredited, A+ rating since 2001',
+  'Our own crews, no subcontractors',
 ]
 
 function scrollToTop() {
@@ -84,7 +83,7 @@ export function Footer() {
       <div className="relative overflow-hidden border-b border-white/[0.08]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={asset('/videos/hero-3-poster.jpg')}
+          src={asset('/videos/hero-3-poster.webp')}
           alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
@@ -92,16 +91,8 @@ export function Footer() {
         <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/60" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-              <span className="flex" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Icon3D key={i} name="star" size={16} />
-                ))}
-              </span>
-              {RATING} from {REVIEW_COUNT} homeowners
-            </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.08] tracking-tight text-balance">
-              Be ready before the <span className="text-gold-400">next storm</span> hits.
+              Be ready before the next storm hits.
             </h2>
             <p className="mt-3 text-slate-300 text-base sm:text-lg">
               A free drone inspection and a fixed written price. If the roof has years left, we’ll tell you.
@@ -119,7 +110,7 @@ export function Footer() {
               href={PHONE_HREF}
               className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-7 text-[15px] font-semibold text-white transition hover:bg-white/[0.12]"
             >
-              <Icon3D name="phone" size={22} />
+              <SiteIcon name="phone" size={22} />
               {PHONE_DISPLAY}
             </a>
           </div>
@@ -133,7 +124,7 @@ export function Footer() {
           {/* Brand column: spans full width on mobile, 2 cols on sm */}
           <div className="sm:col-span-2 lg:col-span-1">
             {/* Logo */}
-            <Link href="/" className="inline-flex items-center gap-3 mb-5 group" aria-label="Peak Roofing Co - Home">
+            <Link href="/" className="inline-flex items-center gap-3 mb-5 group">
               <div className="w-9 h-9 bg-gold-500 rounded-[6px] flex items-center justify-center flex-shrink-0">
                 <svg viewBox="0 0 32 32" className="w-[18px] h-[18px] fill-slate-950" aria-hidden="true">
                   <polygon points="16,3 30,17 2,17" />
@@ -144,8 +135,8 @@ export function Footer() {
                 <span className="font-display font-bold text-white text-[17px] tracking-tight leading-none block">
                   Peak Roofing Co<span className="text-gold-400">.</span>
                 </span>
-                <span className="text-slate-400 text-[10px] tracking-[0.12em] uppercase font-medium">
-                  Licensed Since 1987
+                <span className="text-slate-300 text-[10px] font-medium">
+                  Since 1987
                 </span>
               </div>
             </Link>
@@ -158,7 +149,7 @@ export function Footer() {
             {/* Credentials */}
             <ul className="space-y-2 mb-6" aria-label="Credentials and licenses">
               {CREDENTIALS.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-slate-400 text-xs">
+                <li key={item} className="flex items-center gap-2.5 text-slate-300 text-xs">
                   <span className="w-1 h-1 bg-gold-400/60 rounded-full flex-shrink-0" aria-hidden="true" />
                   {item}
                 </li>
@@ -167,7 +158,7 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="mb-6">
-              <p className="text-white text-xs font-bold uppercase tracking-widest mb-1">Roofing tips & storm alerts</p>
+              <p className="text-white text-xs font-bold mb-1">Roofing tips & storm alerts</p>
               <NewsletterForm />
             </div>
 
@@ -192,7 +183,7 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Services</h3>
+            <h3 className="text-white font-bold text-xs mb-5">Services</h3>
             <ul className="space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.label}>
@@ -209,7 +200,7 @@ export function Footer() {
 
           {/* Service Areas */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Service Areas</h3>
+            <h3 className="text-white font-bold text-xs mb-5">Service Areas</h3>
             <ul className="space-y-3">
               {SERVICE_AREAS.map((area) => (
                 <li key={area.slug}>
@@ -226,29 +217,29 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Contact</h3>
+            <h3 className="text-white font-bold text-xs mb-5">Contact</h3>
             <ul className="space-y-4">
               <li>
                 <a
                   href={PHONE_HREF}
                   className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors group"
                 >
-                  <Icon3D name="phone" size={22} />
+                  <SiteIcon name="phone" size={22} />
                   <span className="text-sm font-semibold">{PHONE_DISPLAY}</span>
                 </a>
-                <p className="text-slate-400 text-xs mt-1 pl-8">24/7 storm line</p>
+                <p className="text-slate-300 text-xs mt-1 pl-8">24/7 storm line</p>
               </li>
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
                   className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors group"
                 >
-                  <Icon3D name="mail" size={22} />
+                  <SiteIcon name="mail" size={22} />
                   <span className="text-sm">{EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Icon3D name="pin" size={22} />
+                <SiteIcon name="pin" size={22} />
                 <div>
                   <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
                   <p className="text-slate-300 text-sm">Springfield, IL 62701</p>
@@ -256,8 +247,8 @@ export function Footer() {
               </li>
               <li>
                 <div className="pl-8 space-y-0.5">
-                  <p className="text-slate-400 text-xs">Mon–Fri: 7am–6pm</p>
-                  <p className="text-slate-400 text-xs">Saturday: 8am–2pm</p>
+                  <p className="text-slate-300 text-xs">Mon–Fri: 7am–6pm</p>
+                  <p className="text-slate-300 text-xs">Saturday: 8am–2pm</p>
                   <p className="text-red-400 text-xs font-semibold mt-1.5">Storm line answered 24/7</p>
                 </div>
               </li>
@@ -269,38 +260,35 @@ export function Footer() {
         <div className="border-t border-white/[0.08] pt-6 flex flex-col gap-4">
           {/* Top row: copyright + legal links */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-            <p className="text-slate-400 text-xs leading-relaxed">
-              © {currentYear} Peak Roofing Co. All rights reserved.{' '}
-              <span className="block sm:inline mt-0.5 sm:mt-0">
-                GAF Master Elite® is a registered trademark of GAF Materials Corporation.
-              </span>
+            <p className="text-slate-300 text-xs leading-relaxed">
+              © {currentYear} Peak Roofing Co. All rights reserved.
             </p>
             <nav aria-label="Legal links" className="flex-shrink-0">
               <ul className="flex gap-4 sm:gap-5 flex-wrap">
-                <li><Link href="/privacy-policy/" className="text-slate-400 text-xs hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/terms/" className="text-slate-400 text-xs hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link href="/sitemap/" className="text-slate-400 text-xs hover:text-white transition-colors">Sitemap</Link></li>
-                <li><Link href="/photo-credits/" className="text-slate-400 text-xs hover:text-white transition-colors">Photo credits</Link></li>
+                <li><Link href="/privacy-policy/" className="text-slate-300 text-xs hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms/" className="text-slate-300 text-xs hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link href="/sitemap/" className="text-slate-300 text-xs hover:text-white transition-colors">Sitemap</Link></li>
+                <li><Link href="/photo-credits/" className="text-slate-300 text-xs hover:text-white transition-colors">Photo credits</Link></li>
               </ul>
             </nav>
           </div>
 
           {/* Bottom row: designed by + back to top */}
           <div className="flex justify-between items-center">
-            <p className="text-slate-400 text-xs">
+            <p className="text-slate-300 text-xs">
               Designed by{' '}
               <a
                 href="https://alectronicsolutions.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-gold-400 transition-colors duration-200 underline underline-offset-2"
+                className="text-slate-300 hover:text-gold-400 transition-colors duration-200 underline underline-offset-2"
               >
                 Alectronic Solutions
               </a>
             </p>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-gold-400 text-xs font-medium transition-colors group"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-400 text-xs font-medium transition-colors group"
               aria-label="Back to top"
             >
               <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />

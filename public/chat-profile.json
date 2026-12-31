@@ -1,0 +1,39 @@
+{
+ "name": "Peak Roofing Co",
+ "phone": "(217) 555-0100",
+ "tz": "America/Chicago",
+ "hours": {
+  "1": [
+   7,
+   18
+  ],
+  "2": [
+   7,
+   18
+  ],
+  "3": [
+   7,
+   18
+  ],
+  "4": [
+   7,
+   18
+  ],
+  "5": [
+   7,
+   18
+  ],
+  "6": [
+   8,
+   14
+  ]
+ },
+ "next": "the form at the bottom of the home page or a call",
+ "pages": "/services/, /services/roof-replacement/, /services/storm-damage/, /services/insurance-claims/, /services/financing/, /service-areas/, /gallery/, /faq/",
+ "rules": "- Water coming in: say to move people and valuables away, put a bucket under it, stay off the roof, and call the 24/7 storm line. If the ceiling is sagging or water is near lights or outlets, stay out of that room.\n- Never tell anyone to climb on a roof.\n- Give the listed starting prices only, and say the free inspection gives a fixed written price.\n- Peak is not a public adjuster. Never say an insurer will pay, or advise on what to claim.",
+ "danger": {
+  "test": "\\b(downed|fallen|live) (power ?)?(line|wire)|\\bgas (smell|leak)|smell(s|ing)? gas|\\bon fire\\b|electrocut|(someone|he|she|dad|mom|husband|wife) (fell|has fallen)",
+  "reply": "Get everyone away from it and call 911 now. Do not touch anything near a downed wire, and do not go up on the roof. Once everyone is safe, call us about the roof."
+ },
+ "facts": "Office hours Monday to Friday 7 AM to 6 PM, Saturday 8 AM to 2 PM Central. The storm line is answered 24/7 on the same number.\n\nFrom the faq page:\nRoofing questions, answered\nStorm claims, financing, warranties, and what to expect on install day.\nGeneral\nStorm & Insurance\nFinancing\nProcess\nWarranties\nHow long have you been in business?\nPeak Roofing Co was founded in 1987 by James Harlow. We have been serving Springfield and surrounding communities for 39 years.\nAre you licensed and insured?\nIn this demo, yes: a real roofer would print an Illinois roofing license number here. We carry $2M general liability insurance and full workers' compensation coverage. We're happy to provide certificates of insurance before any work begins.\nWhat areas do you serve?\nEverywhere within about 35 miles of Springfield, including Chatham, Sherman, Auburn, Rochester, Riverton, Taylorville, and Petersburg, across Sangamon, Christian, Menard, Logan, and Morgan counties.\nDo you offer free estimates?\nYes. Every estimate includes a free drone inspection of your roof. No ladders, no risk, no obligation.\nWho will actually work on my roof?\nOur own employees, led by the same foreman who quoted the job. We don’t subcontract residential work. James Harlow, who founded the company in 1987, still reviews every estimate.\nDo you have reviews I can read?\nThe quotes on our homepage are samples written for this demo. Peak is a fictional company, so it has no real reviews.\nStill have questions?\nCall and talk to someone in our Springfield office.\nCall (217) 555-0100 (217) 555-0100\nBe ready before the next storm hits.\nA free drone inspection and a fixed written price. If the roof has years left, we’ll tell you.\nGet my free estimate (217) 555-0100\nPeak Roofing Co.Since 1987\nFamily-owned roofing contractor re-roofing Springfield and the towns around it since 1987. Residential, commercial, and storm work.\nFamily owned since 1987\n$2M General Liability Insurance\nWorkers' compensation, full coverage\nOur own crews, no subcontractors\nRoofing tips & storm alerts\nServices\nRoof Replacement\nStorm Damage Repair\nDrone Inspections\nInsurance Claims\nCommercial Roofing\nService Areas\nSpringfield\nChatham\nSherman\nAuburn\nRochester\nRiverton\nTaylorville\nPetersburg\nContact\n(217) 555-010024/7 storm line\ninfo@peakroofingco.com\n123 Industrial Blvd\nSpringfield, IL 62701\nMon, Fri: 7am, 6pm\nSaturday: 8am, 2pm\nStorm line answered 24/7\n© 2026 Peak Roofing Co. All rights reserved.\nDesigned by Alectronic Solutions\nBack to top\n\nFrom the services/roof-replacement page:\nA complete tear-off and new roof, usually finished in one day.\nGet Free Estimate (217) 555-0100\nWhat’s included\nFull tear-off of existing shingles and underlayment\nIce & water shield barrier on all eaves and valleys\nArchitectural shingles with a lifetime limited warranty\nNew drip edge, ridge cap, and flashing\nDeck inspection and replacement of damaged boards\nFinal drone post-install quality inspection\nSame-day cleanup and a magnetic nail sweep of the yard\nManufacturer warranty registered in your name\nFrom $4.50/sq ft\nMost residential replacements run $8,500, $18,000 depending on home size, pitch, and material grade. We provide written, itemized estimates with no hidden fees. Financing available from $107/month.\nYour replacement, step by step\nFree Drone Assessment\nWe fly a drone to map your roof's condition, identify soft spots, and measure square footage. No ladders, no guessing.\nMaterial Selection\nPick your shingle line and color from physical samples held up against your siding, plus optional upgraded underlayment.\nFull Tear-Off & Install\nOur crew arrives at 7 AM, completes tear-off, installs ice barrier, new decking (if needed), and all new shingles, typically in one day.\nFinal Walkthrough & Warranty\nWe walk the entire roof with you, point out every detail, and register your manufacturer warranty on the spot.\nWhat a good job sounds like\nSample quotes written for this demo, not real customers.\n“Got three quotes. Peak wasn’t the cheapest, but it was the only one itemized line by line, and the price didn’t change. Tyler ran the crew. They started at 7 and were cleaning up by 5, including a magnet sweep of the yard.”Robert K., Chatham. Sample quote.\n“Good roof and a careful crew. One star off because the install got pushed a week for rain, though Maria called to tell me \n\nFrom the services/financing page:\nRoof Financing\nA new roof for as low as $107/month. Check your rate in 60 seconds.\nCheck your rate in 60 seconds, no credit impact\n3 financing tiers to match every credit profile\nSame-day approval in most cases\n12-lender network for best available rate\nTerms from 12 to 180 months\nNo prepayment penalty, pay off early anytime\nDeferred payment options available\nInstall scheduled as soon as you approve\nFrom 6.9% APR\nFinancing is available for projects from $2,500, $75,000. APR ranges from 6.9% (720+ credit, 180-month term) to 12.9% (580+ credit, 60-month term). Monthly payments shown are estimates; your actual rate depends on creditworthiness and term selected.\nYour financing, step by step\nCheck Your Rate\nFill out a 2-minute form online or in person. Soft credit pull only, zero impact to your score.\nReview Your Options\nWe present all available offers from our 12-lender network side by side. \n\nFrom the service-areas page:\nWhere we work\nResidential and commercial roofing within 35 miles of Springfield, across five central Illinois counties.\nGet Free Estimate\n35 mi radius\nSpringfield Metro & Central Illinois\nWe serve residential and commercial properties within a 35-mile radius of Springfield, covering Sangamon, Morgan, Menard, Logan, and Christian Counties.\nSpringfieldChathamShermanAuburnRochesterRivertonTaylorvillePetersburg\nFind your city\nSangamon County\n~35 min avg response\n~45 min avg response\n10 miles from our yard\n9 miles from our yard\n~55 min avg response\n18 miles from our yard\n~40 min avg response\n8 mile"
+}

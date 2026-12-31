@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
 import PageHero from '@/components/page-hero'
 import InlineCta from '@/components/inline-cta'
@@ -13,7 +13,7 @@ import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
 export const metadata: Metadata = {
   title: 'Roofing Service Areas | Springfield IL & Surrounding Communities | Peak Roofing Co',
   description:
-    'Peak Roofing Co serves Springfield, Chatham, Sherman, Auburn, Rochester, Riverton, Taylorville, and Petersburg. Licensed roofing contractor since 1987.',
+    'Peak Roofing Co serves Springfield, Chatham, Sherman, Auburn, Rochester, Riverton, Taylorville, and Petersburg.',
   alternates: { canonical: '/service-areas/' },
 }
 
@@ -27,7 +27,7 @@ export default function ServiceAreasPage() {
         title="Where we work"
         subtitle="Residential and commercial roofing within 35 miles of Springfield, across five central Illinois counties."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Service Areas', href: '/service-areas/' }]}
-        bgImage={asset('/images/hero-areas.jpg')}
+        bgImage={asset('/images/hero-areas.webp')}
         ctaLabel="Get Free Estimate"
         ctaHref="/#contact"
       />
@@ -48,7 +48,7 @@ export default function ServiceAreasPage() {
                 {/* Center pin */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-1">
-                    <Icon3D name="pin" size={48} />
+                    <SiteIcon name="pin" size={48} />
                     <span className="text-white text-xs font-bold font-display">Springfield</span>
                   </div>
                 </div>
@@ -60,11 +60,10 @@ export default function ServiceAreasPage() {
 
               {/* Coverage details */}
               <div className="flex-1 min-w-0">
-                <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-2">Coverage Zone</p>
                 <h2 className="font-display font-bold text-white text-2xl sm:text-3xl mb-3">
                   Springfield Metro &amp; Central Illinois
                 </h2>
-                <p className="text-slate-400 text-sm mb-6 leading-relaxed">
+                <p className="text-slate-300 text-sm mb-6 leading-relaxed">
                   We serve residential and commercial properties within a 35-mile radius of Springfield,
                   covering Sangamon, Morgan, Menard, Logan, and Christian Counties.
                 </p>
@@ -91,9 +90,6 @@ export default function ServiceAreasPage() {
       <section className="bg-forest-900 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3 text-center">
-              Communities We Serve
-            </p>
             <h2 className="font-display font-bold text-white text-3xl sm:text-4xl text-center mb-12">
               Find your city
             </h2>
@@ -109,21 +105,21 @@ export default function ServiceAreasPage() {
                   <h3 className="font-display font-bold text-white text-xl group-hover:text-gold-400 transition-colors">
                     {city.name}
                   </h3>
-                  <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-gold-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-gold-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
                 </div>
-                <p className="text-slate-400 text-xs mb-4">{city.county}</p>
+                <p className="text-slate-300 text-xs mb-4">{city.county}</p>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
+                  <div className="flex items-center gap-2 text-xs text-slate-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-gold-500/60" />
-                    {city.roofsCompleted} roofs completed
+                    {city.county}
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    <Icon3D name="clock" size={16} />
+                  <div className="flex items-center gap-2 text-xs text-slate-300">
+                    <SiteIcon name="clock" size={16} />
                     ~{city.avgResponseMinutes} min avg response
                   </div>
                   {city.milesFromHQ > 0 && (
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
-                      <Icon3D name="pin" size={16} />
+                    <div className="flex items-center gap-2 text-xs text-slate-300">
+                      <SiteIcon name="pin" size={16} />
                       {city.milesFromHQ} miles from our yard
                     </div>
                   )}
@@ -150,7 +146,7 @@ export default function ServiceAreasPage() {
               href={PHONE_HREF}
               className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 font-semibold transition-colors"
             >
-              <Icon3D name="phone" size={24} />
+              <SiteIcon name="phone" size={24} />
               Call {PHONE_DISPLAY} to check coverage
             </a>
           </Reveal>

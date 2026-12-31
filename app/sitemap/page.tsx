@@ -79,7 +79,7 @@ export default function SitemapPage() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-slate-400 hover:text-gold-400 transition-colors text-sm"
+                        className="text-slate-300 hover:text-gold-400 transition-colors text-sm"
                       >
                         {link.label}
                       </Link>
@@ -90,7 +90,7 @@ export default function SitemapPage() {
             ))}
           </div>
 
-          <p className="mt-12 text-xs text-slate-400 text-center">
+          <p className="mt-12 text-xs text-slate-300 text-center">
             Machine-readable sitemap:{' '}
             <a
               href={`${BASE_PATH}/sitemap.xml`}

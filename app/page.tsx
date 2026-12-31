@@ -1,7 +1,5 @@
 import { HeroSection } from '@/components/hero'
-import { TrustStrip } from '@/components/trust-strip'
 import { ServicesSection } from '@/components/services-section'
-import { WhyUsSection } from '@/components/why-us-section'
 import { BeforeAfterGallery } from '@/components/before-after-gallery'
 import { ProcessSection } from '@/components/process-section'
 import { FinancingHub } from '@/components/financing-hub'
@@ -18,9 +16,7 @@ export default function HomePage() {
     <>
       <LocalSeoSchema pageType="home" />
       <HeroSection />
-      <TrustStrip />
       <ServicesSection />
-      <WhyUsSection />
       <BeforeAfterGallery />
       <ProcessSection />
       <StormCallout />

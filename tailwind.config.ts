@@ -17,6 +17,8 @@ const config: Config = {
           500: '#F59E0B',
           600: '#D97706',
         },
+        // The clear morning after a storm: the ground behind the roof drawing.
+        'sky-pale': '#CFE3EA',
         forest: {
           700: '#14543B',
           800: '#0E3D2B',
@@ -59,8 +61,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

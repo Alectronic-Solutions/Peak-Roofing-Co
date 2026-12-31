@@ -4,16 +4,16 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
+import { SiteIcon } from '@/components/ui/icon'
 import { NAV_MENUS, type NavMenu } from '@/lib/navigation'
-import { PHONE_DISPLAY, PHONE_HREF, LICENSE, RATING, REVIEW_COUNT, asset } from '@/lib/company'
+import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
 
 const CLOSE_DELAY_MS = 140
 
 const MENU_INTRO: Record<string, { eyebrow: string; title: string; body: string; cta: string }> = {
   Services: {
     eyebrow: 'What we do',
-    title: 'Every roofing service, one licensed crew.',
+    title: 'Every roofing service, one crew.',
     body: 'From a single leak to a full commercial re-roof, with a named foreman on every job.',
     cta: 'All services',
   },
@@ -39,7 +39,7 @@ const MENU_INTRO: Record<string, { eyebrow: string; title: string; body: string;
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 group flex-shrink-0" aria-label="Peak Roofing Co home">
+    <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
       <span className="relative w-9 h-9 flex-shrink-0">
         <span className="absolute inset-0 bg-gold-500 rounded-[7px] rotate-[8deg] opacity-30 group-hover:rotate-[14deg] transition-transform duration-300" />
         <span className="relative w-9 h-9 bg-gold-500 rounded-[7px] flex items-center justify-center shadow-[0_4px_16px_rgba(245,158,11,0.35)]">
@@ -53,7 +53,7 @@ function Logo() {
         <span className="font-display font-bold text-white text-[17px] tracking-tight leading-none block">
           Peak Roofing Co<span className="text-gold-500">.</span>
         </span>
-        <span className="text-slate-400 text-[10px] tracking-[0.14em] uppercase font-medium">Since 1987</span>
+        <span className="text-slate-300 text-[10px] font-medium">Since 1987</span>
       </span>
     </Link>
   )
@@ -68,14 +68,14 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={asset('/videos/hero-2-mobile-poster.jpg')}
+          src={asset('/videos/hero-2-mobile-poster.webp')}
           alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/feat:scale-105"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/70 to-forest-950/10" />
         <span className="relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 border border-red-400/30 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-red-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 border border-red-400/30 px-2.5 py-1 text-[10px] font-bold text-red-300">
             <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
             Storm season
           </span>
@@ -99,18 +99,18 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={asset('/videos/hero-3-mobile-poster.jpg')}
+          src={asset('/videos/hero-3-mobile-poster.webp')}
           alt=""
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/feat:scale-105"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/60 to-transparent" />
         <span className="relative">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-gold-400">Featured project</span>
+          <span className="text-[10px] font-bold text-gold-400">Featured project</span>
           <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-white">
             Taylorville: 47 roofs after the April 2024 hail.
           </span>
-          <span className="mt-1 block text-xs text-slate-300">Insurance-funded · Deductible only</span>
+          <span className="mt-1 block text-xs text-slate-300">A sample project for this demo</span>
         </span>
       </Link>
     )
@@ -120,7 +120,7 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
     return (
       <div className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-forest-950/60 p-5">
         <div>
-          <Icon3D name="pin" size={48} />
+          <SiteIcon name="pin" size={48} />
           <p className="mt-4 font-display text-lg font-bold text-white leading-snug">Not sure if you&apos;re in range?</p>
           <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
             Give us your ZIP and we&apos;ll confirm coverage on the call.
@@ -130,7 +130,7 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
           href={PHONE_HREF}
           className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2.5 text-sm font-bold text-forest-950 transition hover:bg-gold-400"
         >
-          <Icon3D name="phone" size={20} />
+          <SiteIcon name="phone" size={20} />
           {PHONE_DISPLAY}
         </a>
       </div>
@@ -139,12 +139,12 @@ function FeatureCard({ menu }: { menu: NavMenu }) {
 
   return (
     <div className="flex h-full flex-col rounded-xl border border-white/10 bg-forest-950/60 p-5">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-gold-400">Credentials</p>
+      <p className="text-[10px] font-bold text-gold-400">On every job</p>
       <ul className="mt-3 space-y-3">
-        {['GAF Master Elite® (top 2%)', 'BBB A+ since 2001', LICENSE, '$2M liability + full workers’ comp'].map(
+        {['One named foreman per job', '10-year written warranty', '$2M liability + full workers’ comp'].map(
           (item) => (
             <li key={item} className="flex items-center gap-2.5 text-sm text-slate-200">
-              <Icon3D name="seal" size={20} />
+              <SiteIcon name="seal" size={20} />
               {item}
             </li>
           )
@@ -166,7 +166,7 @@ function MegaPanel({ menu, isActive }: { menu: NavMenu; isActive: (href: string)
   return (
     <div className="grid grid-cols-[230px_1fr_260px] gap-8 rounded-2xl border border-white/10 bg-forest-800/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl">
       <div className="flex flex-col border-r border-white/[0.08] pr-8">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">{intro.eyebrow}</p>
+        <p className="text-[10px] font-bold text-gold-400">{intro.eyebrow}</p>
         <p className="mt-2 font-display text-xl font-bold leading-snug text-white">{intro.title}</p>
         <p className="mt-2 text-sm leading-relaxed text-slate-300">{intro.body}</p>
         <Link
@@ -191,13 +191,13 @@ function MegaPanel({ menu, isActive }: { menu: NavMenu; isActive: (href: string)
                 }`}
               >
                 {item.icon ? (
-                  <Icon3D
+                  <SiteIcon
                     name={item.icon}
                     size={38}
                     className="-my-0.5 transition-transform duration-300 group-hover/item:-translate-y-0.5"
                   />
                 ) : (
-                  <Icon3D name="pin" size={20} className="mt-px" />
+                  <SiteIcon name="pin" size={20} className="mt-px" />
                 )}
                 <span className="min-w-0">
                   <span
@@ -208,7 +208,7 @@ function MegaPanel({ menu, isActive }: { menu: NavMenu; isActive: (href: string)
                     {item.label}
                   </span>
                   {item.description && (
-                    <span className="mt-0.5 block text-xs leading-snug text-slate-400">{item.description}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-slate-300">{item.description}</span>
                   )}
                 </span>
               </Link>
@@ -310,7 +310,8 @@ export function Navbar() {
   }
   const menuActive = (menu: NavMenu) => isActive(menu.href) || menu.items.some((item) => isActive(item.href))
 
-  const solid = scrolled || openMenu !== null
+  // The page opens on a light sky, so the bar is always solid.
+  const solid = true
 
   return (
     <>
@@ -347,24 +348,14 @@ export function Navbar() {
                   24/7 Storm Hotline: {PHONE_DISPLAY}
                 </a>
                 <span className="flex items-center gap-1.5">
-                  <Icon3D name="clock" size={16} />
+                  <SiteIcon name="clock" size={16} />
                   Mon–Fri 7a–6p · Sat 8a–2p
                 </span>
               </div>
               <div className="flex items-center gap-5">
-                <a href="/#reviews" className="flex items-center gap-1.5 hover:text-white">
-                  <span className="flex" aria-hidden="true">
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Icon3D key={i} name="star" size={13} />
-                    ))}
-                  </span>
-                  <span>
-                    <strong className="text-white">{RATING}</strong> from {REVIEW_COUNT} reviews
-                  </span>
-                </a>
                 <span className="flex items-center gap-1.5">
-                  <Icon3D name="shield" size={16} />
-                  Licensed &amp; insured · {LICENSE}
+                  <SiteIcon name="shield" size={16} />
+                  Insured, with our own crews
                 </span>
               </div>
             </div>
@@ -440,9 +431,9 @@ export function Navbar() {
                 className="hidden xl:flex items-center gap-2.5 group"
                 aria-label={`Call ${PHONE_DISPLAY}`}
               >
-                <Icon3D name="phone" size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                <SiteIcon name="phone" size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
                 <span className="leading-none">
-                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Call or text</span>
+                  <span className="block text-[10px] font-semibold text-slate-300">Call or text</span>
                   <span className="mt-1 block text-sm font-bold text-white">{PHONE_DISPLAY}</span>
                 </span>
               </a>
@@ -460,7 +451,7 @@ export function Navbar() {
                 className="flex sm:hidden h-11 w-11 items-center justify-center"
                 aria-label={`Call ${PHONE_DISPLAY}`}
               >
-                <Icon3D name="phone" size={34} />
+                <SiteIcon name="phone" size={34} />
               </a>
 
               <button
@@ -536,7 +527,7 @@ export function Navbar() {
                     >
                       <span className={menuActive(menu) ? 'text-gold-300' : ''}>{menu.label}</span>
                       <ChevronDown
-                        className={`h-5 w-5 text-slate-400 transition-transform duration-300 ${open ? 'rotate-180 text-gold-400' : ''}`}
+                        className={`h-5 w-5 text-slate-300 transition-transform duration-300 ${open ? 'rotate-180 text-gold-400' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -556,7 +547,7 @@ export function Navbar() {
                                   isActive(item.href) ? 'bg-gold-400/10' : ''
                                 }`}
                               >
-                                {item.icon && <Icon3D name={item.icon} size={36} />}
+                                {item.icon && <SiteIcon name={item.icon} size={36} />}
                                 <span className="min-w-0">
                                   <span
                                     className={`block text-[15px] font-semibold leading-tight ${
@@ -566,7 +557,7 @@ export function Navbar() {
                                     {item.label}
                                   </span>
                                   {item.description && (
-                                    <span className="mt-0.5 block text-xs leading-snug text-slate-400">
+                                    <span className="mt-0.5 block text-xs leading-snug text-slate-300">
                                       {item.description}
                                     </span>
                                   )}
@@ -593,18 +584,8 @@ export function Navbar() {
             </ul>
 
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-white/[0.08] bg-forest-950/50 p-4 text-xs">
-              <div className="flex items-center gap-2 text-slate-300">
-                <Icon3D name="star" size={18} />
-                <span>
-                  <strong className="text-white">{RATING}</strong> · {REVIEW_COUNT} reviews
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-300">
-                <Icon3D name="shield" size={18} />
-                {LICENSE}
-              </div>
               <div className="col-span-2 flex items-center gap-2 text-slate-300">
-                <Icon3D name="clock" size={18} />
+                <SiteIcon name="clock" size={18} />
                 Office Mon–Fri 7a–6p · Sat 8a–2p · Storm line 24/7
               </div>
             </div>
@@ -615,7 +596,7 @@ export function Navbar() {
               href={PHONE_HREF}
               className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] text-sm font-bold text-white"
             >
-              <Icon3D name="phone" size={22} />
+              <SiteIcon name="phone" size={22} />
               Call now
             </a>
             <Link
