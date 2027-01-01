@@ -88,7 +88,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
           <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-24">
             <div className="max-w-2xl">
               <h2 className="font-display text-4xl leading-[1.08] text-white sm:text-5xl lg:text-6xl">Be ready before the next storm hits</h2>
-              <p className="mt-4 text-lg text-white">
+              <p className="mt-4 max-w-xl text-pretty text-lg text-white">
                 A free drone inspection and a fixed written price. If the roof has years left, we’ll tell you.
               </p>
             </div>
