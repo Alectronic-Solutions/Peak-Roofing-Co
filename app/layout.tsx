@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
   icons: {
     icon: `${BASE_PATH}/favicon.svg`,
+    apple: `${BASE_PATH}/apple-icon.png`,
   },
   openGraph: {
     type: 'website',

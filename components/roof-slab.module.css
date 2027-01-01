@@ -6,7 +6,7 @@
 @media (min-width: 1024px) {
   .track { height: 330svh; }
   .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
-  .art { height: min(600px, 62svh); }
+  .art { height: min(600px, 62svh, calc(100svh - 19rem)); }
 }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .pin { position: static; } }
 

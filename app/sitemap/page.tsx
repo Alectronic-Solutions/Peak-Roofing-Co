@@ -51,6 +51,7 @@ const SECTIONS: SitemapSection[] = [
     links: [
       { label: 'Privacy Policy', href: '/privacy-policy/' },
       { label: 'Terms of Service', href: '/terms/' },
+      { label: 'Accessibility', href: '/accessibility/' },
       { label: 'Photo Credits', href: '/photo-credits/' },
     ],
   },

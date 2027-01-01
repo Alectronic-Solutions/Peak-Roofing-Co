@@ -249,6 +249,7 @@ export function Footer() {
               <ul className="flex gap-4 sm:gap-5 flex-wrap">
                 <li><Link href="/privacy-policy/" className="text-slate-300 text-sm hover:text-white transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/terms/" className="text-slate-300 text-sm hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link href="/accessibility/" className="text-slate-300 text-sm hover:text-white transition-colors">Accessibility</Link></li>
                 <li><Link href="/sitemap/" className="text-slate-300 text-sm hover:text-white transition-colors">Sitemap</Link></li>
                 <li><Link href="/photo-credits/" className="text-slate-300 text-sm hover:text-white transition-colors">Photo credits</Link></li>
               </ul>
