@@ -6,6 +6,7 @@ import DemoNotice from './DemoNotice'
 import { Navbar } from '@/components/navbar'
 import { MobileActionBar } from '@/components/mobile-action-bar'
 import { SITE_URL, BASE_PATH } from '@/lib/company'
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/sample-bar'
 
 const archivo = localFont({
   src: [
@@ -66,7 +67,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${shoulders.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${shoulders.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body className="font-sans antialiased">
         <a
           href="#main-content"
@@ -74,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
+        <SampleBar />
         <Navbar />
         <main id="main-content">{children}</main>
         <DemoNotice />

@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { SceneFrames, type SceneHandle } from './SceneFrames'
+import type { Path } from '@/lib/photo-gl'
+import { PhotoScene, type PhotoHandle } from './PhotoScene'
 import css from './roof-slab.module.css'
 
 const LAYERS = [
@@ -12,17 +13,13 @@ const LAYERS = [
   { name: 'Ridge vent', text: 'A gap along the peak that lets hot attic air out, so the shingles don’t cook from below in July.' },
 ]
 
-/*
-  The scene has 35 frames. 0 to 14 lift the roof apart. After that each layer slides out in turn, four frames each,
-  and layer i is fully out on frame 18 + 4i.
-*/
-const OPEN = 14
-const frameFor = (active: number, open: number) => (active < 0 ? OPEN * open : OPEN + 4 + active * 4)
+// Photo 0 is the finished roof from the drone, which drops toward it. Photos 1 to 5 each show a crew on one layer.
+const camera: Path = (i, p) => (i === 0 ? { z: 0.2 * p, zoom: 1 + 0.45 * p } : { z: 0.3 * p, zoom: 1.02 + 0.06 * p })
 
-/** The opening: a finished square of roof that comes apart as you scroll, then shows each layer in turn. */
+/** The opening: the roof from above, then each layer going on, rolled up from the eave the way a crew works. */
 export function RoofOpening({ children }: { children: React.ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
-  const scene = useRef<SceneHandle>(null)
+  const scene = useRef<PhotoHandle>(null)
   const [active, setActive] = useState(-1)
   const picked = useRef(false)
 
@@ -31,7 +28,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
     if (!el) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActive(3)
-      scene.current?.to(frameFor(3, 1), true)
+      scene.current?.to(4, 0.5, true)
       return
     }
     const wide = window.matchMedia('(min-width: 1024px)')
@@ -43,13 +40,13 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
         const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)))
         const layer = p < 0.2 ? -1 : Math.min(4, Math.floor((p - 0.2) / 0.16))
         setActive(layer)
-        scene.current?.to(frameFor(layer, Math.min(1, p / 0.18)))
+        scene.current?.to(layer + 1, layer < 0 ? p / 0.2 : Math.min(1, (p - 0.2 - layer * 0.16) / 0.16))
       } else {
         if (picked.current) return
-        const p = Math.min(1, window.scrollY / 420)
-        const layer = p < 0.85 ? -1 : 1
+        const p = Math.min(1, window.scrollY / 560)
+        const layer = p < 0.25 ? -1 : Math.min(4, Math.floor((p - 0.25) / 0.15))
         setActive(layer)
-        scene.current?.to(frameFor(layer, Math.min(1, p / 0.8)))
+        scene.current?.to(layer + 1, layer < 0 ? p / 0.25 : Math.min(1, (p - 0.25 - layer * 0.15) / 0.15))
       }
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -66,7 +63,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
   function choose(i: number) {
     picked.current = true
     setActive(i)
-    scene.current?.to(frameFor(i, 1))
+    scene.current?.to(i + 1, 0.5)
     const el = track.current
     if (!el || el.offsetHeight <= window.innerHeight * 1.5 || !window.matchMedia('(min-width: 1024px)').matches) return
     const top = el.getBoundingClientRect().top + window.scrollY
@@ -79,9 +76,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
         <div className="mx-auto grid w-full max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pt-[92px]">
           <div className="lg:col-span-5">{children}</div>
           <div className="lg:col-span-7">
-            <div className={css.art}>
-              <SceneFrames dir="roof" count={35} width={1280} height={1024} handle={scene} />
-            </div>
+            <PhotoScene dir="layers" count={6} width={1300} height={1200} turn="rise" path={camera} phone="(max-width: 767px)" className={css.art} handle={scene} />
             <div role="group" aria-label="Layers of a roof, from the bottom up" className="relative mt-2 flex flex-wrap gap-1.5 sm:gap-2">
               {LAYERS.map((l, i) => (
                 <button
@@ -98,7 +93,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
               ))}
             </div>
             <p className="mt-3 min-h-[7rem] max-w-[56ch] text-[17px] leading-relaxed text-forest-950 sm:min-h-[5rem]">
-              {active < 0 ? 'This is a finished roof. Scroll to take it apart, or pick a layer.' : LAYERS[active].text}
+              {active < 0 ? 'A finished roof, from the drone. Scroll to see how one goes on, or pick a layer.' : LAYERS[active].text}
             </p>
           </div>
         </div>

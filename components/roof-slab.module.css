@@ -1,18 +1,16 @@
-/* The rendered roofs. The home page pins its picture beside the words. */
+/* Real roofing photos under a gable line. The home page pins its picture beside the words. */
 .track { position: relative; }
-/* The rendered opening. The picture has soft empty edges, so it runs a little past its box. */
-.art { position: relative; height: 320px; }
-.art > div { position: absolute; left: 50%; top: 50%; width: max(118%, 400px); transform: translate(-50%, -50%); }
-@media (min-width: 640px) { .art { height: 460px; } .art > div { width: 640px; } }
-@media (min-width: 1024px) { .art { height: min(560px, 58svh); } .art > div { width: min(122%, 84svh * 1.02); } }
+.art, .small { --gable: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%); clip-path: var(--gable); }
+.art { height: clamp(300px, 84vw, 560px); margin-inline: -20px; }
+@media (min-width: 640px) { .art { margin-inline: 0; } }
 @media (min-width: 1024px) {
   .track { height: 330svh; }
   .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+  .art { height: min(600px, 62svh); }
 }
 @media (prefers-reduced-motion: reduce) { .track { height: auto; } .pin { position: static; } }
 
-/* Inside pages: a smaller picture beside the title. */
-.small { position: relative; height: 270px; }
-.small > div { position: absolute; left: 50%; top: 50%; width: 370px; transform: translate(-50%, -50%); }
-@media (min-width: 640px) { .small { height: 360px; } .small > div { width: 480px; } }
-@media (min-width: 1024px) { .small { height: 460px; } .small > div { width: 590px; top: 48%; } }
+/* Inside pages: a smaller picture beside the title, standing on the section's bottom edge. */
+.small { height: clamp(260px, 72vw, 460px); margin-inline: -20px; }
+@media (min-width: 640px) { .small { margin-inline: 0; } }
+@media (min-width: 1024px) { .small { height: auto; min-height: 460px; align-self: stretch; } }

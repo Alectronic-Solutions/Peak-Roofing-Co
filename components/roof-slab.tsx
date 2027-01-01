@@ -1,43 +1,27 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import type { Path } from '@/lib/photo-gl'
+import { PhotoScene, type PhotoHandle } from './PhotoScene'
 import css from './roof-slab.module.css'
-import { SceneFrames, type SceneHandle } from './SceneFrames'
 
-/*
-  The roof beside an inside page's title, doing what that page is about.
-  Pictures are rendered in Blender (public/scenes). "layers" borrows the first half of the home page's set.
-*/
+/* The photo beside an inside page's title. The camera moves in a little as you scroll. */
 export type RoofScene = 'layers' | 'storm' | 'drone' | 'claim' | 'flat' | 'renew'
 
-const LAST = 15
-const LAYERS_LAST = 14
+/** Which photo in public/photos/layers each page shows. */
+const PHOTO: Record<RoofScene, number> = { drone: 0, claim: 1, layers: 3, renew: 5, storm: 6, flat: 7 }
+const drift: Path = (_, p) => ({ z: 0.3 * p, zoom: 1.02 + 0.08 * p })
 
 export function RoofPicture({ kind }: { kind: RoofScene }) {
-  const box = useRef<HTMLDivElement>(null)
-  const scene = useRef<SceneHandle>(null)
-  const layers = kind === 'layers'
-  const last = layers ? LAYERS_LAST : LAST
+  const scene = useRef<PhotoHandle>(null)
   useEffect(() => {
-    const el = box.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return scene.current?.to(Math.round(last * (kind === 'renew' ? 0.5 : 0.85)), true)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
-    const update = () => {
-      frame = 0
-      const top = el.getBoundingClientRect().top + window.scrollY
-      scene.current?.to(last * Math.min(1, 0.2 + window.scrollY / Math.max(260, top + el.offsetHeight * 0.55)))
-    }
+    const update = () => { frame = 0; scene.current?.to(0, Math.min(1, window.scrollY / 700)) }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame) }
-  }, [kind, last])
-  return (
-    <div ref={box} className={css.small}>
-      {layers
-        ? <SceneFrames handle={scene} dir="roof" count={35} range={[0, LAYERS_LAST]} first={4} width={1280} height={1024} />
-        : <SceneFrames handle={scene} dir={kind} count={LAST + 1} first={3} phoneStep={1} width={960} height={800} />}
-    </div>
-  )
+  }, [])
+  return <PhotoScene handle={scene} dir="layers" from={PHOTO[kind]} width={1300} height={1200} path={drift} phone="(max-width: 767px)" className={css.small} />
 }

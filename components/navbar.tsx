@@ -319,8 +319,9 @@ export function Navbar() {
         }`}
       />
 
+      <div className="sticky top-0 z-50 h-0">
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 border-b ${
+        className={`absolute inset-x-0 top-0 transition-[background-color,box-shadow,border-color] duration-500 border-b ${
           solid
             ? 'bg-forest-900/90 backdrop-blur-xl border-white/[0.08] shadow-[0_1px_40px_rgba(0,0,0,0.5)]'
             : 'bg-gradient-to-b from-forest-950/70 to-transparent border-transparent'
@@ -464,6 +465,7 @@ export function Navbar() {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Mobile drawer. Rendered outside <header>: its backdrop-filter would otherwise trap position:fixed. */}
       <div
