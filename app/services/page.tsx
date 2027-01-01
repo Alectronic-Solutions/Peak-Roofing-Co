@@ -7,17 +7,17 @@ import { Footer } from '@/components/footer'
 export const metadata: Metadata = {
   title: 'Roofing Services | Replacement, Storm Repair, Inspections | Peak Roofing Co',
   description:
-    'Roof replacement, storm damage repair, drone inspections, insurance claim assistance, financing, and commercial roofing in Springfield IL.',
+    'Roof replacement, storm damage repair, drone inspections, insurance claim assistance, financing, and commercial roofing in Quarry Flat CA.',
   alternates: { canonical: '/services/' },
 }
 
 /** Questions worth asking any roofer before you sign, with how we answer them. */
 const QUESTIONS: { q: string; a: string }[] = [
-  { q: 'Can I see your certificate of insurance?', a: 'Yes. We email the insurance certificate before any work starts. A real roofer would show the Illinois license number here too.' },
+  { q: 'Can I see your certificate of insurance?', a: 'Yes. We email the insurance certificate before any work starts. A real roofer would show the California license number here too.' },
   { q: 'Is the workmanship warranty in writing, and for how long?', a: '10 years, in writing, and it transfers if you sell. The manufacturer’s shingle warranty is registered in your name at the walkthrough.' },
   { q: 'Who will actually be on my roof?', a: 'Our own employees, led by the foreman who quoted the job. We don’t hand residential work to subcontractors.' },
   { q: 'Is the price fixed, and what could change it?', a: 'The price is fixed. The only variable is rotten decking, which is priced per sheet on the estimate so you know the cost in advance.' },
-  { q: 'Will you waive or cover my insurance deductible?', a: 'No. Illinois law prohibits contractors from paying or rebating your deductible, and a roofer who offers to is putting your claim at risk.' },
+  { q: 'Will you waive or cover my insurance deductible?', a: 'No. The deductible is yours to pay. A roofer who offers to cover it is asking you to hide that from your insurer, and it puts your claim at risk.' },
   { q: 'How do you protect the house and yard?', a: 'Tarps over landscaping, plywood against the siding where needed, and a magnetic sweep of the lot before we leave.' },
 ]
 

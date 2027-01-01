@@ -41,7 +41,7 @@ export function StormCallout() {
             ))}
           </ol>
           <p className="mt-6 leading-relaxed">
-            Most Illinois policies give you one to two years from the storm to file. Your policy sets the exact deadline.
+            Report damage as soon as you find it. Your policy sets the exact deadline, and many ask for prompt notice.
           </p>
         </div>
       </div>

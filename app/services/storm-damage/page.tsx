@@ -4,9 +4,9 @@ import HailSize from '@/components/hail-size'
 import { getService } from '@/lib/services'
 
 export const metadata: Metadata = {
-  title: 'Storm Damage Roof Repair Springfield IL | Free Drone Inspection | Peak Roofing Co',
+  title: 'Storm Damage Roof Repair Quarry Flat CA | Free Drone Inspection | Peak Roofing Co',
   description:
-    'Hail or wind damage? Free drone inspection within 2 hours. Photo report and estimate for your insurer. On approved claims you pay only your deductible. Call (217) 555-0100.',
+    'Hail or wind damage? Free drone inspection within 2 hours. Photo report and estimate for your insurer. On approved claims you pay only your deductible. Call (209) 555-0100.',
   alternates: { canonical: '/services/storm-damage/' },
 }
 

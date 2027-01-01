@@ -113,7 +113,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
             <Link href="/" className="mb-5 inline-block font-display text-3xl leading-none text-white">Peak Roofing Co</Link>
 
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-6">
-              Family-owned roofing contractor re-roofing Springfield and the towns around it since 1987. Residential,
+              Family-owned roofing contractor re-roofing Quarry Flat and the towns around it since 1987. Residential,
               commercial, and storm work.
             </p>
 
@@ -191,7 +191,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
               <li className="flex items-start gap-2.5">
                 <div>
                   <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
-                  <p className="text-slate-300 text-sm">Springfield, IL 62701</p>
+                  <p className="text-slate-300 text-sm">Quarry Flat, CA</p>
                 </div>
               </li>
               <li>

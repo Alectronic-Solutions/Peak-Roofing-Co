@@ -14,8 +14,8 @@ export interface Review {
 export const REVIEWS: Review[] = [
   {
     name: 'Margaret T.',
-    city: 'taylorville',
-    town: 'Taylorville',
+    city: 'dutch-hollow',
+    town: 'Dutch Hollow',
     date: 'May 2024',
     rating: 5,
     service: 'storm-damage',
@@ -24,8 +24,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Robert K.',
-    city: 'chatham',
-    town: 'Chatham',
+    city: 'miller-grade',
+    town: 'Miller Grade',
     date: 'September 2024',
     rating: 5,
     service: 'roof-replacement',
@@ -34,8 +34,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Linda & James W.',
-    city: 'rochester',
-    town: 'Rochester',
+    city: 'cedar-bench',
+    town: 'Cedar Bench',
     date: 'August 2024',
     rating: 5,
     service: 'financing',
@@ -44,8 +44,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'David P.',
-    city: 'springfield',
-    town: 'Springfield',
+    city: 'quarry-flat',
+    town: 'Quarry Flat',
     date: 'July 2024',
     rating: 4,
     service: 'roof-replacement',
@@ -54,8 +54,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Susan M.',
-    city: 'riverton',
-    town: 'Riverton',
+    city: 'fern-crossing',
+    town: 'Fern Crossing',
     date: 'June 2024',
     rating: 5,
     service: 'storm-damage',
@@ -64,8 +64,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Thomas & Carol N.',
-    city: 'sherman',
-    town: 'Sherman',
+    city: 'bell-meadow',
+    town: 'Bell Meadow',
     date: 'May 2024',
     rating: 5,
     service: 'insurance-claims',
@@ -74,8 +74,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Patricia K.',
-    city: 'petersburg',
-    town: 'Petersburg',
+    city: 'lantern-hill',
+    town: 'Lantern Hill',
     date: 'October 2023',
     rating: 5,
     service: 'drone-inspections',
@@ -84,8 +84,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Greg H.',
-    city: 'springfield',
-    town: 'Springfield',
+    city: 'quarry-flat',
+    town: 'Quarry Flat',
     date: 'March 2024',
     rating: 5,
     service: 'commercial-roofing',
@@ -94,8 +94,8 @@ export const REVIEWS: Review[] = [
   },
   {
     name: 'Mike H.',
-    city: 'auburn',
-    town: 'Auburn',
+    city: 'sawmill-bend',
+    town: 'Sawmill Bend',
     date: 'November 2023',
     rating: 5,
     service: 'roof-replacement',

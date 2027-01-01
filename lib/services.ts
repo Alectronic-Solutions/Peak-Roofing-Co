@@ -83,7 +83,7 @@ export const SERVICES: Service[] = [
       'We meet the adjuster on your roof, whoever insures you',
       'Emergency tarping available same-day to prevent interior damage',
       'Approved storm claims: you pay your deductible, nothing more',
-      'Claim window guidance: Illinois homeowners have up to 2 years',
+      'Help finding the claim deadline in your own policy',
     ],
     processSteps: [
       { title: 'Free Drone Inspection', description: 'We dispatch within 2 hours of your call. Our drone captures 4K imagery of every square foot: hail dents, lifted shingles, cracked flashing, granule loss.' },
@@ -97,7 +97,7 @@ export const SERVICES: Service[] = [
       { q: 'How do I know if my roof has hail damage?', a: 'Hail damage is almost impossible to spot from the ground. Look for granules in your gutters, dented AC fins, or dings on aluminum trim. Call us for a free drone inspection and we\'ll show you exactly what\'s there.' },
       { q: 'Will filing a claim raise my insurance rates?', a: 'It depends on your insurer and your policy. Ask your agent before you file; our inspection report will help you decide whether a claim is worth it.' },
       { q: 'What if the insurance adjuster undervalues the damage?', a: 'You can ask for a second look. We give you dated photos and measurements for anything that was missed, and our foreman will walk the roof with the adjuster.' },
-      { q: 'How long do I have to file an Illinois storm claim?', a: 'Illinois homeowners generally have 1–2 years from the storm date, depending on your policy. Don\'t wait: hidden water damage compounds quickly.' },
+      { q: 'How long do I have to file a storm claim?', a: 'Your policy sets the deadline, and many ask you to report damage promptly. Don\'t wait: hidden water damage compounds quickly.' },
       { q: 'Do you do emergency tarping?', a: 'Yes. If your home is exposed to weather after a storm, we tarp same-day while the claim is processed.' },
     ],
     relatedSlugs: ['drone-inspections', 'insurance-claims', 'roof-replacement'],

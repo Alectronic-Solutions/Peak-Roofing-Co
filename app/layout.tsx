@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import './reveal.css'
+import './lines.css'
 import { DemoChat } from '@/components/DemoChat'
 import DemoNotice from './DemoNotice'
 import { Navbar } from '@/components/navbar'
@@ -28,9 +29,9 @@ const shoulders = localFont({
   adjustFontFallback: 'Arial',
 })
 
-const TITLE = 'Peak Roofing Co | Springfield, IL Roofing Contractor Since 1987'
+const TITLE = 'Peak Roofing Co | Quarry Flat, CA Roofing Contractor Since 1987'
 const DESCRIPTION =
-  'Roofer serving Springfield and Sangamon County since 1987. Roof replacement, storm damage repair, free drone inspections, and photo reports for insurance claims. 24/7 storm line.'
+  'Roofer serving Quarry Flat and Tamarack County since 1987. Roof replacement, storm damage repair, free drone inspections, and photo reports for insurance claims. 24/7 storm line.'
 
 export const viewport: Viewport = {
   themeColor: '#04140E',
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  keywords: ['Springfield IL roofer', 'roofing contractor', 'roof replacement', 'storm damage repair', 'hail damage', 'roof inspection'],
+  keywords: ['Quarry Flat CA roofer', 'roofing contractor', 'roof replacement', 'storm damage repair', 'hail damage', 'roof inspection'],
   formatDetection: { telephone: false },
   alternates: { canonical: '/' },
   // Fictional business: keep it out of search (see DemoNotice).

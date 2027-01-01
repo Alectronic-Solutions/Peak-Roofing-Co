@@ -17,17 +17,17 @@ const MENU_INTRO: Record<string, { title: string; body: string; cta: string }> =
   },
   'Our Work': {
     title: 'See the work before you hire us.',
-    body: 'Recent jobs across Sangamon County and the towns around it, from emergency tarps to full re-roofs.',
+    body: 'Recent jobs across Tamarack County and the towns around it, from emergency tarps to full re-roofs.',
     cta: 'Browse the gallery',
   },
   'Service Areas': {
-    title: 'Local crews within 35 miles of Springfield.',
-    body: 'Average response is under an hour anywhere in our area, and faster inside Springfield.',
+    title: 'Local crews within 35 miles of Quarry Flat.',
+    body: 'Average response is under an hour anywhere in our area, and faster inside Quarry Flat.',
     cta: 'All service areas',
   },
   Company: {
     title: 'Family owned. Still answering our own phone.',
-    body: 'Founded by James Harlow in 1987 and still run out of the same Springfield yard.',
+    body: 'Founded by James Harlow in 1987 and still run out of the same Quarry Flat yard.',
     cta: 'Our story',
   },
 }
@@ -77,7 +77,7 @@ function Accordion({ open, children }: { open: boolean; children: ReactNode }) {
         open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
       }`}
     >
-      <div className={`overflow-hidden ${open ? '' : 'invisible'}`}>{children}</div>
+      <div className={`min-h-0 overflow-hidden ${open ? '' : 'invisible'}`}>{children}</div>
     </div>
   )
 }

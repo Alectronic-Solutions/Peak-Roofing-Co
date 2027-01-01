@@ -3,9 +3,9 @@ import ServicePageTemplate from '@/components/service-page-template'
 import { getService } from '@/lib/services'
 
 export const metadata: Metadata = {
-  title: 'Commercial Roofing Springfield IL | TPO, EPDM, Flat Roofs | Peak Roofing Co',
+  title: 'Commercial Roofing Quarry Flat CA | TPO, EPDM, Flat Roofs | Peak Roofing Co',
   description:
-    'Commercial and flat roof installation in Springfield IL. TPO, EPDM, modified bitumen systems. Preventive maintenance contracts.',
+    'Commercial and flat roof installation in Quarry Flat CA. TPO, EPDM, modified bitumen systems. Preventive maintenance contracts.',
   alternates: { canonical: '/services/commercial-roofing/' },
 }
 

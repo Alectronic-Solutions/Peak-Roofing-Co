@@ -4,14 +4,14 @@ import css from './alive.module.css'
 
 /** Bearing in degrees (0 = east, -90 = north) for placing each town on the coverage diagram. */
 const BEARING: Record<string, number> = {
-  springfield: 0,
-  chatham: 100,
-  sherman: -88,
-  auburn: 118,
-  rochester: 12,
-  riverton: -30,
-  taylorville: 48,
-  petersburg: -128,
+  'quarry-flat': 0,
+  'miller-grade': 110,
+  'bell-meadow': -88,
+  'sawmill-bend': 170,
+  'cedar-bench': 30,
+  'fern-crossing': -20,
+  'dutch-hollow': 60,
+  'lantern-hill': -140,
 }
 
 const MAX_MILES = 35
@@ -34,7 +34,7 @@ export function ServiceAreasSection() {
         <div>
           <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">Every crew leaves from one yard</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed">
-            It’s on Industrial Boulevard in Springfield. This is how long it usually takes us to reach you after a storm.
+            It’s on Industrial Boulevard in Quarry Flat. This is how long it usually takes us to reach you after a storm.
           </p>
           <ul className="mt-8 border-t-2 border-forest-950">
             {TOWNS.map((city) => (
@@ -51,7 +51,7 @@ export function ServiceAreasSection() {
           </Link>
         </div>
 
-        <svg viewBox="0 0 400 400" className={`${css.map} mx-auto w-full max-w-[560px]`} role="img" aria-label="Diagram of the seven towns around Springfield, each within 35 miles">
+        <svg viewBox="0 0 400 400" className={`${css.map} mx-auto w-full max-w-[560px]`} role="img" aria-label="Diagram of the seven towns around Quarry Flat, each within 35 miles">
           {[10, 20, 35].map((mi) => (
             <g key={mi}>
               <circle cx="200" cy="200" r={radius(mi)} className={css.ring} />
@@ -68,12 +68,12 @@ export function ServiceAreasSection() {
             return (
               <g key={city.slug}>
                 <circle cx={x} cy={y} r="6" className={css.pin} style={{ '--i': i } as React.CSSProperties} />
-                <text x={right ? x + 4 : x} y={y + (y > 200 ? 21 : -13)} textAnchor={right ? 'end' : 'middle'} className="fill-forest-950 text-[14px] font-bold">{city.name}</text>
+                <text x={right ? x + 4 : x} y={y + (y > 200 ? 21 : -13)} textAnchor={right ? 'end' : 'middle'} className="fill-forest-950 text-[14px] font-bold" stroke="#fff" strokeWidth="5" paintOrder="stroke">{city.name}</text>
               </g>
             )
           })}
           <path d="M184 206v-13l16-14 16 14v13Z" fill="#04140e" stroke="#fff" strokeWidth="3" />
-          <text x="200" y="224" textAnchor="middle" className="fill-forest-950 text-[14px] font-bold" stroke="#fff" strokeWidth="5" paintOrder="stroke">Springfield</text>
+          <text x="200" y="224" textAnchor="middle" className="fill-forest-950 text-[14px] font-bold" stroke="#fff" strokeWidth="5" paintOrder="stroke">Quarry Flat</text>
         </svg>
       </div>
     </section>

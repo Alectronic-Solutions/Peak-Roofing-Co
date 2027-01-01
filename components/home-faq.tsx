@@ -5,7 +5,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 const FAQS = [
   {
-    q: 'How much does a new roof cost in Springfield?',
+    q: 'How much does a new roof cost in Quarry Flat?',
     a: 'Most residential replacements we install run $8,500–$18,000, depending on size, pitch, and shingle grade. You get a fixed, itemized price after a free drone inspection. A $8,100 roof over 10 years works out to about $107/month.',
   },
   {

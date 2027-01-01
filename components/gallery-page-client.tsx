@@ -42,7 +42,7 @@ export default function GalleryPageClient() {
       <PageHero
         eyebrow="Our Work"
         title="Recent projects"
-        subtitle="A sample of jobs from the last few years across Springfield and the surrounding towns, from storm tarps to full commercial re-roofs."
+        subtitle="A sample of jobs from the last few years across Quarry Flat and the surrounding towns, from storm tarps to full commercial re-roofs."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Our Work', href: '/gallery/' }]}
         roof="renew"
         ctaLabel="Get Free Estimate"

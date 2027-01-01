@@ -5,7 +5,7 @@ import { getService } from '@/lib/services'
 export const metadata: Metadata = {
   title: 'Roof Insurance Claims Assistance | Peak Roofing Co',
   description:
-    'Help with your roofing insurance claim. Photos, a written estimate, and a foreman on the roof with your adjuster. No extra fee. Springfield IL.',
+    'Help with your roofing insurance claim. Photos, a written estimate, and a foreman on the roof with your adjuster. No extra fee. Quarry Flat CA.',
   alternates: { canonical: '/services/insurance-claims/' },
 }
 

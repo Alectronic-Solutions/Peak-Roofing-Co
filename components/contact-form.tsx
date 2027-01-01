@@ -71,7 +71,7 @@ export function ContactForm() {
             Get it looked at
           </h2>
           <p className="mt-4  text-lg leading-relaxed">
-            Tell us what’s going on with your roof. Someone from our Springfield office will call you back within 2 business hours.
+            Tell us what’s going on with your roof. Someone from our Quarry Flat office will call you back within 2 business hours.
           </p>
         </Reveal>
 
@@ -128,7 +128,7 @@ export function ContactForm() {
                     required
                     value={fields.phone}
                     onChange={(e) => update('phone', e.target.value)}
-                    placeholder="(555) 000-0000"
+                    placeholder="(209) 555-0123"
                     className="border-forest-950/50 bg-white text-base text-forest-950 placeholder:text-slate-500 focus-visible:border-forest-950 focus-visible:ring-forest-950 focus-visible:ring-offset-0 md:text-base rounded-md min-h-[52px]"
                   />
                 </div>
@@ -163,7 +163,7 @@ export function ContactForm() {
                   autoComplete="street-address"
                   value={fields.address}
                   onChange={(e) => update('address', e.target.value)}
-                  placeholder="123 Main St, Springfield, IL 62701"
+                  placeholder="123 Main St, Quarry Flat, CA"
                   className="border-forest-950/50 bg-white text-base text-forest-950 placeholder:text-slate-500 focus-visible:border-forest-950 focus-visible:ring-forest-950 focus-visible:ring-offset-0 md:text-base rounded-md min-h-[52px]"
                 />
               </div>
@@ -260,7 +260,7 @@ export function ContactForm() {
                   <li className="border-t border-forest-950/25 pt-4">
                     <div>
                       <p className="font-bold">123 Industrial Blvd</p>
-                      <p className="text-base mt-0.5">Springfield, IL 62701</p>
+                      <p className="text-base mt-0.5">Quarry Flat, CA</p>
                     </div>
                   </li>
                   <li className="border-t border-forest-950/25 pt-4">

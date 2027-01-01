@@ -18,16 +18,16 @@ const CATEGORIES: { value: Category; label: string }[] = [
 
 const FAQS: Record<Category, { q: string; a: string }[]> = {
   general: [
-    { q: 'How long have you been in business?', a: `Peak Roofing Co was founded in 1987 by James Harlow. We have been serving Springfield and surrounding communities for ${YEARS_IN_BUSINESS} years.` },
-    { q: 'Are you licensed and insured?', a: 'In this demo, yes: a real roofer would print an Illinois roofing license number here. We carry $2M general liability insurance and full workers\' compensation coverage. We\'re happy to provide certificates of insurance before any work begins.' },
-    { q: 'What areas do you serve?', a: 'Everywhere within about 35 miles of Springfield, including Chatham, Sherman, Auburn, Rochester, Riverton, Taylorville, and Petersburg, across Sangamon, Christian, Menard, Logan, and Morgan counties.' },
+    { q: 'How long have you been in business?', a: `Peak Roofing Co was founded in 1987 by James Harlow. We have been serving Quarry Flat and surrounding communities for ${YEARS_IN_BUSINESS} years.` },
+    { q: 'Are you licensed and insured?', a: 'In this demo, yes: a real roofer would print a California contractor license number here. We carry $2M general liability insurance and full workers\' compensation coverage. We\'re happy to provide certificates of insurance before any work begins.' },
+    { q: 'What areas do you serve?', a: 'Everywhere within about 35 miles of Quarry Flat, including Miller Grade, Bell Meadow, Sawmill Bend, Cedar Bench, Fern Crossing, Dutch Hollow, and Lantern Hill, across Tamarack, Silver Fork, and Ridgeway counties.' },
     { q: 'Do you offer free estimates?', a: 'Yes. Every estimate includes a free drone inspection of your roof. No ladders, no risk, no obligation.' },
     { q: 'Who will actually work on my roof?', a: 'Our own employees, led by the same foreman who quoted the job. We don’t subcontract residential work. James Harlow, who founded the company in 1987, still reviews every estimate.' },
     { q: 'Do you have reviews I can read?', a: 'The quotes on our homepage are samples written for this demo. Peak is a fictional company, so it has no real reviews.' },
   ],
   storm: [
     { q: 'How do I know if my roof has hail damage?', a: 'It is hard to spot from the ground. Look for shingle granules collecting in your gutters and for dents in gutters, downspouts, or AC fins. A free drone inspection will show you what is up there in 4K photos.' },
-    { q: 'How long do I have to file an Illinois storm claim?', a: 'Most Illinois policies allow one to two years from the storm date; your policy sets the exact deadline. Filing sooner is better, because water damage that spreads after the storm may not be covered.' },
+    { q: 'How long do I have to file a storm claim?', a: 'Your policy sets the deadline, and many ask you to report damage promptly. Filing sooner is better, because water damage that spreads after the storm may not be covered.' },
     { q: 'Will filing a claim raise my insurance rates?', a: 'Weather claims are generally treated differently from claims caused by neglect, but every insurer handles them its own way. Ask your agent before you file; we can give you the inspection report to help you decide.' },
     { q: 'What if the insurance adjuster says there\'s minimal damage?', a: 'You can ask your insurer for a second look. We give you dated photos, measurements and an itemized estimate to send with the request, and our foreman will meet the adjuster on the roof.' },
     { q: 'What will I pay on an insurance-covered roof?', a: 'Your deductible. Your insurer pays the rest of the approved claim, and we never bill you above your deductible for covered work. We also never waive, rebate, or absorb deductibles; that practice is insurance fraud, and any contractor offering it is putting you at risk.' },

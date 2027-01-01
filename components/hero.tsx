@@ -22,7 +22,7 @@ export function HeroSection() {
               Call {PHONE_DISPLAY}
             </a>
           </div>
-          <p className="mt-6 text-[15px]">Peak is a fictional roofer in Springfield, Illinois. This is a demo site.</p>
+          <p className="mt-6 text-[15px]">Peak is a fictional roofer in Quarry Flat, a made-up town in the Sierra foothills. This is a demo site.</p>
       </RoofOpening>
     </section>
   )

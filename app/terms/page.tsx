@@ -43,8 +43,8 @@ export default function TermsPage() {
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">3. Payment Terms</h2>
               <p className="text-forest-950 leading-relaxed">
-                For residential projects under $10,000: 50% deposit at project start, balance due on completion.
-                For projects over $10,000: payment schedule outlined in the written contract. For insurance-funded
+                The deposit on residential work is 10% of the price or $1,000, whichever is less, which is the
+                most California allows. The rest is due as work is finished, on the schedule in your written contract. For insurance-funded
                 projects, payment timing is governed by the insurance disbursement schedule. Accounts more than
                 30 days overdue are subject to a 1.5% monthly finance charge.
               </p>
@@ -83,15 +83,15 @@ export default function TermsPage() {
               <p className="text-forest-950 leading-relaxed">
                 In the event of a dispute, both parties agree to first attempt resolution through direct negotiation.
                 If unresolved within 30 days, disputes shall be submitted to binding arbitration under the rules of
-                the American Arbitration Association in Sangamon County, Illinois.
+                the American Arbitration Association in Tamarack County, California.
               </p>
             </div>
 
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">8. Governing Law</h2>
               <p className="text-forest-950 leading-relaxed">
-                These terms are governed by the laws of the State of Illinois. The State of Illinois Consumer
-                Fraud and Deceptive Business Practices Act applies to all residential contracts.
+                These terms are governed by the laws of the State of California. The rules California sets for
+                home improvement contracts apply to all residential work.
               </p>
             </div>
 
@@ -99,9 +99,9 @@ export default function TermsPage() {
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">9. Contact</h2>
               <p className="text-forest-950 leading-relaxed">
                 Peak Roofing Co<br />
-                123 Industrial Blvd, Springfield, IL 62701<br />
+                123 Industrial Blvd, Quarry Flat, CA<br />
                 <a href="mailto:info@peakroofingco.example" className="text-forest-950 underline hover:no-underline">info@peakroofingco.example</a><br />
-                <a href="tel:+12175550100" className="text-forest-950 underline hover:no-underline">(217) 555-0100</a>
+                <a href="tel:+12095550100" className="text-forest-950 underline hover:no-underline">(209) 555-0100</a>
               </p>
             </div>
           </div>

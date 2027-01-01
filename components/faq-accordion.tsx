@@ -73,7 +73,7 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
                   isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                 }`}
               >
-                <div className={`overflow-hidden ${isOpen ? '' : 'invisible'}`}>
+                <div className={`min-h-0 overflow-hidden ${isOpen ? '' : 'invisible'}`}>
                   <p className="max-w-[62ch] pb-6 text-[17px] leading-relaxed">{item.a}</p>
                 </div>
               </div>

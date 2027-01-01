@@ -6,8 +6,8 @@ import { Footer } from '@/components/footer'
 import { YEARS_IN_BUSINESS, asset } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: 'About Peak Roofing Co | Springfield\'s Trusted Roofer Since 1987',
-  description: `Learn about Peak Roofing Co: ${YEARS_IN_BUSINESS} years of roofing craftsmanship in Springfield, IL. Family owned.`,
+  title: 'About Peak Roofing Co | Quarry Flat\'s Trusted Roofer Since 1987',
+  description: `Learn about Peak Roofing Co: ${YEARS_IN_BUSINESS} years of roofing craftsmanship in Quarry Flat, CA. Family owned.`,
   alternates: { canonical: '/about/' },
 }
 
@@ -47,7 +47,7 @@ const TEAM = [
 
 const TIMELINE = [
   { year: 1987, event: 'Founded by James Harlow with one truck and three crew members.' },
-  { year: 1995, event: 'First commercial roofing project: Springfield Business Park.' },
+  { year: 1995, event: 'First commercial roofing project: Quarry Flat Business Park.' },
   { year: 2001, event: 'The crew grows to 12.' },
   { year: 2008, event: 'Moved to one named foreman per job, start to finish.' },
   { year: 2015, event: 'Started flying a drone over every roof before quoting it.' },
@@ -62,7 +62,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="Family owned since 1987"
-        subtitle="A Springfield roofing company that still answers its own phone."
+        subtitle="A Quarry Flat roofing company that still answers its own phone."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]}
         roof="layers"
       />
@@ -72,9 +72,9 @@ export default function AboutPage() {
           <div>
             <h2 className="font-display text-4xl leading-[1.12] lg:text-5xl">One truck, three crew, {YEARS_IN_BUSINESS} years ago</h2>
             <div className="mt-6 max-w-[56ch] space-y-4 text-lg leading-relaxed">
-              <p>In 1987, James Harlow loaded a pickup with tools, hired two friends, and started knocking on doors in Springfield. Most of the early work was patching leaks and re-roofing garages for neighbors.</p>
+              <p>In 1987, James Harlow loaded a pickup with tools, hired two friends, and started knocking on doors in Quarry Flat. Most of the early work was patching leaks and re-roofing garages for neighbors.</p>
               <p>The crew grew mostly by referral. By 2008 every job had one named foreman, the same person from the estimate to the last nail sweep.</p>
-              <p>Today there are 20 of us, with our own drone pilots working across Springfield and the surrounding towns. James still reads every estimate before it goes out.</p>
+              <p>Today there are 20 of us, with our own drone pilots working across Quarry Flat and the surrounding towns. James still reads every estimate before it goes out.</p>
             </div>
           </div>
           <ol className="border-t-2 border-forest-950">

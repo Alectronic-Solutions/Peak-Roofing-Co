@@ -7,9 +7,9 @@ import { CITIES } from '@/lib/cities'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 export const metadata: Metadata = {
-  title: 'Roofing Service Areas | Springfield IL & Surrounding Communities | Peak Roofing Co',
+  title: 'Roofing Service Areas | Quarry Flat CA & Surrounding Communities | Peak Roofing Co',
   description:
-    'Peak Roofing Co serves Springfield, Chatham, Sherman, Auburn, Rochester, Riverton, Taylorville, and Petersburg.',
+    'Peak Roofing Co serves Quarry Flat, Miller Grade, Bell Meadow, Sawmill Bend, Cedar Bench, Fern Crossing, Dutch Hollow, and Lantern Hill.',
   alternates: { canonical: '/service-areas/' },
 }
 
@@ -21,7 +21,7 @@ export default function ServiceAreasPage() {
       <PageHero
         eyebrow="Where We Work"
         title="Where we work"
-        subtitle="Residential and commercial roofing within 35 miles of Springfield, across five central Illinois counties."
+        subtitle="Residential and commercial roofing within 35 miles of Quarry Flat, across three Sierra foothill counties."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Service Areas', href: '/service-areas/' }]}
         roof="drone"
         ctaLabel="Get Free Estimate"
@@ -33,10 +33,10 @@ export default function ServiceAreasPage() {
           <div>
             <h2 className="font-display text-4xl leading-[1.12] lg:text-5xl">Eight towns, one yard</h2>
             <p className="mt-4 text-lg leading-relaxed">
-              Every crew leaves from Industrial Boulevard in Springfield. These are the miles we drive and how long it usually takes us to reach you in a storm.
+              Every crew leaves from Industrial Boulevard in Quarry Flat. These are the miles we drive and how long it usually takes us to reach you in a storm.
             </p>
             <p className="mt-6 text-lg leading-relaxed">
-              Town not listed? If you’re in Sangamon, Morgan, Menard, Logan or Christian County, there’s a good chance we cover you.{' '}
+              Town not listed? If you’re in Tamarack, Silver Fork or Ridgeway County, there’s a good chance we cover you.{' '}
               <a href={PHONE_HREF} className="whitespace-nowrap font-bold underline decoration-gold-600 decoration-[3px] underline-offset-[6px]">Call {PHONE_DISPLAY}</a>
             </p>
           </div>

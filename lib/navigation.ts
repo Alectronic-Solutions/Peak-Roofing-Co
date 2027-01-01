@@ -51,7 +51,7 @@ export const NAV_MENUS: NavMenu[] = [
     href: '/about/',
     layout: 'list',
     items: [
-      { label: 'About Peak', href: '/about/', description: 'Family owned in Springfield since 1987', icon: 'team' },
+      { label: 'About Peak', href: '/about/', description: 'Family owned in Quarry Flat since 1987', icon: 'team' },
       { label: 'FAQ', href: '/faq/', description: 'Storm claims, financing, warranties', icon: 'help' },
       { label: 'Contact', href: '/#contact', description: 'Call back within 2 business hours', icon: 'mail' },
     ],

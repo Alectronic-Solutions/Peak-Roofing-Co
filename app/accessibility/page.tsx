@@ -39,7 +39,7 @@ export default function AccessibilityPage() {
             </div>
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">Tell us</h2>
-              <p className="text-forest-950 leading-relaxed [overflow-wrap:anywhere]">If something on this site gets in your way, email info@peakroofingco.example or call (217) 555-0100. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it.</p>
+              <p className="text-forest-950 leading-relaxed [overflow-wrap:anywhere]">If something on this site gets in your way, email info@peakroofingco.example or call (209) 555-0100. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it.</p>
             </div>
           </div>
         </div>

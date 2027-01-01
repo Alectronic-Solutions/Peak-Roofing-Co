@@ -41,19 +41,19 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const cityFaqs = [
     {
       q: `Do you serve all of ${city.name}?`,
-      a: `Yes, every neighborhood and ZIP code in and around ${city.name}.`,
+      a: `Yes, every neighborhood and street in and around ${city.name}.`,
     },
     {
       q: `How quickly can you get to ${city.name} in an emergency?`,
-      a: `Our average response time to ${city.name} is about ${city.avgResponseMinutes} minutes. After a big storm we stage crews in the hardest-hit towns so we are not driving out from Springfield each time.`,
+      a: `Our average response time to ${city.name} is about ${city.avgResponseMinutes} minutes. After a big storm we stage crews in the hardest-hit towns so we are not driving out from Quarry Flat each time.`,
     },
     {
       q: `Do you handle insurance claims in ${city.name}?`,
-      a: `Yes. Most Illinois policies give you one to two years from the storm date to file, though your policy sets the exact deadline. We meet the adjuster on your roof whoever insures you.`,
+      a: `Yes. Report it as soon as you can. Your policy sets the exact deadline, and many ask for prompt notice. We meet the adjuster on your roof whoever insures you.`,
     },
     {
       q: `What roofing materials hold up best in ${city.name}?`,
-      a: `Central Illinois gets hail, high wind, and ice. We usually recommend a Class 4 impact-rated shingle. Some insurers give a premium discount for Class 4 roofs, so it is worth asking yours.`,
+      a: `The foothills get hail, high wind, and ice. We usually recommend a Class 4 impact-rated shingle. Some insurers give a premium discount for Class 4 roofs, so it is worth asking yours.`,
     },
   ]
 

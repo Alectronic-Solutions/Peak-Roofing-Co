@@ -78,8 +78,8 @@ export default function PrivacyPolicyPage() {
                   info@peakroofingco.example
                 </a>{' '}
                 or call{' '}
-                <a href="tel:+12175550100" className="text-forest-950 underline hover:no-underline">
-                  (217) 555-0100
+                <a href="tel:+12095550100" className="text-forest-950 underline hover:no-underline">
+                  (209) 555-0100
                 </a>
                 .
               </p>
@@ -88,8 +88,8 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">7. Governing Law</h2>
               <p className="text-forest-950 leading-relaxed">
-                This privacy policy is governed by the laws of the State of Illinois. Any disputes arising under
-                this policy shall be resolved in courts located in Sangamon County, Illinois.
+                This privacy policy is governed by the laws of the State of California. Any disputes arising under
+                this policy shall be resolved in courts located in Tamarack County, California.
               </p>
             </div>
 
@@ -98,9 +98,9 @@ export default function PrivacyPolicyPage() {
               <p className="text-forest-950 leading-relaxed">
                 Peak Roofing Co<br />
                 123 Industrial Blvd<br />
-                Springfield, IL 62701<br />
+                Quarry Flat, CA<br />
                 <a href="mailto:info@peakroofingco.example" className="text-forest-950 underline hover:no-underline">info@peakroofingco.example</a><br />
-                <a href="tel:+12175550100" className="text-forest-950 underline hover:no-underline">(217) 555-0100</a>
+                <a href="tel:+12095550100" className="text-forest-950 underline hover:no-underline">(209) 555-0100</a>
               </p>
             </div>
           </div>
