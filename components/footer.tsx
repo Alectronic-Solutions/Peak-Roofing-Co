@@ -119,7 +119,7 @@ export function Footer() {
 
       {/* Main footer */}
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-28 lg:pb-10">
-        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 sm:gap-x-8 sm:gap-y-12 lg:gap-12 mb-12">
+        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.9fr_auto] gap-10 sm:gap-x-8 sm:gap-y-12 lg:gap-12 mb-12">
 
           {/* Brand column: spans full width on mobile, 2 cols on sm */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -217,7 +217,7 @@ export function Footer() {
                   className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors group"
                 >
                   <SiteIcon name="mail" size={22} />
-                  <span className="text-sm">{EMAIL}</span>
+                  <span className="text-sm whitespace-nowrap">{EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
