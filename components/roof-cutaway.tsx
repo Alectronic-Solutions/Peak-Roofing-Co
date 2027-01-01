@@ -16,9 +16,10 @@ const LAYERS = [
 // Photo 0 is the finished roof from the drone, which drops toward it. Photos 1 to 5 each show a crew on one layer.
 const camera: Path = (i, p) => (i === 0 ? { z: 0.2 * p, zoom: 1 + 0.45 * p } : { z: 0.3 * p, zoom: 1.02 + 0.06 * p })
 
-/** The opening: the roof from above, then each layer going on, rolled up from the eave the way a crew works. */
+/** Under the opening film: the roof from above, then each layer going on, rolled up from the eave the way a crew works. */
 export function RoofOpening({ children }: { children: React.ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
+  const art = useRef<HTMLDivElement>(null)
   const scene = useRef<PhotoHandle>(null)
   const [active, setActive] = useState(-1)
   const picked = useRef(false)
@@ -43,7 +44,7 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
         scene.current?.to(layer + 1, layer < 0 ? p / 0.2 : Math.min(1, (p - 0.2 - layer * 0.16) / 0.16))
       } else {
         if (picked.current) return
-        const p = Math.min(1, window.scrollY / 560)
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - (art.current?.getBoundingClientRect().top ?? 0)) / 560))
         const layer = p < 0.25 ? -1 : Math.min(4, Math.floor((p - 0.25) / 0.15))
         setActive(layer)
         scene.current?.to(layer + 1, layer < 0 ? p / 0.25 : Math.min(1, (p - 0.25 - layer * 0.15) / 0.15))
@@ -75,8 +76,8 @@ export function RoofOpening({ children }: { children: React.ReactNode }) {
       <div className={css.pin}>
         <div className="mx-auto grid w-full max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pt-[92px]">
           <div className="lg:col-span-5">{children}</div>
-          <div className="lg:col-span-7">
-            <PhotoScene dir="layers" count={6} width={1300} height={1200} turn="rise" path={camera} phone="(max-width: 767px)" className={css.art} handle={scene} />
+          <div ref={art} className="lg:col-span-7">
+            <PhotoScene lazy dir="layers" count={6} width={1300} height={1200} turn="rise" path={camera} phone="(max-width: 767px)" className={css.art} handle={scene} />
             <div role="group" aria-label="Layers of a roof, from the bottom up" className="relative mt-2 flex flex-wrap gap-1.5 sm:gap-2">
               {LAYERS.map((l, i) => (
                 <button
