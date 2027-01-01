@@ -1,4 +1,6 @@
-import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
+import { StormSky } from '@/components/storm-sky'
+import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
+import css from './alive.module.css'
 
 const STEPS = [
   { title: 'We tarp it', desc: 'If water is getting in, a crew covers the hole first. Everything else can wait.' },
@@ -9,10 +11,11 @@ const STEPS = [
 
 export function StormCallout() {
   return (
-    <section id="storm" className="bg-forest-950 text-white" aria-labelledby="storm-title">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-28">
+    <section id="storm" className={`${css.storm} text-white`} aria-labelledby="storm-title">
+      <StormSky />
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-40">
         <div>
-          <h2 id="storm-title" className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">
+          <h2 id="storm-title" className="font-display text-5xl leading-[1.04] sm:text-6xl lg:text-7xl">
             Water coming in right now?
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed">
@@ -24,17 +27,9 @@ export function StormCallout() {
           >
             Call {PHONE_DISPLAY}
           </a>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={asset('/images/storm-callout.webp')}
-            alt="Storm clouds over a neighborhood of shingle roofs"
-            loading="lazy"
-            decoding="async"
-            className="mt-10 aspect-[16/9] w-full rounded-md object-cover"
-          />
         </div>
         <div className="lg:pt-2">
-          <ol className="divide-y divide-white/25 border-y border-white/25">
+          <ol className="divide-y divide-white/45 border-y border-white/45">
             {STEPS.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[2.5rem_1fr] py-6">
                 <span className="font-display text-xl text-gold-400" aria-hidden="true">{i + 1}</span>

@@ -135,21 +135,6 @@
     text-wrap: balance;
   }
 
-  /* The roof layers land one after another, decking first. */
-  /* Scroll-reveal: driven by components/ui/reveal.tsx */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -167,19 +152,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* No JS (or JS failed): never leave scroll-reveal content invisible. */
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 

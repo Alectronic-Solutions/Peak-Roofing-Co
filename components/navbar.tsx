@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
-import { SiteIcon } from '@/components/ui/icon'
+import { Menu, X, ChevronDown } from 'lucide-react'
 import { NAV_MENUS, type NavMenu } from '@/lib/navigation'
-import { PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
+import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 const CLOSE_DELAY_MS = 140
 
@@ -35,184 +34,38 @@ const MENU_INTRO: Record<string, { title: string; body: string; cta: string }> =
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-      <span className="relative w-9 h-9 flex-shrink-0">
-        <span className="absolute inset-0 bg-gold-500 rounded-[7px] rotate-[8deg] opacity-30 group-hover:rotate-[14deg] transition-transform duration-300" />
-        <span className="relative w-9 h-9 bg-gold-500 rounded-[7px] flex items-center justify-center shadow-[0_4px_16px_rgba(245,158,11,0.35)]">
-          <svg viewBox="0 0 32 32" className="w-[18px] h-[18px] fill-forest-950" aria-hidden="true">
-            <polygon points="16,3 30,17 2,17" />
-            <rect x="9" y="17" width="14" height="12" rx="1" />
-          </svg>
-        </span>
-      </span>
-      <span>
-        <span className="font-display font-bold text-white text-[17px] tracking-tight leading-none block">
-          Peak Roofing Co<span className="text-gold-500">.</span>
-        </span>
-        <span className="text-slate-300 text-[10px] font-medium">Since 1987</span>
-      </span>
+    <Link href="/" className="group flex shrink-0 items-center gap-3 text-forest-950">
+      <svg viewBox="0 0 44 30" className="h-[26px] w-[38px] shrink-0" aria-hidden="true">
+        <path d="M1 24 22 3l21 21" fill="none" stroke="#F59E0B" strokeWidth="6" strokeLinejoin="miter" />
+        <path d="M9 30 22 17l13 13Z" fill="currentColor" />
+      </svg>
+      <span className="font-display text-[22px] leading-none">Peak Roofing Co</span>
     </Link>
   )
 }
 
-function FeatureCard({ menu }: { menu: NavMenu }) {
-  if (menu.layout === 'services') {
-    return (
-      <Link
-        href="/services/storm-damage/"
-        className="group/feat relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-xl border border-white/10 p-5"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset('/videos/hero-2-mobile-poster.webp')}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/feat:scale-105"
-        />
-        <span className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/70 to-forest-950/10" />
-        <span className="relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-500/15 border border-red-400/30 px-2.5 py-1 text-[10px] font-bold text-red-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
-            Storm season
-          </span>
-          <span className="mt-3 block font-display text-lg font-bold leading-snug text-white">
-            Free drone inspection within 2 hours.
-          </span>
-          <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300">
-            Book an inspection
-            <ArrowRight className="h-4 w-4 transition-transform group-hover/feat:translate-x-1" aria-hidden="true" />
-          </span>
-        </span>
-      </Link>
-    )
-  }
-
-  if (menu.label === 'Our Work') {
-    return (
-      <Link
-        href="/gallery/"
-        className="group/feat relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-xl border border-white/10 p-5"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset('/videos/hero-3-mobile-poster.webp')}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/feat:scale-105"
-        />
-        <span className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/60 to-transparent" />
-        <span className="relative">
-          <span className="text-sm font-bold text-gold-400">Featured project</span>
-          <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-white">
-            A farm, a garage and a barn on one claim.
-          </span>
-          <span className="mt-1 block text-xs text-slate-300">A sample project for this demo</span>
-        </span>
-      </Link>
-    )
-  }
-
-  if (menu.layout === 'areas') {
-    return (
-      <div className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-forest-950/60 p-5">
-        <div>
-          <SiteIcon name="pin" size={48} />
-          <p className="mt-4 font-display text-lg font-bold text-white leading-snug">Not sure if you&apos;re in range?</p>
-          <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-            Give us your ZIP and we&apos;ll confirm coverage on the call.
-          </p>
-        </div>
-        <a
-          href={PHONE_HREF}
-          className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2.5 text-sm font-bold text-forest-950 transition hover:bg-gold-400"
-        >
-          <SiteIcon name="phone" size={20} />
-          {PHONE_DISPLAY}
-        </a>
-      </div>
-    )
-  }
-
-  return (
-    <div className="flex h-full flex-col rounded-xl border border-white/10 bg-forest-950/60 p-5">
-      <p className="text-[10px] font-bold text-gold-400">On every job</p>
-      <ul className="mt-3 space-y-3">
-        {['One named foreman per job', '10-year written warranty', '$2M liability + full workers’ comp'].map(
-          (item) => (
-            <li key={item} className="flex items-center gap-2.5 text-sm text-slate-200">
-              <SiteIcon name="seal" size={20} />
-              {item}
-            </li>
-          )
-        )}
-      </ul>
-    </div>
-  )
-}
-
-function MegaPanel({ menu, isActive }: { menu: NavMenu; isActive: (href: string) => boolean }) {
+/** One sheet under the bar: what the section is, then plain links. */
+function MenuSheet({ menu, isActive }: { menu: NavMenu; isActive: (href: string) => boolean }) {
   const intro = MENU_INTRO[menu.label]
-  const itemGrid =
-    menu.layout === 'services'
-      ? 'grid-cols-2'
-      : menu.layout === 'areas'
-        ? 'grid-cols-2'
-        : 'grid-cols-1'
-
   return (
-    <div className="grid grid-cols-[230px_1fr_260px] gap-8 rounded-2xl border border-white/10 bg-forest-800/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl">
-      <div className="flex flex-col border-r border-white/[0.08] pr-8">
-        <p className="mt-2 font-display text-xl font-bold leading-snug text-white">{intro.title}</p>
-        <p className="mt-2 text-sm leading-relaxed text-slate-300">{intro.body}</p>
-        <Link
-          href={menu.href}
-          className="group/cta mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-gold-300 hover:text-gold-400"
-        >
+    <div className="mx-auto grid max-w-7xl grid-cols-[19rem_1fr] gap-16 px-10 py-10">
+      <div>
+        <p className="font-display text-[1.75rem] leading-tight">{intro.title}</p>
+        <p className="mt-3 leading-relaxed">{intro.body}</p>
+        <Link href={menu.href} className="mt-5 inline-block font-bold underline decoration-gold-500 decoration-[3px] underline-offset-[6px]">
           {intro.cta}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
-
-      <ul className={`grid ${itemGrid} content-start gap-1.5`}>
-        {menu.items.map((item) => {
-          const active = isActive(item.href)
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                className={`group/item flex items-start gap-3 rounded-xl p-3 transition-colors ${
-                  active ? 'bg-white/[0.07]' : 'hover:bg-white/[0.06]'
-                }`}
-              >
-                {item.icon ? (
-                  <SiteIcon
-                    name={item.icon}
-                    size={38}
-                    className="-my-0.5 transition-transform duration-300 group-hover/item:-translate-y-0.5"
-                  />
-                ) : (
-                  <SiteIcon name="pin" size={20} className="mt-px" />
-                )}
-                <span className="min-w-0">
-                  <span
-                    className={`block text-sm font-semibold transition-colors ${
-                      active ? 'text-gold-300' : 'text-white group-hover/item:text-gold-300'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                  {item.description && (
-                    <span className="mt-0.5 block text-xs leading-snug text-slate-300">{item.description}</span>
-                  )}
-                </span>
-              </Link>
-            </li>
-          )
-        })}
+      <ul className={`grid content-start gap-x-12 ${menu.items.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        {menu.items.map((item) => (
+          <li key={item.href} className="border-t border-forest-950/20">
+            <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="group/item block py-3.5">
+              <span className="font-bold decoration-gold-500 decoration-[3px] underline-offset-[5px] group-hover/item:underline">{item.label}</span>
+              {item.description && <span className="block text-[15px]">{item.description}</span>}
+            </Link>
+          </li>
+        ))}
       </ul>
-
-      <FeatureCard menu={menu} />
     </div>
   )
 }
@@ -305,56 +158,24 @@ export function Navbar() {
   }
   const menuActive = (menu: NavMenu) => isActive(menu.href) || menu.items.some((item) => isActive(item.href))
 
-  // The page opens on a light sky, so the bar is always solid.
-  const solid = true
-
   return (
     <>
       {/* Page dim behind an open mega menu */}
       <div
         aria-hidden="true"
         onClick={() => setOpenMenu(null)}
-        className={`fixed inset-0 z-40 hidden bg-forest-950/50 backdrop-blur-[2px] transition-opacity duration-300 lg:block ${
+        className={`fixed inset-0 z-40 hidden bg-forest-950/50 transition-opacity duration-300 lg:block ${
           openMenu ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
 
       <div className="sticky top-0 z-50 h-0">
-      <header
-        className={`absolute inset-x-0 top-0 transition-[background-color,box-shadow,border-color] duration-500 border-b ${
-          solid
-            ? 'bg-forest-900/90 backdrop-blur-xl border-white/[0.08] shadow-[0_1px_40px_rgba(0,0,0,0.5)]'
-            : 'bg-gradient-to-b from-forest-950/70 to-transparent border-transparent'
-        }`}
-      >
+      <header className="absolute inset-x-0 top-0 border-b border-forest-950/15 bg-white text-forest-950">
         {/* Utility bar (desktop) */}
-        <div
-          className={`hidden lg:block overflow-hidden transition-[max-height,opacity] duration-500 ${
-            scrolled ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'
-          }`}
-        >
-          <div className="border-b border-white/[0.07]">
-            <div className="max-w-7xl mx-auto px-10 h-9 flex items-center justify-between text-xs text-slate-300">
-              <div className="flex items-center gap-5">
-                <a href={PHONE_HREF} className="group flex items-center gap-2 font-semibold text-white hover:text-gold-300">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-60" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-                  </span>
-                  24/7 Storm Hotline: {PHONE_DISPLAY}
-                </a>
-                <span className="flex items-center gap-1.5">
-                  <SiteIcon name="clock" size={16} />
-                  Mon–Fri 7a–6p · Sat 8a–2p
-                </span>
-              </div>
-              <div className="flex items-center gap-5">
-                <span className="flex items-center gap-1.5">
-                  <SiteIcon name="shield" size={16} />
-                  Insured, with our own crews
-                </span>
-              </div>
-            </div>
+        <div className={`hidden overflow-hidden bg-forest-950 text-white transition-[max-height] duration-300 lg:block ${scrolled ? 'max-h-0' : 'max-h-10'}`}>
+          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-10 text-sm">
+            <a href={PHONE_HREF} tabIndex={scrolled ? -1 : 0} className="font-bold hover:underline">Storm line, day and night: {PHONE_DISPLAY}</a>
+            <p>Office open Monday to Friday 7am to 6pm, Saturday 8am to 2pm</p>
           </div>
         </div>
 
@@ -386,17 +207,15 @@ export function Navbar() {
                       aria-controls={panelId}
                       onPointerEnter={(e) => e.pointerType === 'mouse' && openNow(menu.label)}
                       onClick={() => setOpenMenu(open ? null : menu.label)}
-                      className={`relative flex items-center gap-1 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors xl:px-4 ${
-                        open || menuActive(menu) ? 'text-white' : 'text-slate-300 hover:text-white'
-                      }`}
+                      className="relative flex min-h-[44px] items-center gap-1.5 px-3.5 font-semibold xl:px-4"
                     >
                       {menu.label}
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180 text-gold-400' : ''}`}
+                        className={`h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                       <span
-                        className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-gold-400 transition-transform duration-300 origin-left ${
+                        className={`absolute inset-x-3.5 bottom-0.5 h-[3px] bg-gold-500 transition-transform duration-300 origin-left ${
                           open || menuActive(menu) ? 'scale-x-100' : 'scale-x-0'
                         }`}
                         aria-hidden="true"
@@ -407,13 +226,11 @@ export function Navbar() {
                     <div
                       id={panelId}
                       onPointerEnter={(e) => e.pointerType === 'mouse' && openNow(menu.label)}
-                      className={`absolute inset-x-0 top-full pt-2 transition-[opacity,transform,visibility] duration-200 ease-out ${
-                        open ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-2 pointer-events-none'
+                      className={`absolute inset-x-0 top-full border-t border-forest-950/15 bg-white shadow-[0_24px_40px_-20px_rgba(4,20,14,0.45)] transition-[opacity,visibility] duration-150 ${
+                        open ? 'visible opacity-100' : 'invisible opacity-0 pointer-events-none'
                       }`}
                     >
-                      <div className="max-w-7xl mx-auto px-10">
-                        {openedOnce[menu.label] && <MegaPanel menu={menu} isActive={isActive} />}
-                      </div>
+                      {openedOnce[menu.label] && <MenuSheet menu={menu} isActive={isActive} />}
                     </div>
                   </div>
                 )
@@ -422,38 +239,20 @@ export function Navbar() {
 
             {/* Right actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-              <a
-                href={PHONE_HREF}
-                className="hidden xl:flex items-center gap-2.5 group"
-                aria-label={`Call ${PHONE_DISPLAY}`}
-              >
-                <SiteIcon name="phone" size={36} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-                <span className="leading-none">
-                  <span className="block text-[10px] font-semibold text-slate-300">Call or text</span>
-                  <span className="mt-1 block text-sm font-bold text-white">{PHONE_DISPLAY}</span>
-                </span>
-              </a>
+              <a href={PHONE_HREF} className="hidden min-h-[44px] items-center px-2 font-bold hover:underline xl:flex">{PHONE_DISPLAY}</a>
 
-              <Link
-                href="/#contact"
-                className="hidden sm:inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gold-500 px-5 text-sm font-bold text-forest-950 shadow-[0_0_24px_rgba(245,158,11,0.3)] transition-all duration-300 hover:bg-gold-400 hover:shadow-[0_0_36px_rgba(245,158,11,0.5)]"
-              >
-                Free Estimate
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link href="/#contact" className="hidden min-h-[44px] items-center rounded-md bg-gold-500 px-5 font-bold hover:bg-gold-400 sm:inline-flex">
+                Get an estimate
               </Link>
 
-              <a
-                href={PHONE_HREF}
-                className="flex sm:hidden h-11 w-11 items-center justify-center"
-                aria-label={`Call ${PHONE_DISPLAY}`}
-              >
-                <SiteIcon name="phone" size={34} />
+              <a href={PHONE_HREF} className="flex min-h-[44px] items-center px-2 font-bold sm:hidden" aria-label={`Call ${PHONE_DISPLAY}`}>
+                Call
               </a>
 
               <button
                 ref={menuButtonRef}
                 type="button"
-                className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/10"
+                className="flex h-11 w-11 items-center justify-center rounded-md bg-forest-950 text-white lg:hidden"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
@@ -467,14 +266,14 @@ export function Navbar() {
       </header>
       </div>
 
-      {/* Mobile drawer. Rendered outside <header>: its backdrop-filter would otherwise trap position:fixed. */}
+      {/* Mobile drawer.  */}
       <div
         className={`lg:hidden fixed inset-0 overflow-hidden z-[60] transition-[visibility] duration-300 ${mobileOpen ? 'visible' : 'invisible'}`}
       >
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className={`absolute inset-0 bg-forest-950/70 backdrop-blur-sm transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-forest-950/70 transition-opacity duration-300 ${
             mobileOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -483,11 +282,11 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-forest-900 shadow-2xl transition-transform duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] sm:border-l sm:border-white/10 ${
+          className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-white text-forest-950 transition-transform duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex h-[68px] flex-shrink-0 items-center justify-between border-b border-white/[0.08] px-4 sm:px-6">
+          <div className="flex h-[68px] flex-shrink-0 items-center justify-between border-b border-forest-950/15 px-4 sm:px-6">
             <Logo />
             <button
               ref={drawerCloseRef}
@@ -496,7 +295,7 @@ export function Navbar() {
                 setMobileOpen(false)
                 menuButtonRef.current?.focus()
               }}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-md bg-forest-950 text-white"
               aria-label="Close menu"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -504,34 +303,32 @@ export function Navbar() {
           </div>
 
           <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
-            <ul className="space-y-2">
+            <ul>
               {NAV_MENUS.map((menu) => {
                 const open = mobileSection === menu.label
                 const sectionId = `m-${menu.label.toLowerCase().replace(/\s+/g, '-')}`
                 return (
                   <li
                     key={menu.label}
-                    className={`rounded-2xl border transition-colors ${
-                      open ? 'border-white/10 bg-white/[0.04]' : 'border-transparent'
-                    }`}
+                    className="border-b border-forest-950/20"
                   >
                     <button
                       type="button"
                       aria-expanded={open}
                       aria-controls={sectionId}
                       onClick={() => setMobileSection(open ? null : menu.label)}
-                      className="flex min-h-[52px] w-full items-center justify-between px-4 text-left font-display text-lg font-bold text-white"
+                      className="flex min-h-[60px] w-full items-center justify-between text-left font-display text-2xl"
                     >
-                      <span className={menuActive(menu) ? 'text-gold-300' : ''}>{menu.label}</span>
+                      <span>{menu.label}</span>
                       <ChevronDown
-                        className={`h-5 w-5 text-slate-300 transition-transform duration-300 ${open ? 'rotate-180 text-gold-400' : ''}`}
+                        className={`h-5 w-5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
                     <div id={sectionId}>
                       <Accordion open={open}>
                         <ul
-                          className={`grid gap-1 px-2 pb-3 ${
+                          className={`grid gap-x-4 pb-4 ${
                             menu.layout === 'areas' ? 'grid-cols-2' : 'grid-cols-1'
                           }`}
                         >
@@ -540,21 +337,17 @@ export function Navbar() {
                               <Link
                                 href={item.href}
                                 onClick={() => setMobileOpen(false)}
-                                className={`flex min-h-[48px] items-center gap-3 rounded-xl px-2.5 py-2 transition-colors active:bg-white/10 ${
-                                  isActive(item.href) ? 'bg-gold-400/10' : ''
-                                }`}
+                                aria-current={isActive(item.href) ? 'page' : undefined}
+                                className="flex min-h-[48px] items-center gap-3 py-2"
                               >
-                                {item.icon && <SiteIcon name={item.icon} size={36} />}
-                                <span className="min-w-0">
+                                                                <span className="min-w-0">
                                   <span
-                                    className={`block text-[15px] font-semibold leading-tight ${
-                                      isActive(item.href) ? 'text-gold-300' : 'text-slate-100'
-                                    }`}
+                                    className="block font-bold leading-tight"
                                   >
                                     {item.label}
                                   </span>
                                   {item.description && (
-                                    <span className="mt-0.5 block text-xs leading-snug text-slate-300">
+                                    <span className="mt-0.5 block text-[15px] leading-snug">
                                       {item.description}
                                     </span>
                                   )}
@@ -566,10 +359,9 @@ export function Navbar() {
                             <Link
                               href={menu.href}
                               onClick={() => setMobileOpen(false)}
-                              className="flex min-h-[44px] items-center gap-1.5 px-2.5 text-sm font-semibold text-gold-300"
+                              className="flex min-h-[44px] items-center font-bold underline decoration-gold-500 decoration-[3px] underline-offset-[6px]"
                             >
                               {MENU_INTRO[menu.label].cta}
-                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
                             </Link>
                           </li>
                         </ul>
@@ -580,28 +372,22 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-white/[0.08] bg-forest-950/50 p-4 text-xs">
-              <div className="col-span-2 flex items-center gap-2 text-slate-300">
-                <SiteIcon name="clock" size={18} />
-                Office Mon–Fri 7a–6p · Sat 8a–2p · Storm line 24/7
-              </div>
-            </div>
+            <p className="mt-6 leading-relaxed">Office open Monday to Friday 7am to 6pm, Saturday 8am to 2pm. The storm line is answered day and night.</p>
           </nav>
 
-          <div className="safe-area-bottom grid flex-shrink-0 grid-cols-2 gap-3 border-t border-white/[0.08] bg-forest-950/80 px-4 pt-3 sm:px-6">
+          <div className="safe-area-bottom grid flex-shrink-0 grid-cols-2 gap-3 border-t border-forest-950/15 px-4 pt-3 sm:px-6">
             <a
               href={PHONE_HREF}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] text-sm font-bold text-white"
+              className="flex min-h-[52px] items-center justify-center rounded-md border-2 border-forest-950 font-bold"
             >
-              <SiteIcon name="phone" size={22} />
               Call now
             </a>
             <Link
               href="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gold-500 text-sm font-bold text-forest-950"
+              className="flex min-h-[52px] items-center justify-center rounded-md bg-gold-500 font-bold"
             >
-              Free Estimate
+              Get an estimate
             </Link>
           </div>
         </div>

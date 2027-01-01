@@ -1,3 +1,6 @@
+import { asset } from '@/lib/company'
+import css from './alive.module.css'
+
 const STEPS: { when: string; title: string; body: string }[] = [
   { when: 'Day 1', title: 'You call or write', body: 'A person calls back within 2 business hours to book a time.' },
   { when: 'Day 2', title: 'We fly the drone', body: 'It takes about 30 minutes and nobody walks on your shingles.' },
@@ -14,9 +17,15 @@ export function ProcessSection() {
         <p className="mt-4 max-w-xl text-lg leading-relaxed">
           Most of that is waiting for materials and a dry day. This is what happens on your side of it.
         </p>
-        <ol className="mt-10 grid lg:mt-14 lg:grid-cols-5">
+        <div className={`${css.course} mt-10 lg:mt-14`} style={{ '--grit': `url(${asset('/photos/grit.avif')})` } as React.CSSProperties} aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className={`${css.tab} ${i < 3 || i === 13 ? css.ours : ''}`} style={{ '--i': i } as React.CSSProperties}><span>{i + 1}</span></span>
+          ))}
+        </div>
+        <p className="mt-3 text-[15px]">One shingle is one day. The amber ones are the days you hear from us.</p>
+        <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map(({ when, title, body }) => (
-            <li key={title} className="border-t-4 border-forest-950 pb-8 pt-4 last:pb-0 lg:pb-0 lg:pr-6 lg:pt-5">
+            <li key={title}>
               <p className="font-semibold">{when}</p>
               <h3 className="mt-1 font-display text-xl leading-tight">{title}</h3>
               <p className="mt-2 leading-relaxed">{body}</p>

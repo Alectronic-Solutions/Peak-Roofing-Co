@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowRight } from 'lucide-react'
-import { SiteIcon } from '@/components/ui/icon'
 import { PHONE_HREF } from '@/lib/company'
 
 /**
@@ -40,7 +38,7 @@ export function MobileActionBar() {
 
   return (
     <div
-      className={`safe-area-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-forest-950/90 px-3 pt-3 backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden ${
+      className={`safe-area-bottom fixed inset-x-0 bottom-0 z-40 border-t border-forest-950/20 bg-white px-3 pt-3 text-forest-950 transition-transform duration-300 ease-out lg:hidden ${
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
       aria-hidden={!visible}
@@ -49,22 +47,16 @@ export function MobileActionBar() {
         <a
           href={PHONE_HREF}
           tabIndex={visible ? 0 : -1}
-          className="flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 text-sm font-bold text-white"
+          className="flex min-h-[50px] items-center justify-center rounded-md border-2 border-forest-950 px-5 font-bold"
         >
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-          </span>
-          <SiteIcon name="phone" size={22} />
-          Call 24/7
+          Call now
         </a>
         <Link
           href="/#contact"
           tabIndex={visible ? 0 : -1}
-          className="flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-gold-500 text-sm font-bold text-forest-950 shadow-[0_4px_20px_rgba(245,158,11,0.35)]"
+          className="flex min-h-[50px] items-center justify-center rounded-md bg-gold-500 font-bold"
         >
-          Get Free Estimate
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Get an estimate
         </Link>
       </div>
     </div>

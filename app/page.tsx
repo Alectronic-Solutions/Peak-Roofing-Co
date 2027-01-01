@@ -25,7 +25,7 @@ export default function HomePage() {
       <ServiceAreasSection />
       <HomeFaq />
       <ContactForm />
-      <Footer />
+      <Footer invite={false} />
     </>
   )
 }
