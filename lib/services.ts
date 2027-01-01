@@ -31,7 +31,7 @@ export const SERVICES: Service[] = [
     description:
       'When repairs stop making sense, a full replacement protects your home for the next 30 years. We handle everything from tear-off to final inspection.',
     price: 'From $4.50/sq ft',
-    priceDetail: '$4.50–$8.00 per sq ft depending on pitch, materials, and decking condition.',
+    priceDetail: '$4.50 to $8.00 per sq ft depending on pitch, materials, and decking condition.',
     cardImage: asset('/images/hero-roof-replacement-sm.webp'),
     icon: 'house',
     features: [
@@ -45,13 +45,13 @@ export const SERVICES: Service[] = [
       'Manufacturer warranty registered in your name',
     ],
     processSteps: [
-      { title: 'Free Drone Assessment', description: 'We fly a drone to map your roof\'s condition, identify soft spots, and measure square footage. No ladders, no guessing.' },
+      { title: 'Free Drone Assessment', description: 'We fly a drone to map your roof\'s condition, identify soft spots, and measure square footage. Nobody has to climb up there to look.' },
       { title: 'Material Selection', description: 'Pick your shingle line and color from physical samples held up against your siding, plus optional upgraded underlayment.' },
       { title: 'Full Tear-Off & Install', description: 'Our crew arrives at 7 AM, completes tear-off, installs ice barrier, new decking (if needed), and all new shingles, typically in one day.' },
-      { title: 'Final Walkthrough & Warranty', description: 'We walk the entire roof with you, point out every detail, and register your manufacturer warranty on the spot.' },
+      { title: 'Final Walkthrough & Warranty', description: 'We walk the entire roof with you, show you the flashing, vents and ridge up close, and register your manufacturer warranty before we leave.' },
     ],
     pricingNote:
-      'Most residential replacements run $8,500–$18,000 depending on home size, pitch, and material grade. We provide written, itemized estimates with no hidden fees. Financing available from $107/month.',
+      'Most residential replacements run $8,500 to $18,000 depending on home size, pitch, and material grade. We provide written, itemized estimates with no hidden fees. Financing available from $107/month.',
     faqs: [
       { q: 'How long does a full replacement take?', a: 'Most homes are completed in a single day. Larger homes or complex roofs (multiple dormers, steep pitch) may take two days. We\'ll give you a firm timeline before work begins.' },
       { q: 'Do I need to leave my home during the replacement?', a: 'You don\'t have to, but many homeowners prefer to because of noise. There\'s no need to relocate: work is entirely exterior.' },
@@ -109,7 +109,7 @@ export const SERVICES: Service[] = [
     eyebrow: 'Drone Fleet',
     tagline: 'Free with every estimate. Full 4K roof report in 24 hours.',
     description:
-      'Our pilots fly a complete roof inspection so you know exactly what\'s up there. No ladders, no risk, no guessing.',
+      'Our pilots fly a complete roof inspection so you know exactly what\'s up there. Nobody has to climb up there to look.',
     price: 'Free with estimate',
     priceDetail: 'Free with every estimate appointment. Standalone inspection: $149.',
     cardImage: asset('/images/hero-drone-sm.webp'),
@@ -126,7 +126,7 @@ export const SERVICES: Service[] = [
     ],
     processSteps: [
       { title: 'Schedule Your Flight', description: 'Book online or by phone. We arrive at the agreed time with a fully charged drone fleet.' },
-      { title: 'Full Roof Survey', description: 'Our pilot systematically covers every plane of your roof in overlapping passes. The flight takes 15–30 minutes.' },
+      { title: 'Full Roof Survey', description: 'Our pilot systematically covers every plane of your roof in overlapping passes. The flight takes 15 to 30 minutes.' },
       { title: '4K Analysis', description: 'We review footage frame-by-frame, annotate every defect, and measure affected areas for accurate scoping.' },
       { title: 'Report Delivery', description: 'You receive a professional PDF with annotated photos, a condition summary, and a written estimate within 24 hours.' },
     ],
@@ -134,7 +134,7 @@ export const SERVICES: Service[] = [
       'Drone inspections are free when combined with an estimate appointment. If you only need an inspection (rental property, pre-purchase, insurance documentation), standalone inspections are $149 and include the full PDF report.',
     faqs: [
       { q: 'Is the drone inspection really free?', a: 'Yes, free when scheduled alongside a free estimate appointment. There\'s no obligation to proceed with any work.' },
-      { q: 'How long does the inspection take?', a: 'The flight itself takes 15–30 minutes depending on roof complexity. The full PDF report is delivered within 24 hours.' },
+      { q: 'How long does the inspection take?', a: 'The flight itself takes 15 to 30 minutes depending on roof complexity. The full PDF report is delivered within 24 hours.' },
       { q: 'Can I share the drone report with my insurance company?', a: 'Absolutely. The report is formatted specifically for insurer submission and includes GPS coordinates, timestamps, and annotated 4K stills.' },
       { q: 'What if I have a multi-story or steep roof?', a: 'That\'s exactly why we use drones. Our pilots are for residential inspections on any pitch or height, no ladders required.' },
       { q: 'Do you inspect commercial roofs?', a: 'Yes. Flat commercial roofs are among our most common drone inspections. We can spot membrane bubbling, ponding, and HVAC curb failures.' },
@@ -189,7 +189,7 @@ export const SERVICES: Service[] = [
     description:
       'Spread the cost of a roof over 5 to 15 years. We compare offers from 12 lenders, and checking your rate is a soft pull that does not affect your credit score.',
     price: 'From 6.9% APR',
-    priceDetail: 'Rates from 6.9%–12.9% APR depending on credit score and term. Soft pull only to check rates.',
+    priceDetail: 'Rates from 6.9% to 12.9% APR depending on credit score and term. Soft pull only to check rates.',
     cardImage: asset('/images/hero-financing-sm.webp'),
     icon: 'card',
     features: [
@@ -204,12 +204,12 @@ export const SERVICES: Service[] = [
     ],
     processSteps: [
       { title: 'Check Your Rate', description: 'Fill out a 2-minute form online or in person. Soft credit pull only, zero impact to your score.' },
-      { title: 'Review Your Options', description: 'We present all available offers from our 12-lender network side by side. No pressure, no upsell.' },
+      { title: 'Review Your Options', description: 'We present all available offers from our 12-lender network side by side. You pick one, or none.' },
       { title: 'Get Approved', description: 'Most approvals come through same-day. Sign your financing agreement and we schedule your install immediately.' },
       { title: 'Work Begins', description: 'Your roof gets replaced on your schedule. Monthly payments start 30 days after project completion.' },
     ],
     pricingNote:
-      'Financing is available for projects from $2,500–$75,000. APR ranges from 6.9% (720+ credit, 180-month term) to 12.9% (580+ credit, 60-month term). Monthly payments shown are estimates; your actual rate depends on creditworthiness and term selected.',
+      'Financing is available for projects from $2,500 to $75,000. APR ranges from 6.9% (720+ credit, 180-month term) to 12.9% (580+ credit, 60-month term). Monthly payments shown are estimates; your actual rate depends on creditworthiness and term selected.',
     faqs: [
       { q: 'Will checking my rate hurt my credit?', a: 'No. Rate checks use a soft credit pull which has zero impact on your score. A hard pull only occurs if you accept and close a loan.' },
       { q: 'What credit score do I need?', a: 'We have options for scores as low as 580. Our best rates (6.9% APR) require 720+. Even with challenged credit, we\'ll find an option.' },
@@ -233,7 +233,7 @@ export const SERVICES: Service[] = [
     icon: 'building',
     features: [
       'TPO (Thermoplastic Polyolefin) single-ply membrane systems',
-      'EPDM rubber roofing with a 25–30 year service life',
+      'EPDM rubber roofing with a 25 to 30 year service life',
       'Modified bitumen for high-traffic flat roofs',
       'Roof coating and restoration as an alternative to full replacement',
       'Preventive maintenance contracts with scheduled inspections',
@@ -248,11 +248,11 @@ export const SERVICES: Service[] = [
       { title: 'Maintenance Plan', description: 'After installation, we offer annual inspection and maintenance contracts to keep your warranty valid and catch problems early.' },
     ],
     pricingNote:
-      'Commercial roofing is priced by system and square footage. TPO installs typically run $7–$13/sq ft. EPDM runs $6–$11/sq ft. Restoration coatings start at $3/sq ft. We provide detailed written proposals with ROI comparison between restoration and replacement.',
+      'Commercial roofing is priced by system and square footage. TPO installs typically run $7 to $13/sq ft. EPDM runs $6 to $11/sq ft. Restoration coatings start at $3/sq ft. We provide detailed written proposals with ROI comparison between restoration and replacement.',
     faqs: [
-      { q: 'Do you handle multi-building portfolios?', a: 'Yes. We\'ve worked with property management companies on portfolios of 5–30 buildings. We provide a master inspection report and phased replacement schedule.' },
+      { q: 'Do you handle multi-building portfolios?', a: 'Yes. We\'ve worked with property management companies on portfolios of 5 to 30 buildings. We provide a master inspection report and phased replacement schedule.' },
       { q: 'What\'s the difference between TPO and EPDM?', a: 'TPO (white/light-colored) reflects heat, reducing cooling costs, great for hot climates. EPDM (black rubber) is extremely durable and performs well in cold climates. We\'ll recommend based on your specific building.' },
-      { q: 'Can you restore instead of replace?', a: 'Often, yes. If the existing membrane is structurally sound, a silicone or acrylic coating can add 10–15 years of life at 30–50% of replacement cost.' },
+      { q: 'Can you restore instead of replace?', a: 'Often, yes. If the existing membrane is structurally sound, a silicone or acrylic coating can add 10 to 15 years of life at 30 to 50% of replacement cost.' },
       { q: 'Do you offer maintenance contracts?', a: 'Yes. Annual maintenance contracts include two inspections per year, minor repairs, and drain clearing, keeping your warranty valid and preventing costly emergency calls.' },
       { q: 'Can you work around our business hours?', a: 'Absolutely. We regularly schedule commercial installs on nights and weekends to avoid disrupting operations or customers.' },
     ],

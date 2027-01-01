@@ -24,7 +24,7 @@ export default function ServiceAreasPage() {
         subtitle="Residential and commercial roofing within 35 miles of Quarry Flat, across three Sierra foothill counties."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Service Areas', href: '/service-areas/' }]}
         roof="drone"
-        ctaLabel="Get Free Estimate"
+        ctaLabel="Get my free estimate"
         ctaHref="/#contact"
       />
 

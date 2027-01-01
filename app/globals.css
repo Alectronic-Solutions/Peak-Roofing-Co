@@ -45,7 +45,6 @@
     @apply bg-background text-foreground antialiased;
     background-color: #07261B;
     color: #E2E8F0;
-    scrollbar-gutter: stable;
     overflow-x: clip;
   }
 
@@ -68,20 +67,6 @@
     color: #fff;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #04140E;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #14543B;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #1B7A52;
-  }
 
   /* Smooth focus ring */
   *:focus-visible {
@@ -238,4 +223,10 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
     80% { transform: translateY(-12px); animation-timing-function: ease-in; }
     100% { transform: none; }
   }
+}
+
+/* Even lines in headings, and no single words left on the last line of a paragraph. */
+@layer base {
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
 }

@@ -10,6 +10,7 @@
 /* A roof line, the same pitch as the pictures further down. */
 .opening-words { --pitch: 3.25rem; width: 100%; padding: calc(var(--pitch) + 1.5rem) 1.25rem 1.75rem; background: #f7b733; clip-path: polygon(0 var(--pitch), 50% 0, 100% var(--pitch), 100% 100%, 0 100%); }
 .opening-pause { top: 6.75rem; right: 1.25rem; border-radius: 6px; background: #fff; color: #10231b; }
+@media (min-width: 640px) and (max-width: 1023px) { .opening-words { padding-inline: 2rem; } }
 @media (min-width: 1024px) {
   .opening-words { --pitch: 5.5rem; width: 41rem; margin-left: max(2.5rem, calc(50vw - 37.5rem)); padding: calc(var(--pitch) + 1.75rem) 3rem 2.75rem; }
   .opening-pause { top: auto; right: 1.5rem; bottom: 5.5rem; }

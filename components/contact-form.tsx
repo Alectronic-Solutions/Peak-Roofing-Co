@@ -266,8 +266,8 @@ export function ContactForm() {
                   <li className="border-t border-forest-950/25 pt-4">
                     <div>
                       <p className="font-bold">Office Hours</p>
-                      <p className="text-base mt-0.5">Mon–Fri: 7am–6pm</p>
-                      <p className="text-base">Saturday: 8am–2pm</p>
+                      <p className="text-base mt-0.5">Mon to Fri: 7am to 6pm</p>
+                      <p className="text-base">Saturday: 8am to 2pm</p>
                       <p className="mt-1 font-bold">Storm line answered 24/7</p>
                     </div>
                   </li>

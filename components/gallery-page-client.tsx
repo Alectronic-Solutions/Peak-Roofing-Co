@@ -45,7 +45,7 @@ export default function GalleryPageClient() {
         subtitle="A sample of jobs from the last few years across Quarry Flat and the surrounding towns, from storm tarps to full commercial re-roofs."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Our Work', href: '/gallery/' }]}
         roof="renew"
-        ctaLabel="Get Free Estimate"
+        ctaLabel="Get my free estimate"
         ctaHref="/#contact"
       />
 

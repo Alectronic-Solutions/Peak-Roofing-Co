@@ -21,7 +21,7 @@ const FAQS: Record<Category, { q: string; a: string }[]> = {
     { q: 'How long have you been in business?', a: `Peak Roofing Co was founded in 1987 by James Harlow. We have been serving Quarry Flat and surrounding communities for ${YEARS_IN_BUSINESS} years.` },
     { q: 'Are you licensed and insured?', a: 'In this demo, yes: a real roofer would print a California contractor license number here. We carry $2M general liability insurance and full workers\' compensation coverage. We\'re happy to provide certificates of insurance before any work begins.' },
     { q: 'What areas do you serve?', a: 'Everywhere within about 35 miles of Quarry Flat, including Miller Grade, Bell Meadow, Sawmill Bend, Cedar Bench, Fern Crossing, Dutch Hollow, and Lantern Hill, across Tamarack, Silver Fork, and Ridgeway counties.' },
-    { q: 'Do you offer free estimates?', a: 'Yes. Every estimate includes a free drone inspection of your roof. No ladders, no risk, no obligation.' },
+    { q: 'Do you offer free estimates?', a: 'Yes. Every estimate includes a free drone inspection of your roof. You can keep the photos whether or not you hire us.' },
     { q: 'Who will actually work on my roof?', a: 'Our own employees, led by the same foreman who quoted the job. We don’t subcontract residential work. James Harlow, who founded the company in 1987, still reviews every estimate.' },
     { q: 'Do you have reviews I can read?', a: 'The quotes on our homepage are samples written for this demo. Peak is a fictional company, so it has no real reviews.' },
   ],
@@ -43,7 +43,7 @@ const FAQS: Record<Category, { q: string; a: string }[]> = {
     { q: 'Can I pay off my loan early?', a: 'Yes. None of our financing products include prepayment penalties. Pay off at any time. You only owe interest on the remaining balance.' },
     { q: 'When do payments start?', a: 'Monthly payments begin 30 days after project completion.' },
     { q: 'What if I\'m denied?', a: 'Ask us about a direct payment plan. For homeowners who don\'t qualify with a lender, we can often split the cost into a few scheduled payments.' },
-    { q: 'How much can I finance?', a: 'Financing is available for projects from $2,500 to $75,000. Most residential replacements fall in the $8,500–$18,000 range.' },
+    { q: 'How much can I finance?', a: 'Financing is available for projects from $2,500 to $75,000. Most residential replacements fall in the $8,500 to $18,000 range.' },
   ],
   process: [
     { q: 'How long does a roof replacement take?', a: 'Most residential replacements are completed in a single day. Larger homes (3,000+ sq ft), complex roof systems, or projects requiring significant decking replacement may take two days. We\'ll give you a firm timeline before work begins.' },
@@ -71,7 +71,7 @@ export default function FaqPageClient() {
         eyebrow="FAQ"
         title="Roofing questions, answered"
         subtitle="Storm claims, financing, warranties, and what to expect on install day."
-        roof="layers"
+        roof="claim"
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ', href: '/faq/' }]}
       />
 

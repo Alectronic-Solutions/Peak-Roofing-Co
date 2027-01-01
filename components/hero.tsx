@@ -25,7 +25,6 @@ export function HeroSection() {
               Call {PHONE_DISPLAY}
             </a>
           </div>
-          <p className="mt-3 text-[15px]">Peak is a fictional roofer in Quarry Flat, a made-up town in the Sierra foothills. This is a demo site.</p>
         </div>
       </section>
       <section className="follow bg-[#F7B733] pb-12 pt-12 text-forest-950 lg:pb-0 lg:pt-0" aria-labelledby="layers-heading">

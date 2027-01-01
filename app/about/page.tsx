@@ -64,7 +64,7 @@ export default function AboutPage() {
         title="Family owned since 1987"
         subtitle="A Quarry Flat roofing company that still answers its own phone."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]}
-        roof="layers"
+        roof="renew"
       />
 
       <section className="bg-white py-16 text-forest-950 lg:py-24">

@@ -196,8 +196,8 @@ export function Footer({ invite = true }: { invite?: boolean }) {
               </li>
               <li>
                 <div className="space-y-0.5">
-                  <p className="text-slate-300 text-sm">Mon–Fri: 7am–6pm</p>
-                  <p className="text-slate-300 text-sm">Saturday: 8am–2pm</p>
+                  <p className="text-slate-300 text-sm">Mon to Fri: 7am to 6pm</p>
+                  <p className="text-slate-300 text-sm">Saturday: 8am to 2pm</p>
                   <p className="text-white text-sm font-semibold mt-1.5">Storm line answered 24/7</p>
                 </div>
               </li>

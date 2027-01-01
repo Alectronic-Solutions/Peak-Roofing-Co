@@ -71,7 +71,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           { label: city.name, href: `/service-areas/${city.slug}/` },
         ]}
         roof="renew"
-        ctaLabel="Get Free Estimate"
+        ctaLabel="Get my free estimate"
         ctaHref="/#contact"
         showPhone
       />
