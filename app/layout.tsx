@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
+import './reveal.css'
 import { DemoChat } from '@/components/DemoChat'
 import DemoNotice from './DemoNotice'
 import { Navbar } from '@/components/navbar'

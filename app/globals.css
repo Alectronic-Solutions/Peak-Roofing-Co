@@ -228,3 +228,14 @@ html:not([data-sample-bar]) .sample-bar button { display: none; }
 /* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
 .photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
 .photo-scene canvas[data-on] { opacity: 1; }
+
+/* Hail size picker: the stone falls and settles once each time a size is picked. */
+@media (prefers-reduced-motion: no-preference) {
+  .hail-drop { animation: hail-drop 0.55s both; }
+  @keyframes hail-drop {
+    0% { transform: translateY(-260px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    62% { transform: none; animation-timing-function: ease-out; }
+    80% { transform: translateY(-12px); animation-timing-function: ease-in; }
+    100% { transform: none; }
+  }
+}

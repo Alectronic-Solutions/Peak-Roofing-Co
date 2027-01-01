@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import ServicePageTemplate from '@/components/service-page-template'
+import HailSize from '@/components/hail-size'
 import { getService } from '@/lib/services'
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function StormDamageServicePage() {
   const service = getService('storm-damage')!
   return (
     <ServicePageTemplate service={service}>
+      <HailSize />
       <section className="bg-white py-16 text-forest-950 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
           <div>
