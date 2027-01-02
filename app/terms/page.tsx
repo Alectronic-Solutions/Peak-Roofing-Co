@@ -99,7 +99,7 @@ export default function TermsPage() {
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">9. Contact</h2>
               <p className="text-forest-950 leading-relaxed">
                 Peak Roofing Co<br />
-                123 Industrial Blvd, Quarry Flat, CA<br />
+                2260 Industrial Blvd, Quarry Flat, CA<br />
                 <a href="mailto:info@peakroofingco.example" className="text-forest-950 underline hover:no-underline">info@peakroofingco.example</a><br />
                 <a href="tel:+12095550100" className="text-forest-950 underline hover:no-underline">(209) 555-0100</a>
               </p>

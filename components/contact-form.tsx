@@ -1,17 +1,12 @@
 'use client'
 
-import { focusResult } from '@/lib/focus-result'
 import { useState, FormEvent } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Loader2 } from 'lucide-react'
-import { SiteIcon } from '@/components/ui/icon'
 import { Reveal } from '@/components/ui/reveal'
-import { submitForm } from '@/lib/forms'
+import { sayThanks } from '@/components/ThankYou'
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL } from '@/lib/company'
-
-type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
 type Fields = {
   name: string
@@ -42,7 +37,6 @@ const SERVICES = [
 ]
 
 export function ContactForm() {
-  const [formState, setFormState] = useState<FormState>('idle')
   const [fields, setFields] = useState<Fields>(INITIAL_FIELDS)
   const [selectedService, setSelectedService] = useState('')
 
@@ -50,15 +44,11 @@ export function ContactForm() {
     setFields((prev) => ({ ...prev, [key]: value }))
   }
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    setFormState('submitting')
-    const ok = await submitForm({
-      subject: `New Contact - ${selectedService || 'General Inquiry'} | Peak Roofing Co`,
-      ...fields,
-      service: selectedService,
-    })
-    setFormState(ok ? 'success' : 'error')
+    setFields(INITIAL_FIELDS)
+    setSelectedService('')
+    sayThanks()
   }
 
   return (
@@ -75,21 +65,6 @@ export function ContactForm() {
           </p>
         </Reveal>
 
-        {formState === 'success' ? (
-          <div className="max-w-lg mx-auto text-center py-16 animate-scale-in" role="status">
-            <SiteIcon name="check" size={88} className="mx-auto mb-5" />
-            <h3 ref={focusResult} tabIndex={-1} className="scroll-mt-60 outline-none font-display text-3xl font-bold mb-3">Your request would be with us now.</h3>
-            <p className=" text-lg leading-relaxed mb-4">
-              This is a demo, so nothing was sent. On a working site, someone from the office would call you within 2 business hours.
-            </p>
-            <p className="text-base">
-              For urgent matters, call{' '}
-              <a href={PHONE_HREF} className="font-bold underline">
-                {PHONE_DISPLAY}
-              </a>
-            </p>
-          </div>
-        ) : (
           <div className="grid lg:grid-cols-[1fr_380px] gap-8 lg:gap-14 items-start">
 
             {/* Form */}
@@ -206,27 +181,11 @@ export function ContactForm() {
                 />
               </div>
 
-              {formState === 'error' && (
-                <p className="border-2 border-red-800 rounded-md px-4 py-3 text-red-800" role="alert">
-                  Submission failed. Please call us at{' '}
-                  <a href={PHONE_HREF} className="underline font-medium">{PHONE_DISPLAY}</a>.
-                </p>
-              )}
-
               <button
                 type="submit"
-                disabled={formState === 'submitting'}
-                aria-live="polite"
-                className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-md bg-gold-500 text-lg font-bold text-forest-950 hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-70"
+                className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-md bg-gold-500 text-lg font-bold text-forest-950 hover:bg-gold-400"
               >
-                {formState === 'submitting' ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                    Sending your request
-                  </>
-                ) : (
-                  'Send request'
-                )}
+                Send request
               </button>
 
               <p className="text-[15px] leading-relaxed">
@@ -259,7 +218,7 @@ export function ContactForm() {
                   </li>
                   <li className="border-t border-forest-950/25 pt-4">
                     <div>
-                      <p className="font-bold">123 Industrial Blvd</p>
+                      <p className="font-bold">2260 Industrial Blvd</p>
                       <p className="text-base mt-0.5">Quarry Flat, CA</p>
                     </div>
                   </li>
@@ -277,7 +236,6 @@ export function ContactForm() {
               
             </Reveal>
           </div>
-        )}
       </div>
     </section>
   )

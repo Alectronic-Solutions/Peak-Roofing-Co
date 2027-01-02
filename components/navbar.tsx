@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { NAV_MENUS, type NavMenu } from '@/lib/navigation'
 import { PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
+import { useInertBehind } from '@/components/useInertBehind'
 
 const CLOSE_DELAY_MS = 140
 
@@ -120,14 +121,13 @@ export function Navbar() {
         triggerRefs.current[openMenu]?.focus()
         setOpenMenu(null)
       }
-      if (mobileOpen) {
-        setMobileOpen(false)
-        menuButtonRef.current?.focus()
-      }
+      if (mobileOpen) setMobileOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [openMenu, mobileOpen])
+
+  useInertBehind(mobileOpen, () => [drawerCloseRef.current?.closest('[role="dialog"]')])
 
   // Lock page scroll behind the mobile drawer and move focus into it.
   useEffect(() => {
@@ -137,6 +137,7 @@ export function Navbar() {
     drawerCloseRef.current?.focus()
     return () => {
       document.body.style.overflow = previous
+      menuButtonRef.current?.focus({ preventScroll: true })
     }
   }, [mobileOpen])
 
@@ -291,10 +292,7 @@ export function Navbar() {
             <button
               ref={drawerCloseRef}
               type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                menuButtonRef.current?.focus()
-              }}
+              onClick={() => setMobileOpen(false)}
               className="flex h-11 w-11 items-center justify-center rounded-md bg-forest-950 text-white"
               aria-label="Close menu"
             >

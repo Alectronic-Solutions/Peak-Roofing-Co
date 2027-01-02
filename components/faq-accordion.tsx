@@ -12,9 +12,12 @@ interface FaqAccordionProps {
   items: FaqItem[]
   outputSchema?: boolean
   schemaPageName?: string
+  /** The level under the page's nearest heading. */
+  level?: 2 | 3
 }
 
-export default function FaqAccordion({ items, outputSchema = false, schemaPageName = 'Page' }: FaqAccordionProps) {
+export default function FaqAccordion({ items, outputSchema = false, schemaPageName = 'Page', level = 3 }: FaqAccordionProps) {
+  const Heading = level === 2 ? 'h2' : 'h3'
   const [open, setOpen] = useState<number | null>(null)
   const idPrefix = `faq${useId().replace(/:/g, '')}`
 
@@ -52,7 +55,7 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
               key={i}
               className="border-b border-current"
             >
-              <h3>
+              <Heading>
                 <button
                   id={buttonId}
                   type="button"
@@ -64,7 +67,7 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
                   <span className="font-display text-lg leading-snug lg:text-xl">{item.q}</span>
                   <Plus className={`h-6 w-6 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} strokeWidth={2.5} aria-hidden="true" />
                 </button>
-              </h3>
+              </Heading>
               <div
                 id={panelId}
                 role="region"

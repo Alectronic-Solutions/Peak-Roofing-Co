@@ -38,7 +38,7 @@ export function MobileActionBar() {
 
   return (
     <div
-      className={`safe-area-bottom fixed inset-x-0 bottom-0 z-40 border-t border-forest-950/20 bg-white px-3 pt-3 text-forest-950 transition-transform duration-300 ease-out lg:hidden ${
+      role="region" aria-label="Quick contact" data-action-bar className={`safe-area-bottom fixed inset-x-0 bottom-0 z-40 border-t border-forest-950/20 bg-white px-3 pt-3 text-forest-950 transition-transform duration-300 ease-out lg:hidden ${
         visible ? 'translate-y-0' : 'translate-y-full'
       }`}
       aria-hidden={!visible}

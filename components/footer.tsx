@@ -1,14 +1,12 @@
 'use client'
 
-import { focusResult } from '@/lib/focus-result'
-import { useState } from 'react'
 import { Reveal } from '@/components/ui/reveal'
 import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL } from '@/lib/company'
 import { StormSky } from '@/components/storm-sky'
 import css from '@/components/alive.module.css'
-import { submitForm } from '@/lib/forms'
+import { sayThanks } from '@/components/ThankYou'
 import { CITIES } from '@/lib/cities'
 
 const SERVICES = [
@@ -34,19 +32,9 @@ function scrollToTop() {
 }
 
 function NewsletterForm() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!email) return
-    setStatus('sending')
-    const ok = await submitForm({ email, subject: 'Newsletter Signup' })
-    setStatus(ok ? 'done' : 'error')
-  }
-
-  if (status === 'done') {
-    return <p ref={focusResult} tabIndex={-1} className="scroll-mt-32 outline-none text-gold-400 text-sm font-semibold mt-4" role="status">This is a demo, so nothing was sent.</p>
+    sayThanks(e.currentTarget)
   }
 
   return (
@@ -56,22 +44,16 @@ function NewsletterForm() {
         id="newsletter-email"
         autoComplete="email"
         type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
         placeholder="Your email"
         required
         className="flex-1 min-w-0 min-h-[44px] bg-transparent border border-white/50 text-white placeholder-slate-300 rounded-md px-3 py-2 text-sm focus-visible:ring-0 focus-visible:border-gold-400/70 focus:outline-none"
       />
       <button
         type="submit"
-        disabled={status === 'sending'}
-        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-md px-4 py-2 text-sm transition-colors disabled:opacity-60"
+        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-md px-4 py-2 text-sm transition-colors"
       >
-        {status === 'sending' ? 'Sending…' : 'Subscribe'}
+        Subscribe
       </button>
-      {status === 'error' && (
-        <p className="sr-only" role="alert">Subscription failed. Please try again.</p>
-      )}
     </form>
   )
 }
@@ -105,7 +87,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
       )}
 
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-28 lg:pb-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10">
         <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.9fr_auto] gap-10 sm:gap-x-8 sm:gap-y-12 lg:gap-12 mb-12">
 
           {/* Brand column: spans full width on mobile, 2 cols on sm */}
@@ -190,7 +172,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
               </li>
               <li className="flex items-start gap-2.5">
                 <div>
-                  <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
+                  <p className="text-slate-300 text-sm">2260 Industrial Blvd</p>
                   <p className="text-slate-300 text-sm">Quarry Flat, CA</p>
                 </div>
               </li>
@@ -219,6 +201,7 @@ export function Footer({ invite = true }: { invite?: boolean }) {
                 <li><Link href="/accessibility/" className="text-slate-300 text-sm hover:text-white transition-colors">Accessibility</Link></li>
                 <li><Link href="/sitemap/" className="text-slate-300 text-sm hover:text-white transition-colors">Sitemap</Link></li>
                 <li><Link href="/photo-credits/" className="text-slate-300 text-sm hover:text-white transition-colors">Photo credits</Link></li>
+                <li><button type="button" data-ask className="text-slate-300 text-sm hover:text-white transition-colors">Ask a question</button></li>
               </ul>
             </nav>
           </div>

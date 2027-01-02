@@ -23,7 +23,7 @@ export default function AccessibilityPage() {
           <div className="space-y-10">
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">What we aim for</h2>
-              <p className="text-forest-950 leading-relaxed [overflow-wrap:anywhere]">Anyone should be able to book an inspection or check a price on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.1, level AA.</p>
+              <p className="text-forest-950 leading-relaxed [overflow-wrap:anywhere]">Anyone should be able to book an inspection or check a price on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We check it with automated tools, by keyboard alone and in high contrast mode. People who use a screen reader every day have not tested it yet.</p>
             </div>
             <div>
               <h2 className="font-display font-bold text-forest-950 text-2xl mb-4">How the site works</h2>

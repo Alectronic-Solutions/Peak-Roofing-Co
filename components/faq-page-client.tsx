@@ -96,6 +96,7 @@ export default function FaqPageClient() {
           </div>
 
           <FaqAccordion
+            level={2}
             key={category}
             items={FAQS[category]}
             outputSchema

@@ -1,6 +1,6 @@
 // TODO: this is demo/placeholder business data. Before going live, replace:
 //  - Phone number: (209) 555-0100 / tel:+12095550100, search-and-replace across the codebase
-//  - Web3Forms access key in lib/forms.ts (forms run in demo mode until it's set)
+//  - The forms: they end in the thank-you window (components/ThankYou.tsx) and send nothing
 //  - Stock photography in public/images (sources in lib/photo-credits.ts): swap in real job photos,
 //    team headshots, and same-roof before/after pairs for components/before-after-gallery.tsx
 //  - Sample reviews in lib/reviews.ts: replace with real customer reviews (with permission)

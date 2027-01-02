@@ -10,6 +10,7 @@ import { Navbar } from '@/components/navbar'
 import { MobileActionBar } from '@/components/mobile-action-bar'
 import { SITE_URL, BASE_PATH } from '@/lib/company'
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/sample-bar'
+import ThankYou from '@/components/ThankYou'
 
 const archivo = localFont({
   src: [
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content">{children}</main>
         <DemoNotice />
         <MobileActionBar />
+        <ThankYou />
         <DemoChat
           site="peak-roofing"
           name="Peak Roofing"
@@ -114,7 +116,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             '--chat-radius': '6px',
             '--chat-font': 'var(--font-archivo), system-ui, sans-serif',
             '--chat-head-font': 'var(--font-archivo), system-ui, sans-serif',
-            '--chat-lift': '4.75rem',
           }}
         />
       </body>

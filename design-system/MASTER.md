@@ -55,7 +55,7 @@ Fonts are loaded via `next/font/google` at build time (self-hosted). Never use C
 ## Static Export Rules
 
 - Never import from `next/headers`, `next/cookies`, `next/navigation` server APIs
-- No server actions (`'use server'`) - all forms use Web3Forms `fetch()`
+- No server actions (`'use server'`) - forms end in `sayThanks()` and send nothing
 - All browser-API code inside `'use client'` components
 - `next/font/google` downloads at build time - safe for static export
 - `trailingSlash: true` in `next.config.js` for Cloudflare/GitHub Pages routing
@@ -69,12 +69,6 @@ Fonts are loaded via `next/font/google` at build time (self-hosted). Never use C
 | Utilities        | `lib/utils.ts`                 |
 | App routes       | `app/[route]/page.tsx`         |
 
-## Web3Forms Integration
+## Forms
 
-Both forms (`lead-capture-form.tsx`, `contact-form.tsx`) submit to:
-```
-POST https://api.web3forms.com/submit
-Content-Type: application/json
-```
-
-Replace `YOUR_ACCESS_KEY_HERE` with the key from https://web3forms.com before deploying.
+This is a sample site. Every form calls `sayThanks()` from `components/ThankYou.tsx`, which opens the thank-you window. Nothing is sent.
