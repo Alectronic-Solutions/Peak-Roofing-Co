@@ -1,65 +1,37 @@
-import { ArrowRight } from 'lucide-react'
-import { Icon3D, type IconName } from '@/components/ui/icon-3d'
-import { Reveal } from '@/components/ui/reveal'
+import { asset } from '@/lib/company'
+import css from './alive.module.css'
 
-const STEPS: { icon: IconName; when: string; title: string; body: string }[] = [
-  { icon: 'phone', when: 'Day 1', title: 'Call or request online', body: 'A real person calls you back within 2 business hours to book a time that suits you.' },
-  { icon: 'drone', when: 'Day 1–2', title: 'Drone inspection', body: 'A 30-minute flight covers every plane of your roof. No ladders, no foot traffic on your shingles.' },
-  { icon: 'clipboard', when: 'Within 24 hrs', title: 'Itemized proposal', body: 'Annotated photos, a line-by-line scope, and a fixed price. Material samples brought to your door.' },
-  { icon: 'hammer', when: 'Install day', title: 'One-day install', body: 'Crew arrives at 7 AM. Most homes are torn off, re-decked where needed, and roofed by sundown.' },
-  { icon: 'seal', when: 'Same day', title: 'Walkthrough & warranty', body: 'We walk the job with you, sweep for nails, and register your manufacturer warranty on the spot.' },
+const STEPS: { when: string; title: string; body: string }[] = [
+  { when: 'Day 1', title: 'You call or write', body: 'A person calls back within 2 business hours to book a time.' },
+  { when: 'Day 2', title: 'We fly the drone', body: 'It takes about 30 minutes and nobody walks on your shingles.' },
+  { when: 'Day 3', title: 'You get one fixed price', body: 'Marked-up photos and a line for every item. We bring shingle samples to the door.' },
+  { when: 'Install day', title: 'We start at 7 AM', body: 'Most homes are torn off, repaired and roofed the same day.' },
+  { when: 'That evening', title: 'We walk it with you', body: 'We sweep the yard for nails and hand over your warranty.' },
 ]
 
 export function ProcessSection() {
   return (
-    <section id="process" className="bg-forest-950 py-16 sm:py-20 lg:py-28">
+    <section id="process" className="bg-sky-pale text-forest-950 py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">How It Works</span>
-          <h2 className="mt-4 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white lg:text-[3.25rem]">
-            From first call to final nail.
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            Five steps, each with a date attached. Most replacements go from inspection to finished roof in under two weeks.
-          </p>
-        </Reveal>
-
-        <ol className="relative grid gap-4 lg:grid-cols-5 lg:gap-5">
-          {/* Connector line (desktop) */}
-          <div
-            className="absolute left-[10%] right-[10%] top-7 hidden h-px bg-gradient-to-r from-gold-400/0 via-gold-400/40 to-gold-400/0 lg:block"
-            aria-hidden="true"
-          />
-          {/* Connector line (mobile) */}
-          <div className="absolute bottom-8 left-7 top-8 w-px bg-gradient-to-b from-gold-400/40 via-gold-400/20 to-transparent lg:hidden" aria-hidden="true" />
-
-          {STEPS.map(({ icon, when, title, body }, i) => (
-            <Reveal as="li" key={title} delay={i * 90} className="relative flex gap-5 lg:flex-col lg:gap-0 lg:text-center">
-              <span className="relative z-10 flex h-14 w-14 flex-shrink-0 items-center justify-center lg:mx-auto">
-                <span className="absolute inset-0 rounded-full bg-forest-950" aria-hidden="true" />
-                <Icon3D name={icon} size={54} className="relative" />
-                <span className="absolute -right-2 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 font-display text-[11px] font-bold text-forest-950 shadow-[0_0_0_3px_#04140E]">
-                  {i + 1}
-                </span>
-              </span>
-              <div className="flex-1 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 lg:mt-6 lg:bg-transparent lg:border-transparent lg:p-0">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-gold-300">{when}</p>
-                <h3 className="mt-1.5 font-display text-lg font-bold text-white">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{body}</p>
-              </div>
-            </Reveal>
+        <h2 className="font-display text-4xl leading-[1.12] lg:text-[3.25rem]">Two weeks, start to finish</h2>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed">
+          Most of that is waiting for materials and a dry day. This is what happens on your side of it.
+        </p>
+        <div className={`${css.course} mt-10 lg:mt-14`} style={{ '--grit': `url(${asset('/photos/grit.avif')})` } as React.CSSProperties} aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <span key={i} className={`${css.tab} ${i < 3 || i === 13 ? css.ours : ''}`} style={{ '--i': i } as React.CSSProperties}><span>{i + 1}</span></span>
+          ))}
+        </div>
+        <p className="mt-3 text-[15px]">One shingle is one day. The amber ones are the days you hear from us.</p>
+        <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+          {STEPS.map(({ when, title, body }) => (
+            <li key={title}>
+              <p className="font-semibold">{when}</p>
+              <h3 className="mt-1 font-display text-xl leading-tight">{title}</h3>
+              <p className="mt-2 leading-relaxed">{body}</p>
+            </li>
           ))}
         </ol>
-
-        <Reveal className="mt-12 flex justify-center">
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-2 rounded-xl border border-gold-400/40 px-6 py-3.5 text-sm font-bold text-gold-300 transition-colors hover:bg-gold-400/10"
-          >
-            Start with step one
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </a>
-        </Reveal>
       </div>
     </section>
   )

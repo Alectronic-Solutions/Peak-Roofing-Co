@@ -12,9 +12,12 @@ interface FaqAccordionProps {
   items: FaqItem[]
   outputSchema?: boolean
   schemaPageName?: string
+  /** The level under the page's nearest heading. */
+  level?: 2 | 3
 }
 
-export default function FaqAccordion({ items, outputSchema = false, schemaPageName = 'Page' }: FaqAccordionProps) {
+export default function FaqAccordion({ items, outputSchema = false, schemaPageName = 'Page', level = 3 }: FaqAccordionProps) {
+  const Heading = level === 2 ? 'h2' : 'h3'
   const [open, setOpen] = useState<number | null>(null)
   const idPrefix = `faq${useId().replace(/:/g, '')}`
 
@@ -42,7 +45,7 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       )}
-      <div className="space-y-3">
+      <div className="border-t-2 border-current">
         {items.map((item, i) => {
           const isOpen = open === i
           const panelId = `${idPrefix}-panel-${i}`
@@ -50,29 +53,21 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
           return (
             <div
               key={i}
-              className={`rounded-2xl border transition-colors duration-300 ${
-                isOpen ? 'border-gold-400/30 bg-white/[0.06]' : 'border-white/[0.08] bg-white/[0.04]'
-              }`}
+              className="border-b border-current"
             >
-              <h3>
+              <Heading>
                 <button
                   id={buttonId}
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-5 text-left transition-colors hover:bg-white/[0.03] sm:px-6"
+                  className="flex w-full items-center justify-between gap-6 py-5 text-left decoration-gold-500 decoration-[3px] underline-offset-[6px] hover:underline"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >
-                  <span className="text-sm font-semibold leading-snug text-white sm:text-base">{item.q}</span>
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isOpen ? 'rotate-45 border-gold-400 bg-gold-500 text-forest-950' : 'border-white/15 text-gold-400'
-                    }`}
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                  <span className="font-display text-lg leading-snug lg:text-xl">{item.q}</span>
+                  <Plus className={`h-6 w-6 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} strokeWidth={2.5} aria-hidden="true" />
                 </button>
-              </h3>
+              </Heading>
               <div
                 id={panelId}
                 role="region"
@@ -81,8 +76,8 @@ export default function FaqAccordion({ items, outputSchema = false, schemaPageNa
                   isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                 }`}
               >
-                <div className={`overflow-hidden ${isOpen ? '' : 'invisible'}`}>
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-slate-300 sm:px-6 sm:text-base">{item.a}</p>
+                <div className={`min-h-0 overflow-hidden ${isOpen ? '' : 'invisible'}`}>
+                  <p className="max-w-[62ch] pb-6 text-[17px] leading-relaxed">{item.a}</p>
                 </div>
               </div>
             </div>

@@ -1,14 +1,20 @@
-import { Icon3D } from '@/components/ui/icon-3d'
-import { StarRow } from '@/components/testimonials-section'
-import { Reveal } from '@/components/ui/reveal'
+import Link from 'next/link'
 import PageHero from '@/components/page-hero'
-import InlineCta from '@/components/inline-cta'
-import ServiceCardLink from '@/components/service-card-link'
+import type { RoofScene } from '@/components/roof-slab'
 import FaqAccordion from '@/components/faq-accordion'
 import LocalSeoSchema from '@/components/local-seo-schema'
 import { Footer } from '@/components/footer'
 import { SERVICES, type Service } from '@/lib/services'
 import { reviewsFor, initialsOf } from '@/lib/reviews'
+
+const ROOF: Record<string, RoofScene> = {
+  'roof-replacement': 'layers',
+  'storm-damage': 'storm',
+  'drone-inspections': 'drone',
+  'insurance-claims': 'claim',
+  'commercial-roofing': 'flat',
+  financing: 'renew',
+}
 
 interface ServicePageTemplateProps {
   service: Service
@@ -32,145 +38,82 @@ export default function ServicePageTemplate({ service, children }: ServicePageTe
           { label: 'Services', href: '/services/' },
           { label: service.shortTitle, href: `/services/${service.slug}/` },
         ]}
-        bgImage={service.heroImage}
-        ctaLabel="Get Free Estimate"
+        roof={ROOF[service.slug]}
+        ctaLabel="Get my free estimate"
         ctaHref="/#contact"
         showPhone
       />
 
-      {/* Features */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">What We Do</p>
-              <h2 className="font-display font-bold text-white text-3xl sm:text-4xl mb-8 leading-tight">
-                What’s included
-              </h2>
-              <ul className="space-y-3">
-                {service.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <Icon3D name="check" size={20} />
-                    <span className="text-slate-300 text-sm">{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-7">
-              <Icon3D name={service.icon} size={60} className="-ml-1 mb-3" />
-              <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">Pricing & expectations</p>
-              <h3 className="font-display font-bold text-white text-xl mb-4">{service.price}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">{service.pricingNote}</p>
-            </div>
-          </Reveal>
+      <section className="bg-white py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:gap-20 lg:px-10">
+          <div>
+            <h2 className="font-display text-3xl leading-tight sm:text-4xl">What’s included</h2>
+            <ul className="mt-6 divide-y divide-forest-950/15 border-y border-forest-950/15">
+              {service.features.map((f) => (
+                <li key={f} className="py-3.5">{f}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="border-t-4 border-gold-500 pt-6 lg:self-start">
+            <h2 className="font-display text-3xl leading-tight">{service.price}</h2>
+            <p className="mt-4 leading-relaxed">{service.pricingNote}</p>
+          </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="bg-forest-950 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3 text-center">How It Works</p>
-            <h2 className="font-display font-bold text-white text-3xl sm:text-4xl text-center mb-12">
-              Your {service.shortTitle.toLowerCase()}, step by step
-            </h2>
-          </Reveal>
-          <Reveal className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {service.processSteps.map((step, i) => (
-              <div key={i} className="relative bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                <div className="font-display font-bold text-gold-500/20 text-5xl mb-4 leading-none">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-                <h3 className="font-display font-bold text-white text-lg mb-2">{step.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{step.description}</p>
-              </div>
+      <section className="bg-sky-pale py-16 text-forest-950 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 className="font-display text-3xl leading-tight sm:text-4xl">Your {service.shortTitle.toLowerCase()}, step by step</h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            {service.processSteps.map((step) => (
+              <li key={step.title} className="border-t-4 border-forest-950 pt-4 lg:pr-8">
+                <h3 className="font-display text-lg leading-tight">{step.title}</h3>
+                <p className="mt-2 leading-relaxed">{step.description}</p>
+              </li>
             ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3 text-center">
-              Reviews
-            </p>
-            <h2 className="font-display font-bold text-white text-3xl text-center mb-10">
-              From homeowners we’ve worked for
-            </h2>
-          </Reveal>
-          <Reveal className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-            {reviews.map((r) => (
-              <figure key={r.name} className="w-full sm:w-[calc(50%-0.75rem)] bg-white/[0.04] border border-white/[0.08] rounded-2xl p-6">
-                <StarRow rating={r.rating} />
-                <blockquote className="mt-4 mb-5 text-slate-300 text-sm leading-relaxed">{r.body}</blockquote>
-                <figcaption className="flex items-center gap-3">
-                  <span
-                    className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-forest-700 font-display text-xs font-bold text-gold-300"
-                    aria-hidden="true"
-                  >
-                    {initialsOf(r.name)}
-                  </span>
-                  <span>
-                    <span className="block text-white font-semibold text-sm">{r.name}</span>
-                    <span className="block text-slate-400 text-xs">{r.town} · {r.source} review</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-forest-950 py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3 text-center">
-              Common Questions
-            </p>
-            <h2 className="font-display font-bold text-white text-3xl text-center mb-10">
-              {service.shortTitle} FAQ
-            </h2>
-          </Reveal>
-          <Reveal>
-            <FaqAccordion items={service.faqs} outputSchema schemaPageName={`${service.title} FAQ`} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Related Services */}
-      <section className="bg-forest-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 className="font-display font-bold text-white text-2xl sm:text-3xl mb-8">
-              Related services
-            </h2>
-          </Reveal>
-          <Reveal className="grid sm:grid-cols-3 gap-5">
-            {related.map((s) => (
-              <ServiceCardLink
-                key={s.slug}
-                slug={s.slug}
-                title={s.title}
-                description={s.description}
-                price={s.price}
-                icon={s.icon}
-              />
-            ))}
-          </Reveal>
+          </ol>
         </div>
       </section>
 
       {children}
 
-      <InlineCta
-        heading={`Ready to get started with ${service.shortTitle.toLowerCase()}?`}
-        subtext="The estimate and drone inspection are free. We call back within 2 business hours."
-        primaryLabel="Get Free Estimate"
-        primaryHref="/#contact"
-      />
+      <section className="bg-[#F7B733] py-16 text-forest-950 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 className="font-display text-3xl leading-tight">What a good job sounds like</h2>
+          <p className="mt-3">Sample quotes written for this demo, not real customers.</p>
+          <div className="mt-8 grid gap-10 md:grid-cols-2 lg:gap-20">
+            {reviews.map((r) => (
+              <figure key={r.name} className="border-t-2 border-forest-950 pt-5">
+                <blockquote className="text-lg leading-relaxed">“{r.body}”</blockquote>
+                <figcaption className="mt-4 font-semibold">{r.name}, {r.town}. Sample quote.</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-forest-950 py-16 text-white lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[380px_1fr] lg:gap-16 lg:px-10">
+          <h2 className="font-display text-3xl leading-tight text-white sm:text-4xl">Questions about {service.shortTitle.toLowerCase()}</h2>
+          <FaqAccordion items={service.faqs} outputSchema schemaPageName={`${service.title} FAQ`} />
+        </div>
+      </section>
+
+      <section className="bg-white py-16 text-forest-950 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 className="font-display text-3xl leading-tight">Often done at the same time</h2>
+          <ul className="mt-6 divide-y divide-forest-950/20 border-y-2 border-forest-950">
+            {related.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}/`} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-5 hover:bg-sky-pale">
+                  <span className="font-display text-xl">{s.title}</span>
+                  <span className="font-semibold">{s.price}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <Footer />
     </>

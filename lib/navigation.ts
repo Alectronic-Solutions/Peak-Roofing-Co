@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/ui/icon-3d'
+import type { IconName } from '@/components/ui/icon'
 import { CITIES } from './cities'
 
 export type NavItem = {
@@ -16,10 +16,10 @@ export type NavMenu = {
 }
 
 export const SERVICE_NAV: NavItem[] = [
-  { label: 'Roof Replacement', href: '/services/roof-replacement/', description: 'Full tear-off & GAF install, usually in one day', icon: 'house' },
+  { label: 'Roof Replacement', href: '/services/roof-replacement/', description: 'Full tear-off and install, usually in one day', icon: 'house' },
   { label: 'Storm Damage Repair', href: '/services/storm-damage/', description: 'Hail & wind repair with same-day tarping', icon: 'storm' },
   { label: 'Drone Inspections', href: '/services/drone-inspections/', description: '4K roof report in 24 hours, free with estimate', icon: 'drone' },
-  { label: 'Insurance Claims', href: '/services/insurance-claims/', description: 'On-staff adjuster files and negotiates for you', icon: 'shield' },
+  { label: 'Insurance Claims', href: '/services/insurance-claims/', description: 'Photos and estimates your insurer can use', icon: 'shield' },
   { label: 'Commercial Roofing', href: '/services/commercial-roofing/', description: 'TPO, EPDM & flat-roof systems', icon: 'building' },
   { label: 'Financing', href: '/services/financing/', description: 'From 6.9% APR, no credit impact to check', icon: 'card' },
 ]
@@ -33,7 +33,7 @@ export const NAV_MENUS: NavMenu[] = [
     items: [
       { label: 'Project Gallery', href: '/gallery/', description: 'Recent jobs, filterable by type', icon: 'images' },
       { label: 'Before & After', href: '/#gallery', description: 'Worn roofs next to what we install', icon: 'compare' },
-      { label: 'Customer Reviews', href: '/#reviews', description: '4.9 stars across 847 reviews', icon: 'star' },
+      { label: 'Customer Reviews', href: '/#reviews', description: 'Sample quotes for this demo', icon: 'star' },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const NAV_MENUS: NavMenu[] = [
     href: '/about/',
     layout: 'list',
     items: [
-      { label: 'About Peak', href: '/about/', description: 'Family owned in Springfield since 1987', icon: 'team' },
+      { label: 'About Peak', href: '/about/', description: 'Family owned in Quarry Flat since 1987', icon: 'team' },
       { label: 'FAQ', href: '/faq/', description: 'Storm claims, financing, warranties', icon: 'help' },
       { label: 'Contact', href: '/#contact', description: 'Call back within 2 business hours', icon: 'mail' },
     ],

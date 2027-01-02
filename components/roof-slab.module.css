@@ -1,0 +1,16 @@
+/* Real roofing photos under a gable line. The home page pins its picture beside the words. */
+.track { position: relative; }
+.art, .small { --gable: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%); clip-path: var(--gable); }
+.art { height: clamp(300px, 84vw, 560px); margin-inline: -20px; }
+@media (min-width: 640px) { .art { margin-inline: 0; } }
+@media (min-width: 1024px) {
+  .track { height: 330svh; }
+  .pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
+  .art { height: min(600px, 62svh, calc(100svh - 19rem)); }
+}
+@media (prefers-reduced-motion: reduce) { .track { height: auto; } .pin { position: static; } }
+
+/* Inside pages: a smaller picture beside the title, standing on the section's bottom edge. */
+.small { height: clamp(260px, 72vw, 460px); margin-inline: -20px; }
+@media (min-width: 640px) { .small { margin-inline: 0; } }
+@media (min-width: 1024px) { .small { height: auto; min-height: 460px; align-self: stretch; } }

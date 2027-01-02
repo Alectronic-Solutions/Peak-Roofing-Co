@@ -1,12 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import { Facebook, Instagram, Youtube, ArrowUp, ArrowRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
 import { Reveal } from '@/components/ui/reveal'
 import Link from 'next/link'
-import { PHONE_DISPLAY, PHONE_HREF, EMAIL, LICENSE, RATING, REVIEW_COUNT, asset } from '@/lib/company'
-import { submitForm } from '@/lib/forms'
+import { ArrowUp } from 'lucide-react'
+import { PHONE_DISPLAY, PHONE_HREF, EMAIL } from '@/lib/company'
+import { StormSky } from '@/components/storm-sky'
+import css from '@/components/alive.module.css'
+import { sayThanks } from '@/components/ThankYou'
 import { CITIES } from '@/lib/cities'
 
 const SERVICES = [
@@ -21,11 +21,10 @@ const SERVICES = [
 const SERVICE_AREAS = CITIES.map((c) => ({ label: c.name, slug: c.slug }))
 
 const CREDENTIALS = [
-  `State Contractor ${LICENSE}`,
-  'GAF Master Elite® Certified Contractor',
+  'Family owned since 1987',
   '$2M General Liability Insurance',
   "Workers' compensation, full coverage",
-  'BBB accredited, A+ rating since 2001',
+  'Our own crews, no subcontractors',
 ]
 
 function scrollToTop() {
@@ -33,19 +32,9 @@ function scrollToTop() {
 }
 
 function NewsletterForm() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!email) return
-    setStatus('sending')
-    const ok = await submitForm({ email, subject: 'Newsletter Signup' })
-    setStatus(ok ? 'done' : 'error')
-  }
-
-  if (status === 'done') {
-    return <p className="text-gold-400 text-xs font-semibold mt-4" role="status">You&apos;re subscribed, thanks!</p>
+    sayThanks(e.currentTarget)
   }
 
   return (
@@ -55,111 +44,65 @@ function NewsletterForm() {
         id="newsletter-email"
         autoComplete="email"
         type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
         placeholder="Your email"
         required
-        className="flex-1 min-w-0 min-h-[44px] bg-white/[0.05] border border-white/[0.10] text-white placeholder-slate-400 rounded-xl px-3 py-2 text-sm focus-visible:ring-0 focus-visible:border-gold-400/70 focus:outline-none"
+        className="flex-1 min-w-0 min-h-[44px] bg-transparent border border-white/50 text-white placeholder-slate-300 rounded-md px-3 py-2 text-sm focus-visible:ring-0 focus-visible:border-gold-400/70 focus:outline-none"
       />
       <button
         type="submit"
-        disabled={status === 'sending'}
-        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-xl px-4 py-2 text-xs transition-colors disabled:opacity-60"
+        className="shrink-0 min-h-[44px] bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold rounded-md px-4 py-2 text-sm transition-colors"
       >
-        {status === 'sending' ? 'Sending…' : 'Subscribe'}
+        Subscribe
       </button>
-      {status === 'error' && (
-        <p className="sr-only" role="alert">Subscription failed. Please try again.</p>
-      )}
     </form>
   )
 }
 
-export function Footer() {
+/** The home page ends on its own form, so it leaves out the closing invitation. */
+export function Footer({ invite = true }: { invite?: boolean }) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-forest-950 border-t border-white/[0.08]">
-      {/* Pre-footer CTA */}
-      <div className="relative overflow-hidden border-b border-white/[0.08]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset('/videos/hero-3-poster.jpg')}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/60" />
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-              <span className="flex" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Icon3D key={i} name="star" size={16} />
-                ))}
-              </span>
-              {RATING} from {REVIEW_COUNT} homeowners
-            </p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.08] tracking-tight text-balance">
-              Be ready before the <span className="text-gold-400">next storm</span> hits.
-            </h2>
-            <p className="mt-3 text-slate-300 text-base sm:text-lg">
-              A free drone inspection and a fixed written price. If the roof has years left, we’ll tell you.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-            <Link
-              href="/#contact"
-              className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-gold-500 px-7 text-[15px] font-bold text-forest-950 shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition hover:bg-gold-400"
-            >
-              Get my free estimate
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href={PHONE_HREF}
-              className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-7 text-[15px] font-semibold text-white transition hover:bg-white/[0.12]"
-            >
-              <Icon3D name="phone" size={22} />
-              {PHONE_DISPLAY}
-            </a>
+    <footer className="bg-forest-950 border-t border-white/25">
+      {invite && (
+        <div className={`${css.storm} ${css.short}`}>
+          <StormSky />
+          <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-24">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-4xl leading-[1.08] text-white sm:text-5xl lg:text-6xl">Be ready before the next storm hits</h2>
+              <p className="mt-4 max-w-xl text-pretty text-lg text-white">
+                A free drone inspection and a fixed written price. If the roof has years left, we’ll tell you.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <Link href="/#contact" className="inline-flex min-h-[54px] items-center justify-center rounded-md bg-gold-500 px-7 font-bold text-forest-950 hover:bg-gold-400">
+                Get my free estimate
+              </Link>
+              <a href={PHONE_HREF} className="inline-flex min-h-[54px] items-center justify-center rounded-md border-2 border-white px-7 font-bold text-white hover:bg-white hover:text-forest-950">
+                {PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-28 lg:pb-10">
-        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 sm:gap-x-8 sm:gap-y-12 lg:gap-12 mb-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10">
+        <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.9fr_auto] gap-10 sm:gap-x-8 sm:gap-y-12 lg:gap-12 mb-12">
 
           {/* Brand column: spans full width on mobile, 2 cols on sm */}
           <div className="sm:col-span-2 lg:col-span-1">
-            {/* Logo */}
-            <Link href="/" className="inline-flex items-center gap-3 mb-5 group" aria-label="Peak Roofing Co - Home">
-              <div className="w-9 h-9 bg-gold-500 rounded-[6px] flex items-center justify-center flex-shrink-0">
-                <svg viewBox="0 0 32 32" className="w-[18px] h-[18px] fill-slate-950" aria-hidden="true">
-                  <polygon points="16,3 30,17 2,17" />
-                  <rect x="9" y="17" width="14" height="12" rx="1" />
-                </svg>
-              </div>
-              <div>
-                <span className="font-display font-bold text-white text-[17px] tracking-tight leading-none block">
-                  Peak Roofing Co<span className="text-gold-400">.</span>
-                </span>
-                <span className="text-slate-400 text-[10px] tracking-[0.12em] uppercase font-medium">
-                  Licensed Since 1987
-                </span>
-              </div>
-            </Link>
+            <Link href="/" className="mb-5 inline-block font-display text-3xl leading-none text-white">Peak Roofing Co</Link>
 
             <p className="text-slate-300 text-sm leading-relaxed max-w-sm mb-6">
-              Family-owned roofing contractor re-roofing Springfield and the towns around it since 1987. Residential,
+              Family-owned roofing contractor re-roofing Quarry Flat and the towns around it since 1987. Residential,
               commercial, and storm work.
             </p>
 
             {/* Credentials */}
             <ul className="space-y-2 mb-6" aria-label="Credentials and licenses">
               {CREDENTIALS.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-slate-400 text-xs">
-                  <span className="w-1 h-1 bg-gold-400/60 rounded-full flex-shrink-0" aria-hidden="true" />
+                <li key={item} className="text-slate-300 text-sm">
                   {item}
                 </li>
               ))}
@@ -167,32 +110,14 @@ export function Footer() {
 
             {/* Newsletter */}
             <div className="mb-6">
-              <p className="text-white text-xs font-bold uppercase tracking-widest mb-1">Roofing tips & storm alerts</p>
+              <p className="text-white font-display text-xl">Roofing tips & storm alerts</p>
               <NewsletterForm />
-            </div>
-
-            {/* Social links */}
-            <div className="-ml-3 flex gap-1">
-              {[
-                { icon: Facebook, label: 'Facebook', href: '#' },
-                { icon: Instagram, label: 'Instagram', href: '#' },
-                { icon: Youtube, label: 'YouTube', href: '#' },
-              ].map(({ icon: Icon, label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center text-slate-300 transition-colors duration-200 hover:text-gold-300"
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </a>
-              ))}
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Services</h3>
+            <h3 className="text-white font-display text-xl mb-4">Services</h3>
             <ul className="space-y-3">
               {SERVICES.map((s) => (
                 <li key={s.label}>
@@ -209,7 +134,7 @@ export function Footer() {
 
           {/* Service Areas */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Service Areas</h3>
+            <h3 className="text-white font-display text-xl mb-4">Service Areas</h3>
             <ul className="space-y-3">
               {SERVICE_AREAS.map((area) => (
                 <li key={area.slug}>
@@ -226,39 +151,36 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-white font-bold text-xs uppercase tracking-[0.14em] mb-5">Contact</h3>
+            <h3 className="text-white font-display text-xl mb-4">Contact</h3>
             <ul className="space-y-4">
               <li>
                 <a
                   href={PHONE_HREF}
                   className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors group"
                 >
-                  <Icon3D name="phone" size={22} />
                   <span className="text-sm font-semibold">{PHONE_DISPLAY}</span>
                 </a>
-                <p className="text-slate-400 text-xs mt-1 pl-8">24/7 storm line</p>
+                <p className="text-slate-300 text-sm mt-1">24/7 storm line</p>
               </li>
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
                   className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors group"
                 >
-                  <Icon3D name="mail" size={22} />
-                  <span className="text-sm">{EMAIL}</span>
+                  <span className="text-sm whitespace-nowrap">{EMAIL}</span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Icon3D name="pin" size={22} />
                 <div>
-                  <p className="text-slate-300 text-sm">123 Industrial Blvd</p>
-                  <p className="text-slate-300 text-sm">Springfield, IL 62701</p>
+                  <p className="text-slate-300 text-sm">2260 Industrial Blvd</p>
+                  <p className="text-slate-300 text-sm">Quarry Flat, CA</p>
                 </div>
               </li>
               <li>
-                <div className="pl-8 space-y-0.5">
-                  <p className="text-slate-400 text-xs">Mon–Fri: 7am–6pm</p>
-                  <p className="text-slate-400 text-xs">Saturday: 8am–2pm</p>
-                  <p className="text-red-400 text-xs font-semibold mt-1.5">Storm line answered 24/7</p>
+                <div className="space-y-0.5">
+                  <p className="text-slate-300 text-sm">Mon to Fri: 7am to 6pm</p>
+                  <p className="text-slate-300 text-sm">Saturday: 8am to 2pm</p>
+                  <p className="text-white text-sm font-semibold mt-1.5">Storm line answered 24/7</p>
                 </div>
               </li>
             </ul>
@@ -266,41 +188,40 @@ export function Footer() {
         </Reveal>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/[0.08] pt-6 flex flex-col gap-4">
+        <div className="border-t border-white/25 pt-6 flex flex-col gap-4">
           {/* Top row: copyright + legal links */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-            <p className="text-slate-400 text-xs leading-relaxed">
-              © {currentYear} Peak Roofing Co. All rights reserved.{' '}
-              <span className="block sm:inline mt-0.5 sm:mt-0">
-                GAF Master Elite® is a registered trademark of GAF Materials Corporation.
-              </span>
+            <p className="text-slate-300 text-sm leading-relaxed">
+              © {currentYear} Peak Roofing Co. All rights reserved.
             </p>
             <nav aria-label="Legal links" className="flex-shrink-0">
               <ul className="flex gap-4 sm:gap-5 flex-wrap">
-                <li><Link href="/privacy-policy/" className="text-slate-400 text-xs hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/terms/" className="text-slate-400 text-xs hover:text-white transition-colors">Terms of Service</Link></li>
-                <li><Link href="/sitemap/" className="text-slate-400 text-xs hover:text-white transition-colors">Sitemap</Link></li>
-                <li><Link href="/photo-credits/" className="text-slate-400 text-xs hover:text-white transition-colors">Photo credits</Link></li>
+                <li><Link href="/privacy-policy/" className="text-slate-300 text-sm hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms/" className="text-slate-300 text-sm hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link href="/accessibility/" className="text-slate-300 text-sm hover:text-white transition-colors">Accessibility</Link></li>
+                <li><Link href="/sitemap/" className="text-slate-300 text-sm hover:text-white transition-colors">Sitemap</Link></li>
+                <li><Link href="/photo-credits/" className="text-slate-300 text-sm hover:text-white transition-colors">Photo credits</Link></li>
+                <li><button type="button" data-ask className="text-slate-300 text-sm hover:text-white transition-colors">Ask a question</button></li>
               </ul>
             </nav>
           </div>
 
           {/* Bottom row: designed by + back to top */}
           <div className="flex justify-between items-center">
-            <p className="text-slate-400 text-xs">
+            <p className="text-slate-300 text-sm">
               Designed by{' '}
               <a
                 href="https://alectronicsolutions.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-slate-400 hover:text-gold-400 transition-colors duration-200 underline underline-offset-2"
+                className="text-slate-300 hover:text-gold-400 transition-colors duration-200 underline underline-offset-2"
               >
                 Alectronic Solutions
               </a>
             </p>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-gold-400 text-xs font-medium transition-colors group"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold-400 text-sm font-medium transition-colors group"
               aria-label="Back to top"
             >
               <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform duration-200" aria-hidden="true" />

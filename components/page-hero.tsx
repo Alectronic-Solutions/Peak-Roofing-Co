@@ -1,9 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
-import { Icon3D } from '@/components/ui/icon-3d'
-import { Button } from '@/components/ui/button'
-import { SITE_URL, PHONE_DISPLAY, PHONE_HREF, asset } from '@/lib/company'
+import { RoofPicture, type RoofScene } from '@/components/roof-slab'
+import { SITE_URL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/company'
 
 interface BreadcrumbItem {
   label: string
@@ -11,30 +8,26 @@ interface BreadcrumbItem {
 }
 
 interface PageHeroProps {
-  eyebrow: string
+  eyebrow?: string
   title: string
   subtitle?: string
   breadcrumbs: BreadcrumbItem[]
   ctaLabel?: string
   ctaHref?: string
-  bgImage?: string
-  variant?: 'default' | 'emergency'
+  /** Which 3D roof sits beside the title. Leave it out on legal pages. */
+  roof?: RoofScene
   showPhone?: boolean
 }
 
 export default function PageHero({
-  eyebrow,
   title,
   subtitle,
   breadcrumbs,
   ctaLabel,
   ctaHref,
-  bgImage = asset('/images/hero-services.jpg'),
-  variant = 'default',
+  roof,
   showPhone = false,
 }: PageHeroProps) {
-  const isEmergency = variant === 'emergency'
-
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -47,101 +40,39 @@ export default function PageHero({
   }
 
   return (
-    <section className="relative min-h-[52vh] flex items-center overflow-hidden pt-20">
+    <section className="bg-[#F7B733] pt-[92px] text-forest-950 lg:pt-[120px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {/* Background */}
-      <Image
-        src={bgImage}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className={`absolute inset-0 ${isEmergency ? 'bg-red-950/85' : 'bg-forest-950/85'}`} />
-      <div className="absolute inset-0 bg-gradient-to-r from-forest-950/60 via-forest-950/30 to-transparent" />
-
-      {/* Subtle grain */}
-      <div className="grain absolute inset-0 pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Breadcrumbs */}
-        <nav className="flex flex-wrap items-center gap-1.5 text-sm text-slate-400 mb-6" aria-label="Breadcrumb">
-          {breadcrumbs.map((crumb, i) => (
-            <span key={crumb.href} className="flex items-center gap-1.5">
-              {i < breadcrumbs.length - 1 ? (
-                <>
-                  <Link href={crumb.href} className="hover:text-gold-400 transition-colors">
-                    {crumb.label}
-                  </Link>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-                </>
+      <div className={`mx-auto grid max-w-7xl px-5 sm:px-8 lg:px-10 ${roof ? 'lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10' : ''}`}>
+        <div className={`pt-6 lg:py-16 ${roof ? 'pb-2' : 'pb-14'}`}>
+          <nav className="mb-5 flex flex-wrap items-center gap-x-2 text-[15px]" aria-label="Breadcrumb">
+            {breadcrumbs.map((crumb, i) =>
+              i < breadcrumbs.length - 1 ? (
+                <span key={crumb.href} className="flex items-center gap-2">
+                  <Link href={crumb.href} className="inline-flex min-h-11 items-center underline decoration-forest-950/40 underline-offset-4 hover:decoration-forest-950">{crumb.label}</Link>
+                  <span aria-hidden="true">/</span>
+                </span>
               ) : (
-                <span className="text-gold-400 font-medium">{crumb.label}</span>
+                <span key={crumb.href} aria-current="page" className="font-semibold">{crumb.label}</span>
+              ),
+            )}
+          </nav>
+          <h1 className="max-w-3xl font-display text-[clamp(2.4rem,9.5vw,3.4rem)] leading-[1.12] lg:text-[clamp(3rem,4.6vw,4.5rem)]">{title}</h1>
+          {subtitle && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">{subtitle}</p>}
+          {(ctaLabel || showPhone) && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {ctaLabel && ctaHref && (
+                <Link href={ctaHref} className="inline-flex min-h-[54px] items-center rounded-md bg-forest-900 px-6 text-[17px] font-bold text-white transition-colors hover:bg-forest-700">{ctaLabel}</Link>
               )}
-            </span>
-          ))}
-        </nav>
-
-        {/* Eyebrow */}
-        <div className="flex items-center gap-2 mb-4">
-          {isEmergency && (
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
-            </span>
+              {showPhone && (
+                <a href={PHONE_HREF} className="inline-flex min-h-[54px] items-center text-[17px] font-bold underline decoration-gold-600 decoration-[3px] underline-offset-[6px]">Call {PHONE_DISPLAY}</a>
+              )}
+            </div>
           )}
-          <span
-            className={`text-xs font-bold tracking-widest uppercase ${
-              isEmergency ? 'text-red-400' : 'text-gold-400'
-            }`}
-          >
-            {eyebrow}
-          </span>
         </div>
-
-        {/* Title */}
-        <h1 className="font-display font-bold text-white text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight max-w-3xl mb-4">
-          {title}
-        </h1>
-
-        {/* Subtitle */}
-        {subtitle && (
-          <p className="text-slate-300 text-lg sm:text-xl max-w-2xl mb-8 leading-relaxed">
-            {subtitle}
-          </p>
-        )}
-
-        {/* CTAs */}
-        {(ctaLabel || showPhone) && (
-          <div className="flex flex-wrap items-center gap-4 mt-6">
-            {ctaLabel && ctaHref && (
-              <Button
-                asChild
-                size="lg"
-                className={`font-bold rounded-xl px-8 h-12 text-base ${
-                  isEmergency
-                    ? 'bg-red-500 hover:bg-red-400 text-white'
-                    : 'bg-gold-500 hover:bg-gold-400 text-forest-950'
-                }`}
-              >
-                <Link href={ctaHref}>{ctaLabel}</Link>
-              </Button>
-            )}
-            {showPhone && (
-              <a
-                href={PHONE_HREF}
-                className="flex items-center gap-2 text-white font-semibold hover:text-gold-400 transition-colors"
-              >
-                <Icon3D name="phone" size={24} />
-                {PHONE_DISPLAY}
-              </a>
-            )}
-          </div>
-        )}
+        {roof && <RoofPicture kind={roof} />}
       </div>
     </section>
   )

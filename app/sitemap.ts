@@ -2,6 +2,8 @@ import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/company'
 import { CITIES } from '@/lib/cities'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
 
@@ -22,11 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/service-areas/${city.slug}/`,
       lastModified,
       changeFrequency: 'monthly' as const,
-      priority: city.slug === 'springfield' ? 0.8 : 0.7,
+      priority: city.slug === 'quarry-flat' ? 0.8 : 0.7,
     })),
     { url: `${SITE_URL}/sitemap/`, lastModified, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE_URL}/privacy-policy/`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms/`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/accessibility/`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/photo-credits/`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
   ]
 }

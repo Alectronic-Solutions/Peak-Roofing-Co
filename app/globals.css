@@ -45,7 +45,6 @@
     @apply bg-background text-foreground antialiased;
     background-color: #07261B;
     color: #E2E8F0;
-    scrollbar-gutter: stable;
     overflow-x: clip;
   }
 
@@ -68,20 +67,6 @@
     color: #fff;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #04140E;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #14543B;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #1B7A52;
-  }
 
   /* Smooth focus ring */
   *:focus-visible {
@@ -119,22 +104,6 @@
     mix-blend-mode: overlay;
   }
 
-  /* Gold shimmer utility */
-  .gold-shimmer {
-    background: linear-gradient(
-      90deg,
-      #F59E0B 0%,
-      #FCD34D 40%,
-      #FBBF24 60%,
-      #F59E0B 100%
-    );
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 3s linear infinite;
-  }
-
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -142,61 +111,15 @@
     display: none;
   }
 
-  /* Load-time entrance for above-the-fold content (no JS dependency, so no LCP delay). */
-  .animate-rise {
-    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .animate-draw {
-    stroke-dasharray: 220;
-    stroke-dashoffset: 220;
-    animation: draw 1.1s 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  }
-
-  /* Infinite logo/credential marquee. Pair with a duplicated, aria-hidden copy of the track. */
-  .marquee-track {
-    animation: marquee 40s linear infinite;
-  }
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
+  /* Wide, heavy headings, like lettering on a truck door. */
+  .font-display {
+    font-family: var(--font-shoulders), 'Arial Narrow', sans-serif;
+    font-size-adjust: 0.68;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
   }
 
-  /* Scroll-reveal: driven by components/ui/reveal.tsx */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform;
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 @media (min-width: 1024px) {
@@ -215,26 +138,115 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .animate-draw {
-    stroke-dashoffset: 0;
-  }
-  .marquee-track {
-    animation: none;
-  }
-  .marquee {
-    overflow-x: auto;
+}
+
+
+/* Thin sample site bar. Set the three colors to match the site (text needs 4.5:1 on the background). */
+:root { --sample-bar: 32px; }
+html[data-sample-bar='closed'] { --sample-bar: 0px; }
+.sample-bar {
+  --sb-bg: #f2b632;
+  --sb-text: #04140e;
+  --sb-link: #04140e;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 40px 0 12px;
+  overflow: hidden;
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  font-size: 14px;
+  line-height: 32px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sample-bar p { margin: 0; font: inherit; color: inherit; }
+.sample-bar a {
+  color: var(--sb-link);
+  font-weight: 600;
+  line-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sample-bar button {
+  position: absolute;
+  inset: 0 4px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sample-bar button:hover { opacity: 0.75; }
+.sample-bar :focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.sample-bar svg { display: block; width: 12px; height: 12px; }
+.sample-bar .sb-short { display: none; }
+html[data-sample-bar='closed'] .sample-bar { display: none; }
+html:not([data-sample-bar]) .sample-bar button { display: none; }
+@media (max-width: 719px) {
+  .sample-bar .sb-long { display: none; }
+  .sample-bar .sb-short { display: inline; }
+}
+@media (max-width: 359px) {
+  .sample-bar { gap: 8px; font-size: 13px; padding-left: 8px; padding-right: 34px; }
+}
+@media print { .sample-bar { display: none; } }
+@media (forced-colors: active) { .sample-bar { border-bottom: 1px solid; } }
+
+/* Photographs with depth (PhotoScene). The canvas sits exactly over the picture and shows once it has drawn. */
+.photo-scene { position: relative; overflow: hidden; pointer-events: none; }
+.photo-scene picture, .photo-scene span { display: contents; }
+.photo-scene img, .photo-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* The tiny turn keeps Chrome from leaving a strip undrawn when a sticky header covers part of the canvas. */
+.photo-scene canvas { opacity: 0; transform: rotate(0.001deg); }
+.photo-scene canvas[data-on] { opacity: 1; }
+
+/* Hail size picker: the stone falls and settles once each time a size is picked. */
+@media (prefers-reduced-motion: no-preference) {
+  .hail-drop { animation: hail-drop 0.55s both; }
+  @keyframes hail-drop {
+    0% { transform: translateY(-260px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    62% { transform: none; animation-timing-function: ease-out; }
+    80% { transform: translateY(-12px); animation-timing-function: ease-in; }
+    100% { transform: none; }
   }
 }
 
-/* No JS (or JS failed): never leave scroll-reveal content invisible. */
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
+/* Even lines in headings, and no single words left on the last line of a paragraph. */
+@layer base {
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+}
+
+/* On phones the last line of the page clears the fixed call bar. */
+@media (max-width: 1023px) {
+  .above-bar { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Windows high contrast. The system swaps the colors, so chosen options and filled links need their own marks. */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
   }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], label:has(> input:is([type="radio"], [type="checkbox"]):checked), input:is([type="radio"], [type="checkbox"]):checked + :is(span, label, div)) :not(svg, svg *, img, input) {
+    background: transparent !important;
+    color: HighlightText !important;
+  }
+  a:is([class*="bg-"], [class*="btn"], [class*="button"]):not(:focus-visible) { outline: 1px solid LinkText; outline-offset: -1px; }
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
 }

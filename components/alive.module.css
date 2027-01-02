@@ -1,0 +1,43 @@
+/* Movement below the opening: shingles go down a day at a time, rain falls with the scroll, crews drive out to each town.
+   Nothing runs by itself. Without scroll timelines, or with reduced motion, every piece is simply finished. */
+.course { --n: 14; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; height: 4.5rem; }
+.tab { position: relative; display: grid; place-items: end center; padding-bottom: 0.5rem; background: linear-gradient(#31443c, #1d2e27 60%, #14231d); border-radius: 0 0 3px 3px; color: #cdd8d3; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.35); }
+.tab::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grit) center / 220px; opacity: 0.55; mix-blend-mode: overlay; }
+.tab span { position: relative; }
+.ours { background: linear-gradient(#ffc24a, #f59e0b 60%, #dd8a05); color: #04140e; }
+.ours::before { opacity: 0.35; }
+@media (max-width: 1023px) { .course { --n: 7; height: 7rem; grid-auto-rows: 1fr; } .tab { font-size: 0.95rem; } }
+
+.storm { position: relative; isolation: isolate; overflow: clip; background: #04140e; }
+.sky { position: absolute; inset: -12% 0; z-index: -1; }
+.sky img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(4 20 14 / 0.3), rgb(4 20 14 / 0.58) 60%); }
+.rain { position: absolute; z-index: -1; inset: -60% -20%; transform: rotate(9deg); }
+.rain i { position: absolute; inset: 0; background-image: var(--near); }
+.rain i + i { background-image: var(--far); }
+
+.road { stroke: #04140e; stroke-width: 2.5; stroke-dasharray: 1; }
+.ring { fill: none; stroke: #04140e; stroke-opacity: 0.25; transform-box: fill-box; transform-origin: center; }
+.pin { fill: #f59e0b; stroke: #04140e; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .course { view-timeline: --course; }
+    .tab { animation: lay ease-out both; animation-timeline: --course; animation-range: cover calc(8% + var(--i) * 2.4%) cover calc(16% + var(--i) * 2.4%); }
+    .storm { view-timeline: --storm; }
+    .sky { animation: clouds linear both; animation-timeline: --storm; }
+    .rain i { animation: fall linear both; animation-timeline: --storm; }
+    .rain i + i { animation-name: fall-far; }
+    .map { view-timeline: --map; }
+    .ring { animation: spread ease-out both; animation-timeline: --map; animation-range: entry 20% cover 35%; }
+    .road { animation: drive linear both; animation-timeline: --map; animation-range: cover calc(22% + var(--i) * 2%) cover calc(36% + var(--i) * 2.4%); }
+    .pin { animation: arrive ease-out both; animation-timeline: --map; animation-range: cover calc(34% + var(--i) * 2.4%) cover calc(39% + var(--i) * 2.4%); }
+  }
+}
+@keyframes lay { from { opacity: 0; transform: translateY(-2.5rem) rotateX(50deg); } 40% { opacity: 1; } }
+@keyframes clouds { from { transform: translateY(-5%) scale(1.02); } to { transform: translateY(6%) scale(1.09); } }
+@keyframes fall { from { transform: translateY(-34%); } to { transform: translateY(34%); } }
+@keyframes fall-far { from { transform: translateY(-20%); } to { transform: translateY(20%); } }
+@keyframes spread { from { transform: scale(0.3); opacity: 0; } }
+@keyframes drive { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arrive { from { transform: scale(0); } }
